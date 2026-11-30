@@ -847,7 +847,7 @@
         <section class="hero">
             <div class="hero-pill"><span class="live-dot"></span> Active Hiring</div>
             <h1>Select your role. Get a direct interview call.</h1>
-            <p>Apply in under 30 seconds. </p>
+            <p>Apply in under 30 seconds.</p>
         </section>
 
         <!-- 2x2 JOB CATEGORY GRID -->
@@ -958,7 +958,7 @@
         <!-- RESUME BUILDER TIE-IN -->
         <section class="resume-strip">
             <div class="resume-strip-text">
-                <h3>Skip the cyber cafe</h3>
+                <h3>Skip the cyber cafe.</h3>
                 <p>Make a free, HR-ready resume on your phone in 2 minutes.</p>
             </div>
             <a href="resume.html" class="resume-strip-btn">Build Free Resume →</a>
@@ -995,7 +995,7 @@
                     
                     <div class="upload-zone" id="uploadZone">
                         <input type="file" id="inpResume" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleFileSelect(this)">
-                        <div class="upload-title">Tap to upload PDF / DOC / Photo</div>
+                        <div class="upload-title" id="uploadTitle">Tap to upload PDF / DOC / Photo</div>
                         <div class="upload-sub">Max file size: 5 MB</div>
                     </div>
 
@@ -1105,13 +1105,14 @@
         renderTicker();
 
         // ======================================================
-        // BACKEND WEBHOOK (Paste your Apps Script Web App URL here)
+        // BACKEND WEBHOOK (Connected to freeinterview.in Sheet + Drive)
         // ======================================================
-        const APPLY_DB_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+        const APPLY_DB_URL = "https://script.google.com/macros/s/AKfycbxNgMEB4M0X6mtB2btcjj44FtaXIDL4taqlmp4g-zGgvtunF8ou595sFFPdebsZWb3QTw/exec";
 
         let selectedFileData = null;
         let selectedFileName = "";
         let selectedFileMime = "";
+        let isProcessingFile = false;
 
         function openApplyModal(roleName) {
             document.getElementById('selectedRole').value = roleName;
@@ -1121,6 +1122,11 @@
             document.getElementById('applyForm').style.display = 'block';
             document.getElementById('successBox').style.display = 'none';
             document.getElementById('formError').style.display = 'none';
+
+            if (!document.getElementById('inpExp').value) {
+                document.getElementById('salaryLabel').innerHTML = '3. Last Monthly Salary (₹) <span class="req">*</span>';
+                document.getElementById('inpSalary').placeholder = 'Or type exact monthly salary (e.g. 18,000)';
+            }
 
             document.getElementById('applyModal').classList.add('active');
             document.body.classList.add('modal-open');
@@ -1141,7 +1147,51 @@
             if (e.key === 'Escape') closeApplyModal();
         });
 
-        function handleFileSelect(input) {
+        // Compresses phone camera photos cleanly so uploads stay fast on mobile 4G
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const maxDim = 1600;
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxDim || height > maxDim) {
+                            if (width > height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                        resolve({
+                            base64: compressedDataUrl.split(',')[1],
+                            mime: 'image/jpeg',
+                            name: file.name.replace(/\.[^.]+$/, '') + '.jpg'
+                        });
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleFileSelect(input) {
             const file = input.files[0];
             if (!file) return;
 
@@ -1151,18 +1201,38 @@
                 return;
             }
 
-            selectedFileName = file.name;
-            selectedFileMime = file.type || "application/pdf";
+            isProcessingFile = true;
+            document.getElementById('uploadTitle').innerText = "Processing resume...";
+            hideError();
 
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                selectedFileData = e.target.result.split(',')[1];
+            try {
+                if (file.type && file.type.startsWith('image/')) {
+                    const compressed = await compressImageFile(file);
+                    selectedFileData = compressed.base64;
+                    selectedFileMime = compressed.mime;
+                    selectedFileName = compressed.name;
+                } else {
+                    const base64 = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = (e) => resolve(e.target.result.split(',')[1]);
+                        reader.onerror = reject;
+                        reader.readAsDataURL(file);
+                    });
+                    selectedFileData = base64;
+                    selectedFileMime = file.type || "application/pdf";
+                    selectedFileName = file.name;
+                }
+
                 document.getElementById('uploadZone').style.display = 'none';
-                document.getElementById('fileNameDisplay').innerText = file.name;
+                document.getElementById('fileNameDisplay').innerText = selectedFileName;
                 document.getElementById('fileSelectedBar').style.display = 'flex';
-                hideError();
-            };
-            reader.readAsDataURL(file);
+            } catch (err) {
+                showError("Could not read this file. Please try another PDF or photo.");
+                input.value = "";
+            } finally {
+                isProcessingFile = false;
+                document.getElementById('uploadTitle').innerText = "Tap to upload PDF / DOC / Photo";
+            }
         }
 
         function clearSelectedFile() {
@@ -1217,6 +1287,10 @@
             e.preventDefault();
             hideError();
 
+            if (isProcessingFile) {
+                return showError("Please wait a moment while your resume finishes loading.");
+            }
+
             const role = document.getElementById('selectedRole').value;
             const exp = document.getElementById('inpExp').value;
             const salary = document.getElementById('inpSalary').value.trim();
@@ -1241,7 +1315,7 @@
 
             const submitBtn = document.getElementById('submitBtn');
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>Submitting...</span>';
+            submitBtn.innerHTML = '<span>Uploading &amp; Submitting...</span>';
 
             const payload = {
                 role: role,
@@ -1255,13 +1329,12 @@
             };
 
             try {
-                if (APPLY_DB_URL !== "PASTE_YOUR_APPS_SCRIPT_URL_HERE") {
-                    await fetch(APPLY_DB_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        body: JSON.stringify(payload)
-                    });
-                }
+                await fetch(APPLY_DB_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
 
                 document.getElementById('applyForm').style.display = 'none';
                 document.getElementById('successBox').style.display = 'block';
@@ -1271,7 +1344,7 @@
                 document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('selected'));
                 document.getElementById('inpExp').value = "";
             } catch (err) {
-                showError("Network issue. Please try again.");
+                showError("Network issue. Please check your connection and try again.");
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '<span>Submit Application</span><span>→</span>';
