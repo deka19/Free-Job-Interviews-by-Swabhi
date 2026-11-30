@@ -42,7 +42,15 @@
             overflow: hidden;
         }
 
-        /* ================= CLEAN CENTERED HEADER ================= */
+        /* ================= UNIFIED STICKY TOP BAR (HEADER + TICKER) ================= */
+        .top-fixed-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
         .site-header {
             background: var(--brand-surface);
             border-bottom: 1px solid var(--border-color);
@@ -51,14 +59,14 @@
         .header-inner {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 16px 20px;
+            padding: 13px 20px;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
         .brand-logo {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 900;
             color: var(--brand-dark);
             text-decoration: none;
@@ -71,19 +79,27 @@
             color: var(--brand-red);
         }
 
-        /* ================= STICKY INFINITE PLACEMENT TICKER ================= */
+        /* ================= INFINITE PLACEMENT TICKER ================= */
         .ticker-wrap {
-            position: sticky;
-            top: 0;
-            z-index: 100;
             background: var(--brand-dark);
             color: #FFFFFF;
             overflow: hidden;
             white-space: nowrap;
-            padding: 11px 0;
+            padding: 10px 0;
             border-bottom: 1px solid #1F2937;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
             user-select: none;
+        }
+
+        @media (max-width: 480px) {
+            .header-inner {
+                padding: 10px 16px;
+            }
+            .brand-logo {
+                font-size: 1.2rem;
+            }
+            .ticker-wrap {
+                padding: 8px 0;
+            }
         }
 
         .ticker-track {
@@ -153,7 +169,7 @@
             width: 100%;
             max-width: 1040px;
             margin: 0 auto;
-            padding: 38px 20px 64px;
+            padding: 36px 20px 64px;
         }
 
         .hero {
@@ -215,7 +231,7 @@
 
         @media (max-width: 720px) {
             .main-container {
-                padding: 26px 16px 48px;
+                padding: 24px 16px 48px;
             }
             .hero {
                 margin-bottom: 24px;
@@ -294,7 +310,6 @@
             margin-bottom: 4px;
         }
 
-        /* SALARY RANGE LINE (BELOW TITLE, ABOVE SUBLINE) */
         .role-salary {
             font-size: 1.02rem;
             font-weight: 800;
@@ -814,16 +829,17 @@
 </head>
 <body>
 
-    <!-- HEADER (Scrolls away so sticky ticker stays clean at top) -->
-    <header class="site-header">
-        <div class="header-inner">
-            <a href="index.html" class="brand-logo">freeinterview<span>.in</span></a>
-        </div>
-    </header>
+    <!-- FIXED TOP SECTION: BRAND HEADER + RUNNING PLACEMENT TICKER -->
+    <div class="top-fixed-bar">
+        <header class="site-header">
+            <div class="header-inner">
+                <a href="index.html" class="brand-logo">freeinterview<span>.in</span></a>
+            </div>
+        </header>
 
-    <!-- STICKY INFINITE RUNNING PLACEMENT BANNER -->
-    <div class="ticker-wrap" aria-label="Recent Job Placements">
-        <div class="ticker-track" id="tickerTrack"></div>
+        <div class="ticker-wrap" aria-label="Recent Job Placements">
+            <div class="ticker-track" id="tickerTrack"></div>
+        </div>
     </div>
 
     <!-- MAIN CONTENT -->
@@ -831,7 +847,7 @@
         <section class="hero">
             <div class="hero-pill"><span class="live-dot"></span> Active Hiring</div>
             <h1>Select your role. Get a direct interview call.</h1>
-            <p>Apply in under 30 seconds.</p>
+            <p>Apply in under 30 seconds. </p>
         </section>
 
         <!-- 2x2 JOB CATEGORY GRID -->
@@ -942,8 +958,8 @@
         <!-- RESUME BUILDER TIE-IN -->
         <section class="resume-strip">
             <div class="resume-strip-text">
-                <h3>Don't have a resume on your phone?</h3>
-                <p>Skip the cyber cafe. Build a clean, recruiter-ready PDF resume in 2 minutes for free.</p>
+                <h3>Skip the cyber cafe</h3>
+                <p>Make a free, HR-ready resume on your phone in 2 minutes.</p>
             </div>
             <a href="resume.html" class="resume-strip-btn">Build Free Resume →</a>
         </section>
@@ -1074,7 +1090,6 @@
             { name: "Jyoti", role: "Tally Accountant" }
         ];
 
-        // Builds an infinite, seamless loop automatically
         function renderTicker() {
             const itemsHTML = RECENT_PLACEMENTS.map(p => `
                 <span class="ticker-item">
