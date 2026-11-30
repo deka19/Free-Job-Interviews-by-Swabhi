@@ -38,10 +38,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        body.modal-open {
-            overflow: hidden;
-        }
-
         /* ================= HEADER ================= */
         .site-header {
             background: var(--brand-surface);
@@ -69,6 +65,7 @@
             letter-spacing: -0.6px;
             display: flex;
             align-items: center;
+            cursor: pointer;
         }
 
         .brand-logo span {
@@ -91,10 +88,10 @@
         .header-cta:hover {
             border-color: var(--brand-dark);
             background: var(--brand-dark);
-            color: #fff;
+            color: #FFFFFF;
         }
 
-        /* ================= RUNNING BANNER (MODERN TICKER) ================= */
+        /* ================= RUNNING BANNER ================= */
         .ticker-wrap {
             background: var(--brand-dark);
             color: #FFFFFF;
@@ -119,9 +116,9 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.45px;
             text-transform: uppercase;
             padding: 0 24px;
             color: #F3F4F6;
@@ -141,19 +138,39 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* ================= HERO ================= */
+        /* ================= MAIN WRAPPER ================= */
         .main-container {
             flex: 1;
             width: 100%;
             max-width: 1040px;
             margin: 0 auto;
-            padding: 40px 20px 64px;
+            padding: 36px 20px 60px;
+        }
+
+        @media (max-width: 640px) {
+            .main-container {
+                padding: 24px 16px 44px;
+            }
+        }
+
+        /* ================= VIEW 1: ROLES HOME ================= */
+        .view-section {
+            animation: fadeIn 0.22s ease;
+        }
+
+        .view-hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .hero {
             text-align: center;
-            max-width: 620px;
-            margin: 0 auto 38px;
+            max-width: 600px;
+            margin: 0 auto 34px;
         }
 
         .hero-pill {
@@ -163,7 +180,7 @@
             background: #FEF2F2;
             color: var(--brand-red);
             border: 1px solid #FECACA;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -186,21 +203,19 @@
         }
 
         .hero h1 {
-            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
             font-weight: 900;
             letter-spacing: -0.03em;
             line-height: 1.15;
-            margin-bottom: 12px;
-            color: var(--brand-dark);
+            margin-bottom: 10px;
         }
 
         .hero p {
-            font-size: 1rem;
+            font-size: 0.98rem;
             color: var(--text-muted);
             font-weight: 500;
         }
 
-        /* ================= 2x2 ROLE GRID ================= */
         .roles-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -208,12 +223,6 @@
         }
 
         @media (max-width: 720px) {
-            .main-container {
-                padding: 28px 16px 48px;
-            }
-            .hero {
-                margin-bottom: 26px;
-            }
             .roles-grid {
                 grid-template-columns: 1fr;
                 gap: 14px;
@@ -224,25 +233,20 @@
             background: var(--brand-surface);
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 26px 24px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 20px;
+            gap: 18px;
             cursor: pointer;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-            position: relative;
         }
 
         .role-card:hover {
             border-color: var(--brand-dark);
             transform: translateY(-3px);
-            box-shadow: 0 12px 28px -6px rgba(17, 24, 39, 0.09);
-        }
-
-        .role-card:active {
-            transform: scale(0.99);
+            box-shadow: 0 12px 26px -6px rgba(17, 24, 39, 0.09);
         }
 
         .role-top {
@@ -253,8 +257,8 @@
         }
 
         .role-icon {
-            width: 46px;
-            height: 46px;
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
             background: var(--brand-bg);
             border: 1px solid var(--border-color);
@@ -262,12 +266,11 @@
             align-items: center;
             justify-content: center;
             color: var(--brand-dark);
-            flex-shrink: 0;
         }
 
         .role-badge {
-            font-size: 0.72rem;
-            font-weight: 700;
+            font-size: 0.7rem;
+            font-weight: 800;
             color: #065F46;
             background: #ECFDF5;
             border: 1px solid #A7F3D0;
@@ -277,35 +280,30 @@
             letter-spacing: 0.4px;
         }
 
+        .role-info {
+            margin-top: 14px;
+        }
+
         .role-info h2 {
             font-size: 1.35rem;
             font-weight: 900;
             letter-spacing: -0.02em;
-            color: var(--brand-dark);
-            margin-bottom: 6px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .role-card-salary {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--brand-red);
+            margin-bottom: 8px;
         }
 
         .role-info p {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
             font-weight: 500;
             line-height: 1.45;
-        }
-
-        .role-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .meta-tag {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #374151;
-            background: #F3F4F6;
-            padding: 4px 10px;
-            border-radius: 6px;
         }
 
         .role-apply-btn {
@@ -315,7 +313,7 @@
             border: none;
             border-radius: 10px;
             padding: 13px 16px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
@@ -328,13 +326,12 @@
             background: var(--brand-red);
         }
 
-        /* ================= SECONDARY UTILITY STRIP ================= */
         .resume-strip {
-            margin-top: 28px;
+            margin-top: 26px;
             background: var(--brand-surface);
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 22px 24px;
+            padding: 20px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -343,14 +340,13 @@
         }
 
         .resume-strip-text h3 {
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 800;
-            color: var(--brand-dark);
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
 
         .resume-strip-text p {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
             font-weight: 500;
         }
@@ -359,9 +355,9 @@
             background: #FFFFFF;
             color: var(--brand-dark);
             border: 2px solid var(--brand-dark);
-            padding: 11px 18px;
+            padding: 10px 16px;
             border-radius: 10px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 800;
             text-decoration: none;
             transition: all 0.2s ease;
@@ -373,106 +369,74 @@
             color: #FFFFFF;
         }
 
-        /* ================= APPLICATION MODAL / BOTTOM SHEET ================= */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(17, 24, 39, 0.65);
-            backdrop-filter: blur(4px);
-            z-index: 999;
-            display: none;
+        /* ================= VIEW 2: OPENED JOB ROLE CARD ================= */
+        .role-detail-wrap {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .back-roles-btn {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            padding: 16px;
-            animation: fadeIn 0.2s ease;
-        }
-
-        .modal-backdrop.active {
-            display: flex;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .modal-sheet {
-            background: var(--brand-surface);
-            width: 100%;
-            max-width: 480px;
-            max-height: 92vh;
-            overflow-y: auto;
-            border-radius: 20px;
-            padding: 26px 24px 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            position: relative;
-            animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 540px) {
-            .modal-backdrop {
-                align-items: flex-end;
-                padding: 0;
-            }
-            .modal-sheet {
-                border-radius: 22px 22px 0 0;
-                max-height: 90vh;
-                padding: 22px 18px 26px;
-            }
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 18px;
-        }
-
-        .modal-role-tag {
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--brand-red);
-            margin-bottom: 4px;
-        }
-
-        .modal-title {
-            font-size: 1.3rem;
-            font-weight: 900;
-            color: var(--brand-dark);
-            line-height: 1.2;
-        }
-
-        .modal-close {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 1px solid var(--border-color);
-            background: var(--brand-bg);
-            color: var(--brand-dark);
-            font-size: 1.1rem;
+            gap: 6px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: all 0.15s ease;
+            margin-bottom: 14px;
+            padding: 4px 0;
+            transition: color 0.15s ease;
         }
 
-        .modal-close:hover {
-            background: var(--brand-dark);
-            color: #fff;
-            border-color: var(--brand-dark);
+        .back-roles-btn:hover {
+            color: var(--brand-dark);
+        }
+
+        .apply-card {
+            background: var(--brand-surface);
+            border: 1.5px solid #D1D5DB;
+            border-radius: 22px;
+            padding: 32px 28px 28px;
+            box-shadow: 0 14px 36px -10px rgba(17, 24, 39, 0.08);
+        }
+
+        @media (max-width: 480px) {
+            .apply-card {
+                padding: 26px 18px 24px;
+                border-radius: 18px;
+            }
+        }
+
+        .apply-card-head {
+            text-align: center;
+            padding-bottom: 22px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .apply-role-title {
+            font-size: clamp(1.65rem, 5vw, 2.15rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            color: var(--brand-dark);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .apply-role-salary {
+            display: inline-block;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--brand-red);
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            padding: 6px 14px;
+            border-radius: 999px;
         }
 
         /* ================= FORM FIELDS ================= */
@@ -482,10 +446,10 @@
 
         .form-label {
             display: block;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
             color: #374151;
             margin-bottom: 8px;
         }
@@ -494,10 +458,10 @@
             color: var(--brand-red);
         }
 
-        /* Upload Box */
+        /* 1. Upload Resume */
         .upload-zone {
-            border: 2px dashed #D1D5DB;
-            border-radius: 12px;
+            border: 2px dashed #CBD5E1;
+            border-radius: 14px;
             padding: 18px 14px;
             text-align: center;
             background: var(--brand-bg);
@@ -506,7 +470,7 @@
             position: relative;
         }
 
-        .upload-zone:hover, .upload-zone.has-file {
+        .upload-zone:hover {
             border-color: var(--brand-dark);
             background: #F3F4F6;
         }
@@ -520,16 +484,19 @@
             height: 100%;
         }
 
-        .upload-title {
-            font-size: 0.92rem;
-            font-weight: 700;
+        .upload-icon-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 800;
             color: var(--brand-dark);
         }
 
         .upload-sub {
             font-size: 0.78rem;
             color: var(--text-muted);
-            margin-top: 2px;
+            margin-top: 3px;
         }
 
         .file-selected-bar {
@@ -538,11 +505,11 @@
             justify-content: space-between;
             gap: 10px;
             background: #ECFDF5;
-            border: 1px solid #A7F3D0;
+            border: 1.5px solid #A7F3D0;
             color: #065F46;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 0.84rem;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.86rem;
             font-weight: 700;
         }
 
@@ -575,7 +542,7 @@
             text-decoration: underline;
         }
 
-        /* Click-to-Select Pills */
+        /* 2 & 3. Chips + Inputs */
         .pill-grid {
             display: flex;
             flex-wrap: wrap;
@@ -586,7 +553,7 @@
             background: var(--brand-surface);
             border: 1.5px solid #D1D5DB;
             color: #374151;
-            padding: 9px 14px;
+            padding: 10px 12px;
             border-radius: 10px;
             font-size: 0.84rem;
             font-weight: 700;
@@ -606,18 +573,17 @@
             color: #FFFFFF;
         }
 
-        /* Text Inputs */
         .text-input {
             width: 100%;
-            padding: 12px 14px;
+            padding: 13px 14px;
             border: 1.5px solid #D1D5DB;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 0.95rem;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--brand-dark);
             outline: none;
-            transition: border-color 0.15s ease;
-            background: #fff;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            background: #FFFFFF;
         }
 
         .text-input:focus {
@@ -625,14 +591,15 @@
             box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
         }
 
+        /* 4. WhatsApp Input */
         .phone-wrap {
             display: flex;
             align-items: center;
             border: 1.5px solid #D1D5DB;
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
-            background: #fff;
-            transition: border-color 0.15s ease;
+            background: #FFFFFF;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
         .phone-wrap:focus-within {
@@ -641,7 +608,7 @@
         }
 
         .phone-prefix {
-            padding: 12px 12px 12px 14px;
+            padding: 13px 12px 13px 14px;
             background: var(--brand-bg);
             border-right: 1px solid var(--border-color);
             font-size: 0.92rem;
@@ -652,18 +619,43 @@
         .phone-wrap input {
             border: none;
             outline: none;
-            padding: 12px 14px;
-            font-size: 0.95rem;
+            padding: 13px 14px;
+            font-size: 0.96rem;
             font-weight: 600;
             width: 100%;
             color: var(--brand-dark);
         }
 
+        /* WhatsApp Note Bullet (from wireframe) */
+        .wa-consent-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin: 14px 0 20px;
+            line-height: 1.45;
+        }
+
+        .wa-consent-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--brand-dark);
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
         .error-msg {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
             color: var(--brand-red);
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 700;
-            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 14px;
             display: none;
         }
 
@@ -676,6 +668,7 @@
             border-radius: 12px;
             font-size: 1rem;
             font-weight: 800;
+            letter-spacing: 0.2px;
             cursor: pointer;
             transition: background 0.2s ease, transform 0.1s ease;
             display: flex;
@@ -701,12 +694,12 @@
         .success-box {
             display: none;
             text-align: center;
-            padding: 14px 4px 6px;
+            padding: 10px 4px 4px;
         }
 
         .success-icon {
-            width: 58px;
-            height: 58px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             background: #ECFDF5;
             color: #059669;
@@ -714,21 +707,20 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 14px;
-            font-size: 1.7rem;
+            font-size: 1.75rem;
             font-weight: 900;
         }
 
         .success-box h3 {
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             font-weight: 900;
             margin-bottom: 8px;
-            color: var(--brand-dark);
         }
 
         .success-box p {
             font-size: 0.92rem;
             color: var(--text-muted);
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             line-height: 1.5;
         }
 
@@ -743,7 +735,7 @@
             padding: 14px 16px;
             border-radius: 12px;
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             margin-bottom: 10px;
             transition: background 0.2s ease;
         }
@@ -768,7 +760,7 @@
         .site-footer {
             background: var(--brand-surface);
             border-top: 1px solid var(--border-color);
-            padding: 26px 20px;
+            padding: 24px 20px;
             margin-top: auto;
         }
 
@@ -783,7 +775,7 @@
         }
 
         .footer-copy {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
             font-weight: 500;
         }
@@ -794,7 +786,7 @@
     <!-- HEADER -->
     <header class="site-header">
         <div class="header-inner">
-            <a href="index.html" class="brand-logo">freeinterview<span>.in</span></a>
+            <a href="#" class="brand-logo" onclick="showRolesHome(event)">freeinterview<span>.in</span></a>
             <a href="resume.html" class="header-cta">Free Resume Maker →</a>
         </div>
     </header>
@@ -802,12 +794,11 @@
     <!-- RUNNING BANNER -->
     <div class="ticker-wrap" aria-label="Announcements">
         <div class="ticker-track">
-            <!-- Track 1 -->
             <span class="ticker-item"><span class="ticker-dot"></span> 100% Free Interviews — Zero Candidate Fees</span>
             <span class="ticker-item"><span class="ticker-dot"></span> Direct HR Calls Within 24–48 Hours</span>
             <span class="ticker-item"><span class="ticker-dot"></span> Urgent Hiring: Accountant, Sales, HR &amp; Office Staff</span>
             <span class="ticker-item"><span class="ticker-dot"></span> No Registration Charges Ever</span>
-            <!-- Track 2 (Seamless Loop Duplicate) -->
+            <!-- Seamless Loop Duplicate -->
             <span class="ticker-item"><span class="ticker-dot"></span> 100% Free Interviews — Zero Candidate Fees</span>
             <span class="ticker-item"><span class="ticker-dot"></span> Direct HR Calls Within 24–48 Hours</span>
             <span class="ticker-item"><span class="ticker-dot"></span> Urgent Hiring: Accountant, Sales, HR &amp; Office Staff</span>
@@ -815,231 +806,177 @@
         </div>
     </div>
 
-    <!-- MAIN CONTENT -->
     <main class="main-container">
-        <section class="hero">
-            <div class="hero-pill"><span class="live-dot"></span> Active Hiring</div>
-            <h1>Select your role. Get a direct interview call.</h1>
-            <p>Apply in under 30 seconds. No long forms, no consultancy fees.</p>
-        </section>
 
-        <!-- 2x2 JOB CATEGORY GRID -->
-        <section class="roles-grid">
+        <!-- ================= VIEW 1: HOME JOB GRID ================= -->
+        <div id="rolesHomeView" class="view-section">
+            <section class="hero">
+                <div class="hero-pill"><span class="live-dot"></span> Active Hiring</div>
+                <h1>Select your role. Get a direct interview call.</h1>
+                <p>Apply in under 30 seconds. Zero consultancy fees, ever.</p>
+            </section>
 
-            <!-- 1. ACCOUNTANT -->
-            <div class="role-card" onclick="openApplyModal('Accountant')">
-                <div>
-                    <div class="role-top">
-                        <div class="role-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
-                        </div>
-                        <span class="role-badge">Hiring Now</span>
+            <section class="roles-grid" id="rolesGrid"></section>
+
+            <section class="resume-strip">
+                <div class="resume-strip-text">
+                    <h3>Don't have a resume on your phone?</h3>
+                    <p>Skip the cyber cafe. Build a clean, recruiter-ready PDF resume in 2 minutes for free.</p>
+                </div>
+                <a href="resume.html" class="resume-strip-btn">Build Free Resume →</a>
+            </section>
+        </div>
+
+        <!-- ================= VIEW 2: OPENED ROLE APPLICATION PAGE ================= -->
+        <div id="roleDetailView" class="view-section view-hidden">
+            <div class="role-detail-wrap">
+                <button type="button" class="back-roles-btn" onclick="showRolesHome()">← All Job Roles</button>
+
+                <div class="apply-card">
+                    <div class="apply-card-head">
+                        <h1 class="apply-role-title" id="detailRoleTitle">ACCOUNTANT</h1>
+                        <div class="apply-role-salary" id="detailRoleSalary">SALARY ₹15,000 – ₹50,000</div>
                     </div>
-                    <div class="role-info" style="margin-top: 16px;">
-                        <h2>Accountant</h2>
-                        <p>Tally Prime, GST filing, billing, reconciliation, and daily accounts handling.</p>
-                        <div class="role-meta">
-                            <span class="meta-tag">Full-Time</span>
-                            <span class="meta-tag">Fresher &amp; Experienced</span>
+
+                    <!-- APPLICATION FORM -->
+                    <form id="applyForm" onsubmit="submitApplication(event)" novalidate>
+                        <input type="hidden" id="selectedRoleKey" value="">
+
+                        <!-- 1. UPLOAD RESUME -->
+                        <div class="form-group">
+                            <label class="form-label">Upload Resume <span class="req">*</span></label>
+
+                            <div class="upload-zone" id="uploadZone">
+                                <input type="file" id="inpResume" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleFileSelect(this)">
+                                <div class="upload-icon-row">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    <span>Tap to Upload Resume</span>
+                                </div>
+                                <div class="upload-sub">PDF, DOC, or Photo (Max 5 MB)</div>
+                            </div>
+
+                            <div class="file-selected-bar" id="fileSelectedBar">
+                                <span class="file-name-text" id="fileNameDisplay">resume.pdf</span>
+                                <button type="button" class="clear-file-btn" onclick="clearSelectedFile()">Remove</button>
+                            </div>
+
+                            <a href="resume.html" class="no-resume-link">No resume? Build one free in 2 mins →</a>
                         </div>
+
+                        <!-- 2. WORK EXPERIENCE -->
+                        <div class="form-group">
+                            <label class="form-label">Work Experience <span class="req">*</span></label>
+                            <div class="pill-grid" id="expPills">
+                                <button type="button" class="pill-btn" onclick="selectExp(this, 'Fresher')">Fresher</button>
+                                <button type="button" class="pill-btn" onclick="selectExp(this, '0 - 1 Year')">0–1 Yr</button>
+                                <button type="button" class="pill-btn" onclick="selectExp(this, '1 - 3 Years')">1–3 Yrs</button>
+                                <button type="button" class="pill-btn" onclick="selectExp(this, '3 - 5 Years')">3–5 Yrs</button>
+                                <button type="button" class="pill-btn" onclick="selectExp(this, '5+ Years')">5+ Yrs</button>
+                            </div>
+                            <input type="hidden" id="inpExp" value="">
+                        </div>
+
+                        <!-- 3. LAST SALARY -->
+                        <div class="form-group">
+                            <label class="form-label" id="salaryLabel">Last Monthly Salary <span class="req">*</span></label>
+                            <div class="pill-grid" id="salaryPills" style="margin-bottom: 10px;">
+                                <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹10,000 - ₹15,000')">₹10k–15k</button>
+                                <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹15,000 - ₹25,000')">₹15k–25k</button>
+                                <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹25,000 - ₹40,000')">₹25k–40k</button>
+                                <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹40,000+')">₹40k+</button>
+                            </div>
+                            <input type="text" id="inpSalary" class="text-input" placeholder="Or type exact monthly salary (e.g. 18,000)" oninput="clearSalaryChips()">
+                        </div>
+
+                        <!-- 4. WHATSAPP NO. -->
+                        <div class="form-group" style="margin-bottom: 6px;">
+                            <label class="form-label">WhatsApp No. <span class="req">*</span></label>
+                            <div class="phone-wrap">
+                                <span class="phone-prefix">+91</span>
+                                <input type="tel" id="inpWhatsapp" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit WhatsApp number" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                            </div>
+                        </div>
+
+                        <!-- WHATSAPP CONSENT BULLET -->
+                        <div class="wa-consent-note">
+                            <span class="wa-consent-dot"></span>
+                            <span>We'll use your WhatsApp number to send you future job updates</span>
+                        </div>
+
+                        <div class="error-msg" id="formError">Please complete all required fields.</div>
+
+                        <!-- APPLY BUTTON -->
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span>Apply Now</span>
+                            <span>→</span>
+                        </button>
+                    </form>
+
+                    <!-- SUCCESS STATE -->
+                    <div class="success-box" id="successBox">
+                        <div class="success-icon">✓</div>
+                        <h3>Application Submitted!</h3>
+                        <p>We received your profile for <strong id="successRoleName"></strong>. If shortlisted, you'll get a direct interview update on WhatsApp.</p>
+                        <a href="https://whatsapp.com/channel/0029Vb95jUBBVJkvPuyslk3h" target="_blank" class="wa-btn">
+                            Join our WhatsApp Channel for Daily Job Updates
+                        </a>
+                        <button type="button" class="done-btn" onclick="showRolesHome()">Browse Other Roles</button>
                     </div>
                 </div>
-                <button class="role-apply-btn" type="button">
-                    <span>Apply for Accountant</span>
-                    <span>→</span>
-                </button>
             </div>
+        </div>
 
-            <!-- 2. SALES -->
-            <div class="role-card" onclick="openApplyModal('Sales')">
-                <div>
-                    <div class="role-top">
-                        <div class="role-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                        </div>
-                        <span class="role-badge">Urgent</span>
-                    </div>
-                    <div class="role-info" style="margin-top: 16px;">
-                        <h2>Sales</h2>
-                        <p>Field sales, showroom executives, B2B/B2C client handling, and telesales roles.</p>
-                        <div class="role-meta">
-                            <span class="meta-tag">Fixed + Incentives</span>
-                            <span class="meta-tag">Fresher &amp; Experienced</span>
-                        </div>
-                    </div>
-                </div>
-                <button class="role-apply-btn" type="button">
-                    <span>Apply for Sales</span>
-                    <span>→</span>
-                </button>
-            </div>
-
-            <!-- 3. HR -->
-            <div class="role-card" onclick="openApplyModal('HR')">
-                <div>
-                    <div class="role-top">
-                        <div class="role-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        </div>
-                        <span class="role-badge">Hiring Now</span>
-                    </div>
-                    <div class="role-info" style="margin-top: 16px;">
-                        <h2>HR</h2>
-                        <p>Recruitment coordination, candidate screening, payroll support, and office admin.</p>
-                        <div class="role-meta">
-                            <span class="meta-tag">Office Role</span>
-                            <span class="meta-tag">Fresher &amp; Experienced</span>
-                        </div>
-                    </div>
-                </div>
-                <button class="role-apply-btn" type="button">
-                    <span>Apply for HR</span>
-                    <span>→</span>
-                </button>
-            </div>
-
-            <!-- 4. OFFICE BOY -->
-            <div class="role-card" onclick="openApplyModal('Office Boy')">
-                <div>
-                    <div class="role-top">
-                        <div class="role-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                        </div>
-                        <span class="role-badge">Immediate Join</span>
-                    </div>
-                    <div class="role-info" style="margin-top: 16px;">
-                        <h2>Office Boy</h2>
-                        <p>Office assistance, document handling, hospitality, and daily support tasks.</p>
-                        <div class="role-meta">
-                            <span class="meta-tag">Day Shift</span>
-                            <span class="meta-tag">10th / 12th Pass</span>
-                        </div>
-                    </div>
-                </div>
-                <button class="role-apply-btn" type="button">
-                    <span>Apply for Office Boy</span>
-                    <span>→</span>
-                </button>
-            </div>
-
-        </section>
-
-        <!-- RESUME BUILDER TIE-IN -->
-        <section class="resume-strip">
-            <div class="resume-strip-text">
-                <h3>Don't have a resume on your phone?</h3>
-                <p>Skip the cyber cafe. Build a clean, recruiter-ready PDF resume in 2 minutes for free.</p>
-            </div>
-            <a href="resume.html" class="resume-strip-btn">Build Free Resume →</a>
-        </section>
     </main>
 
     <!-- FOOTER -->
     <footer class="site-footer">
         <div class="footer-inner">
-            <a href="index.html" class="brand-logo">freeinterview<span>.in</span></a>
+            <a href="#" class="brand-logo" onclick="showRolesHome(event)">freeinterview<span>.in</span></a>
             <div class="footer-copy">&copy; 2026 freeinterview.in — 100% Free Candidate Interviews.</div>
         </div>
     </footer>
 
-    <!-- APPLICATION MODAL / BOTTOM SHEET -->
-    <div class="modal-backdrop" id="applyModal" onclick="handleBackdropClick(event)">
-        <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalRoleTitle">
-            
-            <div class="modal-header">
-                <div>
-                    <div class="modal-role-tag">Quick Application</div>
-                    <h2 class="modal-title" id="modalRoleTitle">Apply for Accountant</h2>
-                </div>
-                <button class="modal-close" type="button" onclick="closeApplyModal()" aria-label="Close">✕</button>
-            </div>
-
-            <!-- FORM STATE -->
-            <form id="applyForm" onsubmit="submitApplication(event)" novalidate>
-                <input type="hidden" id="selectedRole" value="">
-
-                <!-- 1. UPLOAD RESUME -->
-                <div class="form-group">
-                    <label class="form-label">1. Upload Resume <span class="req">*</span></label>
-                    
-                    <div class="upload-zone" id="uploadZone">
-                        <input type="file" id="inpResume" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleFileSelect(this)">
-                        <div class="upload-title">Tap to upload PDF / DOC / Photo</div>
-                        <div class="upload-sub">Max file size: 5 MB</div>
-                    </div>
-
-                    <div class="file-selected-bar" id="fileSelectedBar">
-                        <span class="file-name-text" id="fileNameDisplay">resume.pdf</span>
-                        <button type="button" class="clear-file-btn" onclick="clearSelectedFile()">Remove</button>
-                    </div>
-
-                    <a href="resume.html" class="no-resume-link">No resume? Create one free in 2 mins →</a>
-                </div>
-
-                <!-- 2. WORK EXPERIENCE (1-TAP CHIPS) -->
-                <div class="form-group">
-                    <label class="form-label">2. Work Experience <span class="req">*</span></label>
-                    <div class="pill-grid" id="expPills">
-                        <button type="button" class="pill-btn" onclick="selectExp(this, 'Fresher')">Fresher</button>
-                        <button type="button" class="pill-btn" onclick="selectExp(this, '0 - 1 Year')">0–1 Yr</button>
-                        <button type="button" class="pill-btn" onclick="selectExp(this, '1 - 3 Years')">1–3 Yrs</button>
-                        <button type="button" class="pill-btn" onclick="selectExp(this, '3 - 5 Years')">3–5 Yrs</button>
-                        <button type="button" class="pill-btn" onclick="selectExp(this, '5+ Years')">5+ Yrs</button>
-                    </div>
-                    <input type="hidden" id="inpExp" value="">
-                </div>
-
-                <!-- 3. LAST SALARY (SMART TOGGLE FOR FRESHERS) -->
-                <div class="form-group">
-                    <label class="form-label" id="salaryLabel">3. Last Monthly Salary (₹) <span class="req">*</span></label>
-                    <div class="pill-grid" id="salaryPills" style="margin-bottom: 10px;">
-                        <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹10,000 - ₹15,000')">₹10k–15k</button>
-                        <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹15,000 - ₹25,000')">₹15k–25k</button>
-                        <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹25,000 - ₹40,000')">₹25k–40k</button>
-                        <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹40,000+')">₹40k+</button>
-                    </div>
-                    <input type="text" id="inpSalary" class="text-input" placeholder="Or type exact monthly salary (e.g. 18,000)" oninput="clearSalaryChips()">
-                </div>
-
-                <!-- 4. FULL NAME & WHATSAPP NO. -->
-                <div class="form-group">
-                    <label class="form-label">4. Full Name <span class="req">*</span></label>
-                    <input type="text" id="inpFullName" class="text-input" placeholder="Enter your full name" autocomplete="name">
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">5. WhatsApp Number <span class="req">*</span></label>
-                    <div class="phone-wrap">
-                        <span class="phone-prefix">+91</span>
-                        <input type="tel" id="inpWhatsapp" inputmode="numeric" maxlength="10" placeholder="10-digit WhatsApp number" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-                    </div>
-                </div>
-
-                <div class="error-msg" id="formError">Please complete all required fields.</div>
-
-                <button type="submit" class="submit-btn" id="submitBtn">
-                    <span>Submit Application</span>
-                    <span>→</span>
-                </button>
-            </form>
-
-            <!-- SUCCESS STATE -->
-            <div class="success-box" id="successBox">
-                <div class="success-icon">✓</div>
-                <h3>Application Received!</h3>
-                <p>Our recruitment team has received your profile for <strong id="successRoleName"></strong>. If shortlisted, you will receive a direct interview call on WhatsApp.</p>
-                <a href="https://whatsapp.com/channel/0029Vb95jUBBVJkvPuyslk3h" target="_blank" class="wa-btn">
-                    Join our WhatsApp Channel for Daily Job Updates
-                </a>
-                <button type="button" class="done-btn" onclick="closeApplyModal()">Back to Roles</button>
-            </div>
-
-        </div>
-    </div>
-
     <script>
         // ======================================================
-        // BACKEND WEBHOOK (Paste your Apps Script Web App URL here)
+        // 1. EDIT JOB ROLES & SALARIES HERE
+        // ======================================================
+        const ROLES = [
+            {
+                key: "accountant",
+                title: "Accountant",
+                salary: "₹15,000 – ₹50,000",
+                badge: "Hiring Now",
+                desc: "Tally Prime, GST filing, billing, reconciliation, and daily accounts handling.",
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>`
+            },
+            {
+                key: "sales",
+                title: "Sales",
+                salary: "₹12,000 – ₹40,000",
+                badge: "Urgent",
+                desc: "Field sales, showroom executives, B2B/B2C client handling, and telesales roles.",
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`
+            },
+            {
+                key: "hr",
+                title: "HR",
+                salary: "₹15,000 – ₹35,000",
+                badge: "Hiring Now",
+                desc: "Recruitment coordination, candidate screening, payroll support, and office admin.",
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+            },
+            {
+                key: "office-boy",
+                title: "Office Boy",
+                salary: "₹8,000 – ₹15,000",
+                badge: "Immediate Join",
+                desc: "Office assistance, document handling, hospitality, and daily support tasks.",
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`
+            }
+        ];
+
+        // ======================================================
+        // 2. BACKEND WEBHOOK (Paste Apps Script Web App URL)
         // ======================================================
         const APPLY_DB_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
 
@@ -1047,37 +984,90 @@
         let selectedFileName = "";
         let selectedFileMime = "";
 
-        // Open modal pre-filled with selected role
-        function openApplyModal(roleName) {
-            document.getElementById('selectedRole').value = roleName;
-            document.getElementById('modalRoleTitle').innerText = `Apply for ${roleName}`;
-            document.getElementById('successRoleName').innerText = roleName;
+        // Render 2x2 Home Grid
+        function renderRolesGrid() {
+            const grid = document.getElementById('rolesGrid');
+            grid.innerHTML = ROLES.map(role => `
+                <div class="role-card" onclick="openRole('${role.key}')">
+                    <div>
+                        <div class="role-top">
+                            <div class="role-icon">${role.icon}</div>
+                            <span class="role-badge">${role.badge}</span>
+                        </div>
+                        <div class="role-info">
+                            <h2>${role.title}</h2>
+                            <div class="role-card-salary">Salary: ${role.salary}</div>
+                            <p>${role.desc}</p>
+                        </div>
+                    </div>
+                    <button class="role-apply-btn" type="button">
+                        <span>Open &amp; Apply</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            `).join('');
+        }
 
-            // Reset state
+        // Open Dedicated Role View (also supports direct shareable links like #accountant)
+        function openRole(roleKey, pushHash = true) {
+            const role = ROLES.find(r => r.key === roleKey);
+            if (!role) {
+                showRolesHome();
+                return;
+            }
+
+            document.getElementById('selectedRoleKey').value = role.title;
+            document.getElementById('detailRoleTitle').innerText = role.title;
+            document.getElementById('detailRoleSalary').innerText = `SALARY ${role.salary}`;
+            document.getElementById('successRoleName').innerText = role.title;
+
+            resetFormUI();
+
+            document.getElementById('rolesHomeView').classList.add('view-hidden');
+            document.getElementById('roleDetailView').classList.remove('view-hidden');
+
+            if (pushHash && window.location.hash !== '#' + role.key) {
+                window.location.hash = role.key;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showRolesHome(e) {
+            if (e) e.preventDefault();
+            document.getElementById('roleDetailView').classList.add('view-hidden');
+            document.getElementById('rolesHomeView').classList.remove('view-hidden');
+            if (window.location.hash) {
+                history.pushState("", document.title, window.location.pathname + window.location.search);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetFormUI() {
             document.getElementById('applyForm').style.display = 'block';
             document.getElementById('successBox').style.display = 'none';
-            document.getElementById('formError').style.display = 'none';
-
-            document.getElementById('applyModal').classList.add('active');
-            document.body.classList.add('modal-open');
+            document.getElementById('applyForm').reset();
+            clearSelectedFile();
+            document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('selected'));
+            document.getElementById('inpExp').value = "";
+            document.getElementById('salaryLabel').innerHTML = 'Last Monthly Salary <span class="req">*</span>';
+            document.getElementById('inpSalary').placeholder = 'Or type exact monthly salary (e.g. 18,000)';
+            hideError();
         }
 
-        function closeApplyModal() {
-            document.getElementById('applyModal').classList.remove('active');
-            document.body.classList.remove('modal-open');
-        }
-
-        function handleBackdropClick(e) {
-            if (e.target.id === 'applyModal') {
-                closeApplyModal();
+        // Handle Browser Back/Forward & Direct Links (#accountant, #sales, etc.)
+        function syncViewFromHash() {
+            const hash = window.location.hash.replace('#', '').toLowerCase();
+            if (hash && ROLES.some(r => r.key === hash)) {
+                openRole(hash, false);
+            } else {
+                document.getElementById('roleDetailView').classList.add('view-hidden');
+                document.getElementById('rolesHomeView').classList.remove('view-hidden');
             }
         }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeApplyModal();
-        });
+        window.addEventListener('hashchange', syncViewFromHash);
 
-        // Handle Resume File Upload (converts to Base64 for Google Drive upload via Apps Script)
+        // File Upload -> Base64
         function handleFileSelect(input) {
             const file = input.files[0];
             if (!file) return;
@@ -1093,7 +1083,7 @@
 
             const reader = new FileReader();
             reader.onload = function(e) {
-                selectedFileData = e.target.result.split(',')[1]; // Pure Base64
+                selectedFileData = e.target.result.split(',')[1];
                 document.getElementById('uploadZone').style.display = 'none';
                 document.getElementById('fileNameDisplay').innerText = file.name;
                 document.getElementById('fileSelectedBar').style.display = 'flex';
@@ -1111,7 +1101,7 @@
             document.getElementById('uploadZone').style.display = 'block';
         }
 
-        // Experience 1-Tap Chips + Smart Salary Label Switch
+        // Work Experience Chips + Smart Salary Switch for Freshers
         function selectExp(btn, value) {
             document.querySelectorAll('#expPills .pill-btn').forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
@@ -1121,16 +1111,15 @@
             const salaryInput = document.getElementById('inpSalary');
 
             if (value === 'Fresher') {
-                salaryLabel.innerHTML = '3. Expected Monthly Salary (₹) <span class="req">*</span>';
+                salaryLabel.innerHTML = 'Expected Monthly Salary <span class="req">*</span>';
                 salaryInput.placeholder = 'Or type expected salary (e.g. 12,000)';
             } else {
-                salaryLabel.innerHTML = '3. Last Monthly Salary (₹) <span class="req">*</span>';
+                salaryLabel.innerHTML = 'Last Monthly Salary <span class="req">*</span>';
                 salaryInput.placeholder = 'Or type exact monthly salary (e.g. 18,000)';
             }
             hideError();
         }
 
-        // Salary 1-Tap Chips
         function selectSalaryChip(btn, value) {
             document.querySelectorAll('#salaryPills .pill-btn').forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
@@ -1152,31 +1141,27 @@
             document.getElementById('formError').style.display = 'none';
         }
 
-        // Submit Handler
+        // Submit Application
         async function submitApplication(e) {
             e.preventDefault();
             hideError();
 
-            const role = document.getElementById('selectedRole').value;
+            const role = document.getElementById('selectedRoleKey').value;
             const exp = document.getElementById('inpExp').value;
             const salary = document.getElementById('inpSalary').value.trim();
-            const fullName = document.getElementById('inpFullName').value.trim();
             const whatsapp = document.getElementById('inpWhatsapp').value.trim();
 
             if (!selectedFileData) {
-                return showError("Please upload your resume (or build one free using the link above).");
+                return showError("Please upload your resume (or create one free using the link above).");
             }
             if (!exp) {
                 return showError("Please select your work experience.");
             }
             if (!salary) {
-                return showError("Please select or enter your salary.");
-            }
-            if (!fullName) {
-                return showError("Please enter your full name.");
+                return showError("Please select or enter your monthly salary.");
             }
             if (!/^[6-9]\d{9}$/.test(whatsapp)) {
-                return showError("Please enter a valid 10-digit Indian WhatsApp number.");
+                return showError("Please enter a valid 10-digit WhatsApp number.");
             }
 
             const submitBtn = document.getElementById('submitBtn');
@@ -1185,7 +1170,6 @@
 
             const payload = {
                 role: role,
-                fullName: fullName,
                 whatsapp: "+91" + whatsapp,
                 experience: exp,
                 salary: salary,
@@ -1203,22 +1187,20 @@
                     });
                 }
 
-                // Show success UI
                 document.getElementById('applyForm').style.display = 'none';
                 document.getElementById('successBox').style.display = 'block';
-
-                // Clear form for next use
-                document.getElementById('applyForm').reset();
-                clearSelectedFile();
-                document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('selected'));
-                document.getElementById('inpExp').value = "";
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             } catch (err) {
-                showError("Network issue. Please try again.");
+                showError("Network error. Please try again.");
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span>Submit Application</span><span>→</span>';
+                submitBtn.innerHTML = '<span>Apply Now</span><span>→</span>';
             }
         }
+
+        // Init
+        renderRolesGrid();
+        syncViewFromHash();
     </script>
 </body>
 </html>
