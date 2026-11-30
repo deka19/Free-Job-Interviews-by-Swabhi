@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Admin Command Center | freeinterview.in</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,9 +39,9 @@
         .login-card {
             background: var(--surface);
             width: 100%;
-            max-width: 430px;
+            max-width: 400px;
             border-radius: 18px;
-            padding: 32px 26px;
+            padding: 34px 28px;
             box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5);
             text-align: center;
         }
@@ -78,46 +78,15 @@
             background: #FEF2F2;
             border: 1px solid #FECACA;
             color: var(--red);
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 700;
-            padding: 9px 12px;
+            padding: 10px 12px;
             border-radius: 8px;
             margin-bottom: 12px;
             display: none;
-            text-align: left;
+            text-align: center;
             line-height: 1.4;
         }
-        .diag-box {
-            margin-top: 18px;
-            padding-top: 14px;
-            border-top: 1px solid var(--border);
-            text-align: left;
-        }
-        .diag-toggle {
-            background: none;
-            border: none;
-            color: var(--muted);
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-        }
-        .diag-toggle:hover { color: var(--dark); }
-        .diag-body { margin-top: 10px; display: none; }
-        .diag-status {
-            margin-top: 8px;
-            font-size: 0.76rem;
-            font-weight: 700;
-            padding: 8px 10px;
-            border-radius: 8px;
-            display: none;
-            line-height: 1.4;
-        }
-        .diag-ok { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
-        .diag-err { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
 
         /* ================= BUTTONS ================= */
         .btn {
@@ -148,6 +117,14 @@
 
         /* ================= SHELL ================= */
         .app-shell { display: none; min-height: 100vh; }
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            z-index: 240;
+        }
+        .sidebar-overlay.active { display: block; }
         .sidebar {
             position: fixed;
             top: 0; left: 0; bottom: 0;
@@ -329,8 +306,8 @@
 
         /* ================= TABLE ================= */
         .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-        .table-scroll { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; min-width: 1060px; }
+        .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { width: 100%; border-collapse: collapse; min-width: 1040px; }
         th {
             text-align: left;
             font-size: 0.7rem;
@@ -413,7 +390,7 @@
         .bulk-sel { background: #1E293B; color: #fff; border: 1px solid #334155; padding: 7px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; outline: none; }
 
         /* ================= KANBAN ================= */
-        .kanban-grid { display: none; grid-template-columns: repeat(6, minmax(235px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 12px; }
+        .kanban-grid { display: none; grid-template-columns: repeat(6, minmax(235px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
         .kanban-col { background: #E2E8F0; border-radius: 12px; padding: 10px; min-height: 460px; display: flex; flex-direction: column; gap: 8px; }
         .kanban-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; padding: 4px 4px 6px; }
         .kanban-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 11px; cursor: pointer; }
@@ -427,13 +404,13 @@
         .bar-fill { height: 100%; border-radius: 999px; }
 
         /* ================= JOBS & TICKER ================= */
-        .jobs-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+        .jobs-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
         .job-admin-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
         .job-admin-card.paused { opacity: 0.65; background: #F8FAFC; }
         .job-status-pill { font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
         .pill-active { background: #ECFDF5; color: #065F46; }
         .pill-paused { background: #E2E8F0; color: #475569; }
-        .ticker-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; margin-top: 14px; }
+        .ticker-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 14px; }
         .ticker-row-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
         /* ================= DRAWER & MODALS ================= */
@@ -477,6 +454,7 @@
         .section-view { display: none; }
         .section-view.active { display: block; }
 
+        /* ================= RESPONSIVE & MOBILE POLISH ================= */
         @media (max-width: 1200px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
         @media (max-width: 900px) {
             .sidebar { transform: translateX(-100%); }
@@ -484,12 +462,28 @@
             .main-area { margin-left: 0; }
             .menu-toggle { display: inline-flex; }
             .analytics-grid { grid-template-columns: 1fr; }
-            .content-wrap { padding: 16px 14px 100px; }
-            .topbar { padding: 12px 14px; }
+            .content-wrap { padding: 14px 12px 100px; }
+            .topbar { padding: 10px 14px; }
         }
         @media (max-width: 600px) {
-            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .login-screen { padding: 16px; }
+            .login-card { padding: 26px 20px; border-radius: 16px; }
+            .pin-input, .inp, .sel, .form-field input, .form-field select, .form-field textarea {
+                font-size: 16px;
+            }
+            .topbar { flex-wrap: wrap; gap: 8px; }
+            .topbar-actions { width: 100%; justify-content: flex-end; }
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .kpi-card { padding: 12px; }
+            .kpi-val { font-size: 1.35rem; }
+            .pills-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+            .pill { flex-shrink: 0; }
+            .filter-grid { flex-direction: column; align-items: stretch; }
+            .search-box, .sal-inp, .filter-grid .sel { width: 100%; min-width: 0; }
             .detail-grid, .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
+            .drawer-panel { max-width: 100%; padding: 16px 14px 28px; }
+            .resume-iframe { height: 380px; }
+            .bulk-bar { bottom: 10px; padding: 10px 12px; gap: 6px; width: 94vw; justify-content: center; }
         }
     </style>
 </head>
@@ -501,32 +495,15 @@
             <span class="role-pill">Founder / Admin Only</span>
             <div class="login-brand">freeinterview<span>.in</span></div>
             <div class="login-sub">Admin Command Center</div>
-            <input type="password" id="pinInput" class="pin-input" placeholder="Admin PIN" autocomplete="current-password" required>
+            <input type="password" id="pinInput" class="pin-input" inputmode="numeric" placeholder="Enter Admin PIN" autocomplete="current-password" required>
             <div class="login-error" id="loginError"></div>
             <button type="submit" class="btn btn-red" id="loginBtn" style="width:100%; padding:14px;">Unlock Admin Panel →</button>
-
-            <div class="diag-box">
-                <button type="button" class="diag-toggle" onclick="toggleDiag()">
-                    <span>⚙ Connection Settings &amp; Test</span>
-                    <span id="diagArrow">▾</span>
-                </button>
-                <div class="diag-body" id="diagBody">
-                    <div class="form-field" style="margin-bottom:8px;">
-                        <label>Apps Script Web App URL (/exec)</label>
-                        <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
-                    </div>
-                    <div style="display:flex; gap:8px;">
-                        <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="saveAndTestConnection()">Test Connection</button>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="resetApiUrl()">Reset Default</button>
-                    </div>
-                    <div class="diag-status" id="diagStatus"></div>
-                </div>
-            </div>
         </form>
     </div>
 
     <!-- ================= MAIN ADMIN SHELL ================= -->
     <div class="app-shell" id="appShell">
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-brand">
@@ -569,7 +546,7 @@
         <div class="main-area">
             <header class="topbar">
                 <div class="topbar-left">
-                    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+                    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
                     <div>
                         <h1 class="page-title" id="pageTitle">Candidate Pipeline</h1>
                         <div class="sync-meta" id="lastSyncText">Ready</div>
@@ -785,11 +762,7 @@
                 <!-- ================= VIEW 5: SETTINGS ================= -->
                 <section class="section-view" id="view-settings">
                     <div class="panel-card" style="max-width:640px;">
-                        <h2 style="font-size:1.05rem; font-weight:900; margin-bottom:12px;">WhatsApp &amp; Backend Configuration</h2>
-                        <div class="form-field">
-                            <label>Apps Script Web App URL (/exec)</label>
-                            <input type="url" id="setApiUrl">
-                        </div>
+                        <h2 style="font-size:1.05rem; font-weight:900; margin-bottom:12px;">WhatsApp &amp; Office Defaults</h2>
                         <div class="form-field">
                             <label>Brand / HR Signature</label>
                             <input type="text" id="setBrand" placeholder="freeinterview.in HR Team">
@@ -1009,7 +982,7 @@
             <form onsubmit="saveManualCandidate(event)">
                 <div class="form-row-2">
                     <div class="form-field"><label>Full Name *</label><input type="text" id="mcName" required></div>
-                    <div class="form-field"><label>WhatsApp (10 digits) *</label><input type="tel" id="mcPhone" maxlength="10" required></div>
+                    <div class="form-field"><label>WhatsApp (10 digits) *</label><input type="tel" id="mcPhone" inputmode="numeric" maxlength="10" required></div>
                 </div>
                 <div class="form-row-2">
                     <div class="form-field"><label>Role Applied *</label><input type="text" id="mcRole" required></div>
@@ -1033,13 +1006,8 @@
     <div class="toast" id="toast">Saved!</div>
 
     <script>
-        const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbxNgMEB4M0X6mtB2btcjj44FtaXIDL4taqlmp4g-zGgvtunF8ou595sFFPdebsZWb3QTw/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbxNgMEB4M0X6mtB2btcjj44FtaXIDL4taqlmp4g-zGgvtunF8ou595sFFPdebsZWb3QTw/exec";
         const STATUSES = ["New", "Called", "Interview Scheduled", "Selected", "Rejected", "No Answer"];
-
-        function getApiUrl() {
-            return localStorage.getItem("fi_api_url") || DEFAULT_API_URL;
-        }
-        document.getElementById("apiUrlInput").value = getApiUrl();
 
         let ADMIN_PIN = sessionStorage.getItem("fi_admin_pin") || "";
         let CURRENT_USER = JSON.parse(sessionStorage.getItem("fi_admin_user") || "null");
@@ -1071,10 +1039,17 @@
             window._tt = setTimeout(() => { t.style.display = "none"; }, 2800);
         }
 
-        // Safe JSON parser with human-readable Google Apps Script diagnostics
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("open");
+            document.getElementById("sidebarOverlay").classList.toggle("active");
+        }
+        function closeSidebar() {
+            document.getElementById("sidebar").classList.remove("open");
+            document.getElementById("sidebarOverlay").classList.remove("active");
+        }
+
         async function apiPost(payload) {
-            const url = getApiUrl();
-            const res = await fetch(url, {
+            const res = await fetch(API_URL, {
                 method: "POST",
                 redirect: "follow",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1082,65 +1057,9 @@
             });
             const raw = await res.text();
             if (raw.trim().startsWith("<")) {
-                throw new Error("Google returned an HTML page instead of JSON. In Apps Script, verify Deploy > Manage deployments has 'Who has access: Anyone' and 'Execute as: Me', then deploy a New Version.");
+                throw new Error("Connection error. Please try again.");
             }
-            try {
-                return JSON.parse(raw);
-            } catch (_) {
-                throw new Error("Unexpected backend response: " + raw.slice(0, 120));
-            }
-        }
-
-        // ================= CONNECTION DIAGNOSTICS =================
-        function toggleDiag() {
-            const b = document.getElementById("diagBody");
-            const open = b.style.display === "block";
-            b.style.display = open ? "none" : "block";
-            document.getElementById("diagArrow").innerText = open ? "▾" : "▴";
-        }
-
-        function resetApiUrl() {
-            localStorage.removeItem("fi_api_url");
-            document.getElementById("apiUrlInput").value = DEFAULT_API_URL;
-            showToast("Reset to default URL");
-        }
-
-        async function saveAndTestConnection() {
-            const url = document.getElementById("apiUrlInput").value.trim();
-            const st = document.getElementById("diagStatus");
-            if (!url.startsWith("https://script.google.com/")) {
-                st.className = "diag-status diag-err";
-                st.innerText = "URL must start with https://script.google.com/macros/s/... and end with /exec";
-                st.style.display = "block";
-                return;
-            }
-            localStorage.setItem("fi_api_url", url);
-            st.className = "diag-status";
-            st.style.background = "#F1F5F9";
-            st.style.color = "#334155";
-            st.innerText = "Testing connection to Apps Script...";
-            st.style.display = "block";
-
-            try {
-                const res = await fetch(url + "?action=publicData", { redirect: "follow" });
-                const raw = await res.text();
-                if (raw.trim().startsWith("<")) {
-                    st.className = "diag-status diag-err";
-                    st.innerText = "❌ Connected, but Google returned an HTML page. Fix: In Apps Script click Deploy > Manage deployments → Edit → set 'Who has access' to 'Anyone' → Version: New version → Deploy.";
-                    return;
-                }
-                const data = JSON.parse(raw);
-                if (data.result === "success" && Array.isArray(data.jobs)) {
-                    st.className = "diag-status diag-ok";
-                    st.innerText = `✅ Backend Live! Found ${data.jobs.length} active job(s). You can log in with Admin PIN 1705 now.`;
-                } else {
-                    st.className = "diag-status diag-err";
-                    st.innerText = "❌ Script replied with error: " + (data.message || "Outdated Code.gs deployed.");
-                }
-            } catch (e) {
-                st.className = "diag-status diag-err";
-                st.innerText = "❌ Could not reach URL. Double-check the /exec link from Deploy > Manage deployments.";
-            }
+            return JSON.parse(raw);
         }
 
         // ================= AUTH =================
@@ -1159,7 +1078,7 @@
                 if (data.result === "success") {
                     if (data.user && data.user.role !== "admin") {
                         ADMIN_PIN = "";
-                        err.innerHTML = 'That is the HR Coordinator PIN. Please log in at <a href="hr.html" style="color:var(--red); font-weight:900;">hr.html →</a>';
+                        err.innerHTML = 'This is an HR PIN. Please log in at <a href="hr.html" style="color:var(--red); font-weight:900;">hr.html →</a>';
                         err.style.display = "block";
                         return;
                     }
@@ -1169,16 +1088,16 @@
                     showApp();
                 } else if (data.result === "unauthorized") {
                     ADMIN_PIN = "";
-                    err.innerText = "Invalid Admin PIN. (Ensure Code.gs is deployed as a New Version.)";
+                    err.innerText = "Invalid PIN. Please try again.";
                     err.style.display = "block";
                 } else {
                     ADMIN_PIN = "";
-                    err.innerText = data.message || "Backend error. Click 'Connection Settings & Test' below.";
+                    err.innerText = "Unable to log in right now. Please try again.";
                     err.style.display = "block";
                 }
             } catch (ex) {
                 ADMIN_PIN = "";
-                err.innerText = ex.message || "Connection failed. Click 'Connection Settings & Test' below.";
+                err.innerText = "Connection error. Please check your internet and try again.";
                 err.style.display = "block";
             } finally {
                 btn.disabled = false;
@@ -1249,7 +1168,7 @@
                     showToast(data.message || "Sync error");
                 }
             } catch (err) {
-                showToast(err.message || "Sync failed");
+                showToast("Sync failed. Check your connection.");
             } finally {
                 btn.innerText = "↻ Sync";
                 btn.disabled = false;
@@ -1263,7 +1182,7 @@
             if (btn) btn.classList.add("active");
             const titles = { candidates: "Candidate Pipeline", analytics: "Analytics & Team", jobs: "Live Job Roles CMS", ticker: "Placement Ticker", settings: "Admin Settings" };
             document.getElementById("pageTitle").innerText = titles[viewName] || "Admin";
-            document.getElementById("sidebar").classList.remove("open");
+            closeSidebar();
             if (viewName === "analytics") renderAnalytics();
         }
 
@@ -1545,7 +1464,7 @@
                     clearSelection(); populateDynamicDropdowns(); renderKPIs(); applyFiltersAndRender(false);
                     showToast(`Updated ${res.updatedCount} candidates`);
                 } else showToast(res.message || "Update failed");
-            } catch (e) { showToast(e.message); }
+            } catch (e) { showToast("Update failed. Check connection."); }
             finally { btn.disabled = false; btn.innerText = "Apply"; }
         }
 
@@ -1556,7 +1475,7 @@
                 const res = await apiPost({ action: "bulkDeleteCandidates", items });
                 if (res.result === "success") { showToast(`Deleted ${res.deletedCount} candidates`); loadDashboard(false); }
                 else showToast(res.message || "Delete failed");
-            } catch (e) { showToast(e.message); }
+            } catch (e) { showToast("Delete failed. Check connection."); }
         }
 
         async function quickStatusChange(candId, selectEl) {
@@ -1570,7 +1489,7 @@
                 const res = await apiPost({ action: "updateCandidate", tabName: c.tabName, rowIndex: c.rowIndex, whatsapp: c.whatsapp, timestamp: c.timestamp, status: newStatus });
                 if (res.result === "success") showToast(`${c.fullName} → ${newStatus}`);
                 else showToast(res.message || "Save failed");
-            } catch (e) { showToast(e.message); }
+            } catch (e) { showToast("Save failed. Check connection."); }
         }
 
         // ================= DRAWER =================
@@ -1671,7 +1590,7 @@
                     populateDynamicDropdowns(); renderKPIs(); renderCurrentView();
                     showToast("Candidate saved");
                 } else showToast(res.message || "Save failed");
-            } catch (e) { showToast(e.message); }
+            } catch (e) { showToast("Save failed. Check connection."); }
             finally { btn.disabled = false; btn.innerText = "Save Changes"; }
         }
 
@@ -1681,7 +1600,7 @@
                 const res = await apiPost({ action: "deleteCandidate", tabName: drawerCand.tabName, rowIndex: drawerCand.rowIndex, whatsapp: drawerCand.whatsapp, timestamp: drawerCand.timestamp });
                 if (res.result === "success") { closeDrawer(); showToast("Deleted"); loadDashboard(false); }
                 else showToast(res.message || "Delete failed");
-            } catch (e) { showToast(e.message); }
+            } catch (e) { showToast("Delete failed. Check connection."); }
         }
 
         async function promoteDrawerCandidateToTicker() {
@@ -1845,8 +1764,8 @@
             try {
                 const res = await apiPost({ action: "saveJob", job });
                 if (res.result === "success") { closeJobModal(); showToast("Live website updated!"); loadDashboard(false); }
-                else showToast(res.message || "Error");
-            } catch (ex) { showToast(ex.message); }
+                else showToast(res.message || "Error saving job");
+            } catch (ex) { showToast("Error saving job. Check connection."); }
             finally { btn.disabled = false; btn.innerText = "Publish Job →"; }
         }
 
@@ -1910,13 +1829,10 @@
         }
 
         function loadSettings() {
-            document.getElementById("setApiUrl").value = getApiUrl();
             document.getElementById("setBrand").value = localStorage.getItem("fi_hr_brand") || "freeinterview.in HR Team";
             document.getElementById("setAddress").value = localStorage.getItem("fi_hr_address") || "Guwahati, Assam";
         }
         function saveSettings() {
-            const u = document.getElementById("setApiUrl").value.trim();
-            if (u) localStorage.setItem("fi_api_url", u);
             localStorage.setItem("fi_hr_brand", document.getElementById("setBrand").value.trim());
             localStorage.setItem("fi_hr_address", document.getElementById("setAddress").value.trim());
             showToast("Settings saved");
