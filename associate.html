@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Employee Workspace | freeinterview.in</title>
+<title>Associate Workspace | freeinterview.in</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -27,7 +27,6 @@ body{background:var(--bg);color:var(--dark);min-height:100vh;-webkit-font-smooth
 .login-inp:focus{border-color:var(--accent)}
 .pin-inp{text-align:center;letter-spacing:4px;font-size:1.1rem}
 .login-error{background:#FEF2F2;border:1px solid #FECACA;color:var(--red);font-size:.82rem;font-weight:700;padding:10px 12px;border-radius:8px;margin-bottom:12px;display:none;line-height:1.4}
-.clock-note{font-size:.73rem;color:var(--muted);margin-top:12px;font-weight:500}
 
 /* BUTTONS */
 .btn{border:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:.83rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:all .15s ease;white-space:nowrap}
@@ -71,7 +70,7 @@ body{background:var(--bg);color:var(--dark);min-height:100vh;-webkit-font-smooth
 .topbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .content-wrap{padding:18px 22px 96px;max-width:1520px;width:100%}
 
-/* TODAY'S INTERVIEWS BANNER (HR QUICK REMINDERS) */
+/* TODAY'S INTERVIEWS BANNER */
 .today-banner{display:none;background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:14px;padding:13px 16px;margin-bottom:14px}
 .today-banner-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .today-banner-head h3{font-size:.88rem;font-weight:900;color:#1E3A8A}
@@ -213,26 +212,25 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
 </head>
 <body>
 
-<!-- STAFF CLOCK-IN LOGIN -->
+<!-- ASSOCIATE LOGIN -->
 <div class="login-screen" id="loginScreen">
     <form class="login-card" onsubmit="handleLogin(event)">
-        <span class="role-pill">HR &amp; Telecaller Workspace</span>
+        <span class="role-pill">Associate Workspace</span>
         <div class="login-brand">freeinterview<span>.in</span></div>
-        <div class="login-sub">Select your name to clock in</div>
+        <div class="login-sub">Select your name</div>
         <div class="login-field">
             <div class="login-lbl-row">
                 <label for="staffSelect">Your Name</label>
                 <button type="button" class="reload-btn" onclick="loadStaffDropdown(true)">↻ Refresh</button>
             </div>
-            <select id="staffSelect" class="login-inp" required><option value="">Loading staff list...</option></select>
+            <select id="staffSelect" class="login-inp" required><option value="">Loading associate list...</option></select>
         </div>
         <div class="login-field">
-            <label for="pinInput">Staff PIN</label>
+            <label for="pinInput">Associate PIN</label>
             <input type="password" id="pinInput" class="login-inp pin-inp" inputmode="numeric" placeholder="Enter PIN" autocomplete="current-password" required>
         </div>
         <div class="login-error" id="loginError"></div>
-        <button type="submit" class="btn btn-accent" id="loginBtn" style="width:100%;padding:14px">Clock In &amp; Open Workspace →</button>
-        <div class="clock-note">Shift time and actions are tracked automatically while working.</div>
+        <button type="submit" class="btn btn-accent" id="loginBtn" style="width:100%;padding:14px">Open Workspace →</button>
     </form>
 </div>
 
@@ -244,7 +242,7 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
         <div class="sidebar-brand">
             freeinterview<span>.in</span>
             <div class="staff-card">
-                <div class="staff-name-row"><span class="live-dot" id="liveDot"></span><span id="sbName">Staff</span></div>
+                <div class="staff-name-row"><span class="live-dot" id="liveDot"></span><span id="sbName">Associate</span></div>
                 <div class="staff-role-sub" id="sbRole">Role</div>
                 <div class="staff-timer" id="sbTimer">Active: 0m • Actions: 0</div>
             </div>
@@ -258,7 +256,7 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
         <div class="sidebar-footer">
             <a href="index.html" target="_blank" class="sidebar-link">Candidate Website <span>↗</span></a>
             <a href="resume.html" target="_blank" class="sidebar-link">Resume Builder <span>↗</span></a>
-            <button class="nav-item" style="color:#FCA5A5;margin-top:4px" onclick="logout(false)">Clock Out &amp; Sign Out</button>
+            <button class="nav-item" style="color:#FCA5A5;margin-top:4px" onclick="logout(false)">Sign Out</button>
         </div>
     </aside>
 
@@ -282,7 +280,7 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
 
             <!-- VIEW 1: CALLING / HR QUEUE -->
             <section class="section-view active" id="view-candidates">
-                <!-- HR TODAY'S INTERVIEWS QUICK REMINDER STRIP -->
+                <!-- TODAY'S INTERVIEWS QUICK REMINDER STRIP -->
                 <div class="today-banner" id="todayIntBanner">
                     <div class="today-banner-head">
                         <h3 id="todayIntTitle">📅 Today's Interviews</h3>
@@ -295,7 +293,7 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
                     <div class="kpi-card" id="kpiCard1" onclick="clickKpi1()"><div class="kpi-label" id="k1Lbl">Needs 1st Call</div><div class="kpi-val" id="k1Val" style="color:var(--blue)">0</div><div class="kpi-sub" id="k1Sub">Fresh leads</div></div>
                     <div class="kpi-card" onclick="applySmartChip('FOLLOWUP')"><div class="kpi-label">Follow-Ups Due</div><div class="kpi-val" id="kFollow" style="color:var(--amber)">0</div><div class="kpi-sub">Today &amp; overdue</div></div>
                     <div class="kpi-card" id="kpiCard3" onclick="clickKpi3()"><div class="kpi-label" id="k3Lbl">Open Client Roles</div><div class="kpi-val" id="k3Val" style="color:var(--accent)">0</div><div class="kpi-sub" id="k3Sub">Team Job Board</div></div>
-                    <div class="kpi-card" onclick="applySmartChip('MINE')"><div class="kpi-label">My Active Leads</div><div class="kpi-val" id="kMine" style="color:var(--purple)">0</div><div class="kpi-sub" id="kShiftSub">Shift: 0m • 0 actions</div></div>
+                    <div class="kpi-card" onclick="applySmartChip('MINE')"><div class="kpi-label">My Active Leads</div><div class="kpi-val" id="kMine" style="color:var(--purple)">0</div><div class="kpi-sub" id="kShiftSub">Active: 0m • 0 actions</div></div>
                 </div>
 
                 <div class="panel-card">
@@ -428,7 +426,7 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
     </div>
 </div>
 
-<!-- BULK BAR (SHOWN ONLY IF ROLE HAS bulk_actions) -->
+<!-- BULK BAR -->
 <div class="bulk-bar" id="bulkBar">
     <span class="bulk-count" id="bulkCount">0 selected</span>
     <select id="bStage" class="bulk-sel"></select>
@@ -437,7 +435,7 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
     <button class="btn btn-sm" style="background:transparent;color:#94A3B8" onclick="clearSel()">✕</button>
 </div>
 
-<!-- CANDIDATE SCREENING DRAWER (SHEET DETAILS + EXPIRING VIEW RESUME BUTTON ONLY) -->
+<!-- CANDIDATE SCREENING DRAWER -->
 <div class="drawer-backdrop" id="candDrawer" onclick="if(event.target.id==='candDrawer')closeDrawer()">
     <div class="drawer-panel">
         <div class="drawer-header">
@@ -459,7 +457,7 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
         <div id="drLockedWarn" style="display:none;background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:10px 12px;font-size:.8rem;color:var(--red);font-weight:800"></div>
         <div id="drDupAlert" style="display:none;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:9px 12px;font-size:.79rem;color:#92400E;font-weight:700"></div>
 
-        <!-- DIRECT EXPIRING VIEW RESUME BUTTON (NO IFRAME) -->
+        <!-- DIRECT EXPIRING VIEW RESUME BUTTON -->
         <div class="resume-bar" id="drResumeBar">
             <div>
                 <div style="font-size:.83rem;font-weight:800" id="drResTitle">Private Resume Ready</div>
@@ -516,7 +514,7 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
             <button class="btn btn-outline" id="drSoftDelBtn" style="display:none;color:var(--red);margin-left:auto" onclick="softDeleteDrawer()">🗑 Delete</button>
         </div>
 
-        <!-- INTERVIEW SCHEDULER (ONLY WHEN ROLE HAS schedule_interview) -->
+        <!-- INTERVIEW SCHEDULER -->
         <div class="schedule-box" id="schBox">
             <h4>📅 Schedule Interview &amp; Send WhatsApp Invite</h4>
             <div class="form-field" style="margin-bottom:7px"><select id="schVacSel" class="sel" style="width:100%" onchange="onSchVacPick()"></select></div>
@@ -641,10 +639,10 @@ async function api(payload){
     return json;
 }
 
-// STAFF DROPDOWN
+// ASSOCIATE DROPDOWN
 async function loadStaffDropdown(feedback){
     const sel = document.getElementById("staffSelect");
-    sel.innerHTML = `<option value="">Loading staff list...</option>`;
+    sel.innerHTML = `<option value="">Loading associate list...</option>`;
     try {
         const res = await fetch(API_URL + "?action=staffDropdown", { redirect: "follow" });
         const d = JSON.parse(await res.text());
@@ -653,17 +651,17 @@ async function loadStaffDropdown(feedback){
             sel.innerHTML = `<option value="">-- Select your name --</option>` + d.staff.map(s =>
                 `<option value="${esc(s.userId)}">${esc(s.name)} — ${esc(s.role)}</option>`
             ).join("");
-            if(feedback) toast("Staff list refreshed");
-        } else sel.innerHTML = `<option value="">No active staff found</option>`;
-    } catch(_){ sel.innerHTML = `<option value="">Tap Refresh to load staff</option>`; }
+            if(feedback) toast("Associate list refreshed");
+        } else sel.innerHTML = `<option value="">No active associates found</option>`;
+    } catch(_){ sel.innerHTML = `<option value="">Tap Refresh to load list</option>`; }
 }
 
-// SHIFT TRACKER
+// BACKGROUND ACTIVITY TRACKER
 function markAct(){ lastActMs = Date.now(); const d=document.getElementById("liveDot"); if(d) d.classList.remove("idle"); }
 function updateTimerUI(){
     const h = Math.floor(ACTIVE_MINS/60), m = ACTIVE_MINS%60, t = h>0 ? `${h}h ${m}m` : `${m}m`;
     document.getElementById("sbTimer").innerText = `Active: ${t} • Actions: ${ACTIONS}`;
-    document.getElementById("kShiftSub").innerText = `Shift: ${t} • ${ACTIONS} actions`;
+    document.getElementById("kShiftSub").innerText = `Active: ${t} • ${ACTIONS} actions`;
     sessionStorage.setItem("fi_staff_mins", String(ACTIVE_MINS));
     sessionStorage.setItem("fi_staff_acts", String(ACTIONS));
 }
@@ -697,7 +695,7 @@ async function handleLogin(e){
     err.style.display = "none";
     if(!uid){ err.innerText = "Please select your name."; err.style.display = "block"; return; }
     const picked = STAFF_LIST_CACHE.find(x => x.userId === uid);
-    btn.disabled = true; btn.innerText = "Clocking In...";
+    btn.disabled = true; btn.innerText = "Signing In...";
     try {
         const d = await api({ action: "staffLogin", userId: uid, staffName: picked ? picked.name : "", pin });
         if(d.result === "success" && d.token){
@@ -713,7 +711,7 @@ async function handleLogin(e){
     } catch(_){
         err.innerText = "Connection error. Please check your internet and try again.";
         err.style.display = "block";
-    } finally { btn.disabled = false; btn.innerText = "Clock In & Open Workspace →"; }
+    } finally { btn.disabled = false; btn.innerText = "Open Workspace →"; }
 }
 async function logout(silent){
     stopTracking();
@@ -749,7 +747,6 @@ function applyPermissionsUI(){
     document.getElementById("drSoftDelBtn").style.display = PERMS.soft_delete ? "inline-flex" : "none";
     document.getElementById("chipNew").style.display = PERMS.view_new_leads ? "inline-block" : "none";
 
-    // Role-specific KPI labels
     if(isHR){
         document.getElementById("k1Lbl").innerText = "HR Queue (Shortlisted)";
         document.getElementById("k1Sub").innerText = "Ready for interview";
@@ -838,7 +835,7 @@ function clickKpi3(){
     else if(PERMS.view_vacancies) switchView("vacancies", document.getElementById("navBtnVac"));
 }
 
-// HR TODAY'S INTERVIEWS BANNER (1-TAP WHATSAPP REMINDER)
+// TODAY'S INTERVIEWS BANNER
 function renderTodayBanner(){
     const banner = document.getElementById("todayIntBanner");
     if(!PERMS.view_interviews){ banner.style.display="none"; return; }
@@ -997,7 +994,7 @@ function renderKanban(){
     }).join("");
 }
 
-// LEAD CLAIMING & "GET NEXT LEAD" (STEP 3)
+// LEAD CLAIMING & "GET NEXT LEAD"
 async function claimNextLead(){
     const btn = document.getElementById("btnNextLead");
     btn.disabled = true; btn.innerText = "Finding...";
@@ -1072,14 +1069,12 @@ function openDrawerUI(c, readOnlyLock){
     document.getElementById("saveCandBtn").disabled = readOnlyLock;
     document.getElementById("releaseBtn").style.display = (!readOnlyLock && c.workingBy) ? "inline-flex" : "none";
 
-    // Respect phone masking
     const canContact = !c.phoneMasked && Boolean(c._ph);
     document.getElementById("drCallBtn").style.display = canContact ? "inline-flex" : "none";
     document.getElementById("drCallBtn").href = canContact ? "tel:" + c.whatsapp : "#";
     document.getElementById("drWaFollowBtn").style.display = canContact ? "inline-flex" : "none";
     document.getElementById("drWaCvBtn").style.display = canContact ? "inline-flex" : "none";
 
-    // Expiring resume link bar (no iframe)
     const rBar = document.getElementById("drResumeBar"), rBtn = document.getElementById("drResBtn");
     if(c.hasResume && PERMS.view_resumes){
         rBar.classList.remove("empty"); document.getElementById("drResTitle").innerText = "Private Resume Ready";
@@ -1103,7 +1098,6 @@ function openDrawerUI(c, readOnlyLock){
         ? hist.slice().reverse().map(h=>`<div class="hist-item"><b>${esc(h.to)}</b> ${h.from?`from ${esc(h.from)}`:''} • by <b>${esc(h.by)}</b> on ${esc(h.at)}</div>`).join("")
         : `<div class="cand-sub">No stage changes yet.</div>`;
 
-    // Pre-fill interview scheduler (HR)
     document.getElementById("schVacSel").value = "";
     document.getElementById("schClient").value = c.clientTag || "";
     document.getElementById("schRole").value = c.role || "";
@@ -1166,7 +1160,7 @@ async function softDeleteDrawer(){
     if(res.result==="success"){ closeDrawer(); toast("Moved to Trash"); loadDashboard(false); } else toast(res.message||"Denied");
 }
 
-// BULK (IF PERMITTED)
+// BULK
 function toggleSel(id,chk){ chk?SELECTED.add(id):SELECTED.delete(id); updateBulkBar(); renderView(); }
 function toggleSelectPage(chk){ const s=(currentPage-1)*pageSize; FILTERED.slice(s,s+pageSize).forEach(c=>{ if(!c.lockedByOther) chk?SELECTED.add(c.id):SELECTED.delete(c.id); }); updateBulkBar(); renderView(); }
 function clearSel(){ SELECTED.clear(); updateBulkBar(); renderView(); }
@@ -1303,7 +1297,7 @@ async function saveWalkIn(e){
 }
 async function exportCSV(){
     if(!PERMS.export_csv || !FILTERED.length) return;
-    await api({ action:"exportCandidates", rowCount:FILTERED.length, filterSummary:`staff_export` }).catch(()=>{});
+    await api({ action:"exportCandidates", rowCount:FILTERED.length, filterSummary:`associate_export` }).catch(()=>{});
     const headers=["Timestamp","Name","WhatsApp","Category","Role","Exp","Salary","Stage","Client","Source","Notes"];
     const rows=FILTERED.map(c=>[c.timestamp,c.fullName,c.whatsapp,c.tabName,c.role,c.experience,c.salary,c.status,c.clientTag,c.source,c.notes].map(v=>`"${String(v||"").replace(/"/g,'""')}"`).join(","));
     const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([[headers.join(","),...rows].join("\n")],{type:"text/csv;charset=utf-8;"})); a.download=`leads_${todayISO()}.csv`; a.click();
