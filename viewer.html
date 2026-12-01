@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+<title>Secure Resume Viewer | freeinterview.in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+:root { --ink:#09090B; --bar:#18181B; --line:#27272A; --muted:#A1A1AA; --red:#DC2626; --bg:#0F172A; }
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Inter',system-ui,sans-serif; }
+body { background:var(--bg); color:#fff; min-height:100vh; display:flex; flex-direction:column; -webkit-font-smoothing:antialiased; }
+
+.topbar {
+    position:sticky; top:0; z-index:100;
+    background:var(--bar); border-bottom:1px solid var(--line);
+    padding:10px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.brand-row { display:flex; align-items:center; gap:12px; min-width:0; }
+.brand { font-size:.98rem; font-weight:800; letter-spacing:-.03em; white-space:nowrap; }
+.brand span { color:var(--red); }
+.file-meta { min-width:0; }
+.file-name { font-size:.84rem; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:340px; }
+.wm-text { font-size:.7rem; color:var(--muted); }
+
+.controls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.btn {
+    border:1px solid #3F3F46; background:#27272A; color:#fff;
+    padding:6px 11px; border-radius:7px; font-size:.78rem; font-weight:600;
+    cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:5px;
+}
+.btn:hover { background:#3F3F46; }
+.btn-primary { background:#2563EB; border-color:#2563EB; }
+.btn-primary:hover { background:#1D4ED8; }
+.zoom-pill { font-size:.76rem; font-weight:700; color:#D4D4D8; padding:0 6px; min-width:46px; text-align:center; }
+
+.stage {
+    flex:1; padding:20px 14px 48px; display:flex; flex-direction:column; align-items:center; gap:16px;
+    overflow:auto; position:relative;
+}
+.state-card {
+    margin-top:12vh; background:var(--bar); border:1px solid var(--line);
+    border-radius:14px; padding:28px 24px; max-width:440px; width:100%; text-align:center;
+}
+.state-card h2 { font-size:1.08rem; font-weight:800; margin-bottom:6px; }
+.state-card p { font-size:.84rem; color:var(--muted); line-height:1.5; }
+.spinner {
+    width:32px; height:32px; border:3px solid #27272A; border-top-color:#fff;
+    border-radius:50%; animation:spin .8s linear infinite; margin:0 auto 14px;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.page-wrap {
+    position:relative; background:#fff; border-radius:6px;
+    box-shadow:0 16px 40px rgba(0,0,0,.45); overflow:hidden; max-width:100%;
+}
+.page-wrap canvas, .page-wrap img { display:block; max-width:100%; height:auto; }
+.watermark-layer {
+    position:absolute; inset:0; pointer-events:none; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+}
+.watermark-stamp {
+    transform:rotate(-28deg); font-size:clamp(14px,2.4vw,24px); font-weight:800;
+    color:rgba(15,23,42,.08); letter-spacing:.06em; text-transform:uppercase;
+    white-space:nowrap; user-select:none;
+}
+.docx-sheet {
+    background:#fff; color:#0F172A; max-width:820px; width:100%;
+    padding:36px 32px; border-radius:8px; box-shadow:0 16px 40px rgba(0,0,0,.45);
+    line-height:1.6; font-size:.92rem; position:relative;
+}
+.docx-sheet h1,.docx-sheet h2,.docx-sheet h3 { margin:14px 0 6px; color:#09090B; }
+.docx-sheet p,.docx-sheet li { margin-bottom:6px; }
+.docx-sheet ul,.docx-sheet ol { padding-left:20px; }
+
+@media (max-width:600px) {
+    .topbar { padding:9px 12px; }
+    .file-name { max-width:190px; }
+    .stage { padding:12px 8px 36px; }
+    .docx-sheet { padding:20px 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand-row">
+        <div class="brand">freeinterview<span>.in</span></div>
+        <div class="file-meta">
+            <div class="file-name" id="fileName">Loading resume...</div>
+            <div class="wm-text" id="wmBar">Secure private viewer</div>
+        </div>
+    </div>
+    <div class="controls" id="controlsBar" style="display:none">
+        <span id="pageCount" style="font-size:.76rem;color:#A1A1AA;font-weight:600;margin-right:4px"></span>
+        <button class="btn" id="btnZoomOut" onclick="changeZoom(-0.2)">−</button>
+        <span class="zoom-pill" id="zoomLbl">100%</span>
+        <button class="btn" id="btnZoomIn" onclick="changeZoom(0.2)">+</button>
+        <button class="btn" id="btnFit" onclick="resetZoom()">Fit</button>
+        <a class="btn btn-primary" id="btnDownload" style="display:none" download>Download</a>
+        <button class="btn" onclick="window.close()">Close</button>
+    </div>
+</header>
+
+<main class="stage" id="stage">
+    <div class="state-card" id="loadingCard">
+        <div class="spinner"></div>
+        <h2>Opening Secure Resume</h2>
+        <p>Decrypting private file from Drive. This stays inside your browser—no download needed.</p>
+    </div>
+</main>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxNgMEB4M0X6mtB2btcjj44FtaXIDL4taqlmp4g-zGgvtunF8ou595sFFPdebsZWb3QTw/exec";
+if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+let loadedToken = "";
+let currentPdf = null;
+let currentImgUrl = "";
+let zoomScale = 1.0;
+let watermarkText = "freeinterview.in";
+let allowDownload = false;
+
+function getHashToken() {
+    const m = String(location.hash || "").match(/rt=([^&]+)/);
+    return m ? decodeURIComponent(m[1]) : "";
+}
+
+function showError(title, msg) {
+    document.getElementById("fileName").innerText = title;
+    document.getElementById("controlsBar").style.display = "none";
+    document.getElementById("stage").innerHTML = `
+        <div class="state-card">
+            <h2 style="color:#FCA5A5">${title}</h2>
+            <p>${msg}</p>
+            <button class="btn" style="margin-top:16px" onclick="window.close()">Close Tab</button>
+        </div>`;
+}
+
+function base64ToUint8(b64) {
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+}
+
+async function renderPdfPages() {
+    if (!currentPdf) return;
+    const stage = document.getElementById("stage");
+    stage.innerHTML = "";
+    const containerWidth = Math.min(window.innerWidth - 28, 860);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    for (let p = 1; p <= currentPdf.numPages; p++) {
+        const page = await currentPdf.getPage(p);
+        const baseVp = page.getViewport({ scale: 1 });
+        const fitScale = containerWidth / baseVp.width;
+        const cssScale = fitScale * zoomScale;
+        const vp = page.getViewport({ scale: cssScale * dpr });
+
+        const wrap = document.createElement("div");
+        wrap.className = "page-wrap";
+        wrap.style.width = Math.round(baseVp.width * cssScale) + "px";
+
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(vp.width);
+        canvas.height = Math.round(vp.height);
+        canvas.style.width = "100%";
+        canvas.style.height = "auto";
+
+        const wm = document.createElement("div");
+        wm.className = "watermark-layer";
+        wm.innerHTML = `<div class="watermark-stamp">${watermarkText}</div>`;
+
+        wrap.appendChild(canvas);
+        wrap.appendChild(wm);
+        stage.appendChild(wrap);
+
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+    }
+    document.getElementById("zoomLbl").innerText = Math.round(zoomScale * 100) + "%";
+}
+
+function renderImage() {
+    const stage = document.getElementById("stage");
+    const baseW = Math.min(window.innerWidth - 28, 820);
+    stage.innerHTML = `
+        <div class="page-wrap" style="width:${Math.round(baseW * zoomScale)}px">
+            <img src="${currentImgUrl}" alt="Candidate resume" style="width:100%">
+            <div class="watermark-layer"><div class="watermark-stamp">${watermarkText}</div></div>
+        </div>`;
+    document.getElementById("zoomLbl").innerText = Math.round(zoomScale * 100) + "%";
+}
+
+function changeZoom(delta) {
+    zoomScale = Math.min(2.4, Math.max(0.6, +(zoomScale + delta).toFixed(2)));
+    if (currentPdf) renderPdfPages();
+    else if (currentImgUrl) renderImage();
+}
+function resetZoom() {
+    zoomScale = 1.0;
+    if (currentPdf) renderPdfPages();
+    else if (currentImgUrl) renderImage();
+}
+
+async function loadResume(rt) {
+    if (!rt || rt === loadedToken) return;
+    loadedToken = rt;
+    try {
+        const res = await fetch(API_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "fetchResumeData", rt })
+        });
+        const data = JSON.parse(await res.text());
+        if (data.result !== "success") {
+            return showError(data.result === "expired" ? "Link Expired" : "Unable to Load", data.message || "Return to the dashboard and click View Resume again.");
+        }
+
+        allowDownload = Boolean(data.allowDownload);
+        watermarkText = `freeinterview.in • ${data.viewer || "Staff"}`;
+        document.title = `${data.candName || data.fileName} — Resume`;
+        document.getElementById("fileName").innerText = data.candName ? `${data.candName} — ${data.fileName}` : data.fileName;
+        document.getElementById("wmBar").innerText = `Viewed by ${data.viewer} (${data.role}) • ${data.issuedAt}`;
+        document.getElementById("controlsBar").style.display = "flex";
+
+        if (!allowDownload) {
+            document.getElementById("stage").oncontextmenu = () => false;
+        }
+
+        const bytes = base64ToUint8(data.base64);
+        const mime = String(data.mimeType || "").toLowerCase();
+        const nameLower = String(data.fileName || "").toLowerCase();
+        const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime || "application/octet-stream" }));
+
+        if (allowDownload) {
+            const dl = document.getElementById("btnDownload");
+            dl.href = blobUrl;
+            dl.download = data.fileName || "resume";
+            dl.style.display = "inline-flex";
+        }
+
+        // 1. PDF -> Render every page inline via PDF.js (works on Desktop + Mobile Chrome/Safari)
+        if (mime.includes("pdf") || nameLower.endsWith(".pdf")) {
+            currentPdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+            document.getElementById("pageCount").innerText = `${currentPdf.numPages} page${currentPdf.numPages > 1 ? "s" : ""}`;
+            await renderPdfPages();
+            return;
+        }
+
+        // 2. Image -> Render inline with zoom
+        if (mime.startsWith("image/") || /\.(jpg|jpeg|png|webp)$/.test(nameLower)) {
+            currentImgUrl = blobUrl;
+            document.getElementById("pageCount").innerText = "Image";
+            renderImage();
+            return;
+        }
+
+        // 3. Word .docx -> Render clean HTML inline via Mammoth.js
+        if (nameLower.endsWith(".docx") || mime.includes("wordprocessingml")) {
+            ["btnZoomOut", "zoomLbl", "btnZoomIn", "btnFit"].forEach(id => document.getElementById(id).style.display = "none");
+            document.getElementById("pageCount").innerText = "Word Doc";
+            const result = await mammoth.convertToHtml({ arrayBuffer: bytes.buffer });
+            document.getElementById("stage").innerHTML = `<article class="docx-sheet">${result.value || "<p>Empty document.</p>"}</article>`;
+            return;
+        }
+
+        // 4. Legacy .doc fallback
+        showError("Legacy .doc Format", allowDownload
+            ? "Older Word (.doc) files cannot be previewed in-browser. Use the Download button above."
+            : "Older Word (.doc) format cannot be previewed in-browser. Ask the candidate for a PDF via WhatsApp.");
+    } catch (err) {
+        showError("Viewer Error", err.message || "Could not render this resume. Please retry from the dashboard.");
+    }
+}
+
+function checkHash() {
+    const rt = getHashToken();
+    if (rt) loadResume(rt);
+}
+
+window.addEventListener("hashchange", checkHash);
+document.addEventListener("DOMContentLoaded", () => {
+    checkHash();
+    setTimeout(() => {
+        if (!loadedToken && !getHashToken()) {
+            showError("No Resume Selected", "Open resumes using the View Resume button from the Admin or Associate dashboard.");
+        }
+    }, 10000);
+});
+</script>
+</body>
+</html>
