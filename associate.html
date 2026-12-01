@@ -14,162 +14,180 @@ body{background:var(--bg);color:var(--dark);min-height:100vh;-webkit-font-smooth
 
 /* LOGIN */
 .login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at top left,#064E3B,#0F172A 65%)}
-.login-card{background:var(--surface);width:100%;max-width:410px;border-radius:18px;padding:30px 24px;box-shadow:0 25px 60px -15px rgba(0,0,0,.5);text-align:center}
+.login-card{background:var(--surface);width:100%;max-width:405px;border-radius:18px;padding:30px 24px;box-shadow:0 25px 60px -15px rgba(0,0,0,.5);text-align:center}
 .role-pill{display:inline-block;background:#ECFDF5;color:var(--accent);border:1px solid #A7F3D0;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
 .login-brand{font-size:1.55rem;font-weight:900;letter-spacing:-.6px;margin-bottom:4px}
 .login-brand span{color:var(--red)}
 .login-sub{font-size:.84rem;color:var(--muted);font-weight:600;margin-bottom:20px}
-.login-field{text-align:left;margin-bottom:14px}
-.login-label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
-.login-field label{font-size:.72rem;font-weight:800;text-transform:uppercase;color:#334155}
-.reload-btn{background:none;border:none;color:var(--accent);font-size:.74rem;font-weight:700;cursor:pointer}
+.login-field{text-align:left;margin-bottom:13px}
+.login-lbl-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.login-field label{font-size:.71rem;font-weight:800;text-transform:uppercase;color:#334155}
+.reload-btn{background:none;border:none;color:var(--accent);font-size:.73rem;font-weight:700;cursor:pointer}
 .login-inp{width:100%;padding:13px 14px;font-size:.96rem;font-weight:700;border:2px solid var(--border);border-radius:10px;outline:none;background:#fff;color:var(--dark)}
 .login-inp:focus{border-color:var(--accent)}
 .pin-inp{text-align:center;letter-spacing:4px;font-size:1.1rem}
 .login-error{background:#FEF2F2;border:1px solid #FECACA;color:var(--red);font-size:.82rem;font-weight:700;padding:10px 12px;border-radius:8px;margin-bottom:12px;display:none;line-height:1.4}
-.clock-note{font-size:.74rem;color:var(--muted);margin-top:12px;font-weight:500}
+.clock-note{font-size:.73rem;color:var(--muted);margin-top:12px;font-weight:500}
 
 /* BUTTONS */
-.btn{border:none;padding:10px 15px;border-radius:9px;font-weight:700;font-size:.84rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:all .15s ease;white-space:nowrap}
+.btn{border:none;padding:9px 14px;border-radius:9px;font-weight:700;font-size:.83rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:all .15s ease;white-space:nowrap}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-dark{background:var(--dark);color:#fff}.btn-dark:hover{background:var(--dark-2)}
 .btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:var(--accent-h)}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:#1D4ED8}
+.btn-amber{background:var(--amber);color:#fff}.btn-amber:hover{background:#B45309}
 .btn-outline{background:#fff;color:var(--dark);border:1.5px solid var(--border)}.btn-outline:hover{border-color:var(--dark);background:#F8FAFC}
-.btn-sm{padding:6px 10px;font-size:.76rem;border-radius:7px}
+.btn-sm{padding:6px 10px;font-size:.75rem;border-radius:7px}
 .btn-wa{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}.btn-wa:hover{background:var(--wa);color:#fff;border-color:var(--wa)}
 
 /* SHELL */
 .app-shell{display:none;min-height:100vh}
 .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:240}
 .sidebar-overlay.active{display:block}
-.sidebar{position:fixed;top:0;left:0;bottom:0;width:246px;background:var(--dark);color:#fff;padding:18px 14px;display:flex;flex-direction:column;z-index:250;transition:transform .2s ease}
-.sidebar-brand{font-size:1.3rem;font-weight:900;letter-spacing:-.5px;padding:6px 10px 14px;border-bottom:1px solid #1E293B;margin-bottom:12px}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:246px;background:var(--dark);color:#fff;padding:16px 12px;display:flex;flex-direction:column;z-index:250;transition:transform .2s ease;overflow-y:auto}
+.sidebar-brand{font-size:1.28rem;font-weight:900;letter-spacing:-.5px;padding:6px 10px 14px;border-bottom:1px solid #1E293B;margin-bottom:10px}
 .sidebar-brand span{color:var(--red)}
 .staff-card{background:#1E293B;border-radius:10px;padding:10px 11px;margin-top:10px}
 .staff-name-row{font-size:.84rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px}
 .staff-role-sub{font-size:.7rem;color:#6EE7B7;font-weight:700;margin-top:2px}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#34D399;flex-shrink:0}
 .live-dot.idle{background:#FBBF24}
-.staff-timer{font-size:.72rem;color:#94A3B8;font-weight:600;margin-top:4px}
-.nav-label{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#64748B;padding:8px 10px 4px}
-.nav-item{width:100%;background:transparent;color:#CBD5E1;border:none;padding:10px 12px;border-radius:9px;font-size:.86rem;font-weight:700;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.staff-timer{font-size:.71rem;color:#94A3B8;font-weight:600;margin-top:4px}
+.nav-label{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#64748B;padding:8px 10px 4px}
+.nav-item{width:100%;background:transparent;color:#CBD5E1;border:none;padding:9px 11px;border-radius:9px;font-size:.85rem;font-weight:700;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
 .nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
 .nav-item.active{background:var(--accent);color:#fff}
-.nav-badge{font-size:.7rem;background:rgba(255,255,255,.16);padding:2px 7px;border-radius:999px;font-weight:800}
-.sidebar-footer{margin-top:auto;padding-top:12px;border-top:1px solid #1E293B;display:flex;flex-direction:column;gap:4px}
-.sidebar-link{color:#94A3B8;font-size:.8rem;font-weight:600;text-decoration:none;padding:7px 10px;border-radius:8px;display:flex;align-items:center;justify-content:space-between}
+.nav-badge{font-size:.69rem;background:rgba(255,255,255,.16);padding:2px 7px;border-radius:999px;font-weight:800}
+.sidebar-footer{margin-top:auto;padding-top:12px;border-top:1px solid #1E293B;display:flex;flex-direction:column;gap:3px}
+.sidebar-link{color:#94A3B8;font-size:.79rem;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:8px;display:flex;align-items:center;justify-content:space-between}
 .sidebar-link:hover{color:#fff;background:rgba(255,255,255,.06)}
 
 .main-area{margin-left:246px;min-height:100vh;display:flex;flex-direction:column}
-.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:150}
-.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:11px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:150}
+.topbar-left{display:flex;align-items:center;gap:10px}
 .menu-toggle{display:none;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:1.1rem;cursor:pointer}
-.page-title{font-size:1.12rem;font-weight:900;letter-spacing:-.3px}
+.page-title{font-size:1.1rem;font-weight:900;letter-spacing:-.3px}
 .sync-meta{font-size:.72rem;color:var(--muted);font-weight:600}
-.topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .content-wrap{padding:18px 22px 96px;max-width:1520px;width:100%}
 
+/* TODAY'S INTERVIEWS BANNER (HR QUICK REMINDERS) */
+.today-banner{display:none;background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:14px;padding:13px 16px;margin-bottom:14px}
+.today-banner-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.today-banner-head h3{font-size:.88rem;font-weight:900;color:#1E3A8A}
+.today-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.today-chip{background:#fff;border:1px solid #BFDBFE;border-radius:10px;padding:9px 12px;min-width:250px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0}
+
 /* KPIS & FILTERS */
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:15px}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 15px;cursor:pointer;transition:border-color .15s}
 .kpi-card:hover{border-color:var(--accent)}
-.kpi-label{font-size:.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.45px;margin-bottom:5px}
-.kpi-val{font-size:1.55rem;font-weight:900;line-height:1.1}
-.kpi-sub{font-size:.72rem;color:var(--muted);font-weight:600;margin-top:3px}
+.kpi-label{font-size:.69rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px}
+.kpi-val{font-size:1.5rem;font-weight:900;line-height:1.1}
+.kpi-sub{font-size:.71rem;color:var(--muted);font-weight:600;margin-top:3px}
 .panel-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px}
-.pills-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.pill{background:#F8FAFC;border:1px solid var(--border);color:#334155;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:700;cursor:pointer}
+.pills-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.pill{background:#F8FAFC;border:1px solid var(--border);color:#334155;padding:6px 12px;border-radius:999px;font-size:.77rem;font-weight:700;cursor:pointer}
 .pill.active{background:var(--dark);color:#fff;border-color:var(--dark)}
 .pill.smart-active{background:#ECFDF5;color:var(--accent);border-color:#6EE7B7}
 .filter-grid{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.inp,.sel{padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:.83rem;font-weight:500;outline:none;background:#fff;color:var(--dark)}
+.inp,.sel{padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:.82rem;font-weight:500;outline:none;background:#fff;color:var(--dark)}
 .inp:focus,.sel:focus{border-color:var(--accent)}
-.search-box{flex:1 1 220px;min-width:185px}
-.sal-inp{width:102px}
-.table-meta-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #F1F5F9;font-size:.8rem;color:var(--muted);font-weight:600}
+.search-box{flex:1 1 215px;min-width:185px}
+.sal-inp{width:100px}
+.table-meta-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:11px;padding-top:10px;border-top:1px solid #F1F5F9;font-size:.79rem;color:var(--muted);font-weight:600}
 .view-switch{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:2px}
-.view-switch button{border:none;background:transparent;padding:5px 11px;border-radius:6px;font-size:.77rem;font-weight:700;color:var(--muted);cursor:pointer}
+.view-switch button{border:none;background:transparent;padding:5px 11px;border-radius:6px;font-size:.76rem;font-weight:700;color:var(--muted);cursor:pointer}
 .view-switch button.active{background:#fff;color:var(--dark);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 
 /* TABLE */
 .table-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;min-width:1040px}
-th{text-align:left;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:#F8FAFC;padding:11px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
-td{padding:11px 12px;border-bottom:1px solid #F1F5F9;font-size:.84rem;vertical-align:middle}
+table{width:100%;border-collapse:collapse;min-width:1020px}
+th{text-align:left;font-size:.69rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:#F8FAFC;padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #F1F5F9;font-size:.83rem;vertical-align:middle}
 tr:hover td{background:#F8FAFC}
 tr.row-selected td{background:#ECFDF5}
+tr.row-locked td{opacity:.72;background:#FFFBEB}
 .chk{width:16px;height:16px;cursor:pointer;accent-color:var(--accent)}
-.cand-name{font-weight:800;color:var(--dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cand-name{font-weight:800;color:var(--dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .cand-name:hover{color:var(--accent);text-decoration:underline}
-.cand-sub{font-size:.74rem;color:var(--muted);margin-top:2px}
-.tag-badge{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:5px;white-space:nowrap}
-.tag-cat{background:#EEF2FF;color:#3730A3}
-.tag-src{background:#F1F5F9;color:#475569}
-.tag-dup{background:#FEF3C7;color:#92400E;cursor:pointer}
-.tag-client{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0}
-.tag-overdue{background:#FEF2F2;color:var(--red);border:1px solid #FECACA}
-.tag-today{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
-.stars-mini{color:#F59E0B;font-size:.75rem;letter-spacing:1px}
-.status-select{padding:5px 9px;border-radius:999px;font-size:.74rem;font-weight:800;border:1.5px solid transparent;cursor:pointer;outline:none}
+.cand-sub{font-size:.73rem;color:var(--muted);margin-top:2px}
+
+.tag{display:inline-block;font-size:.67rem;font-weight:800;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.t-cat{background:#EEF2FF;color:#3730A3}
+.t-src{background:#F1F5F9;color:#475569}
+.t-dup{background:#FEF3C7;color:#92400E;cursor:pointer}
+.t-lock{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA}
+.t-mine{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+.t-client{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0}
+.t-over{background:#FEF2F2;color:var(--red);border:1px solid #FECACA}
+.t-today{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.stars-mini{color:#F59E0B;font-size:.74rem;letter-spacing:1px}
+
+.status-select{padding:5px 8px;border-radius:999px;font-size:.73rem;font-weight:800;border:1.5px solid transparent;cursor:pointer;outline:none}
 .st-New,.st-Scheduled{background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE}
 .st-Called,.st-Attended{background:#FEF3C7;color:#92400E;border-color:#FDE68A}
+.st-Shortlisted{background:#E0F2FE;color:#0369A1;border-color:#BAE6FD}
 .st-Interview-Scheduled{background:#F3E8FF;color:#6B21A8;border-color:#DDD6FE}
 .st-Selected,.st-Joined{background:#ECFDF5;color:#065F46;border-color:#A7F3D0}
-.st-Rejected,.st-No-Show{background:#FEF2F2;color:#991B1B;border-color:#FECACA}
+.st-Rejected,.st-No-show{background:#FEF2F2;color:#991B1B;border-color:#FECACA}
 .st-No-Answer{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
-.pagination-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 16px;background:#F8FAFC;border-top:1px solid var(--border);font-size:.82rem;font-weight:600}
+
+.pagination-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:11px 16px;background:#F8FAFC;border-top:1px solid var(--border);font-size:.81rem;font-weight:600}
 .page-btns{display:flex;align-items:center;gap:6px}
 
 /* BULK & KANBAN */
-.bulk-bar{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 20px 45px rgba(15,23,42,.4);display:none;align-items:center;gap:10px;flex-wrap:wrap;z-index:400;max-width:95vw}
+.bulk-bar{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:11px 16px;border-radius:14px;box-shadow:0 20px 45px rgba(15,23,42,.4);display:none;align-items:center;gap:9px;flex-wrap:wrap;z-index:400;max-width:95vw}
 .bulk-bar.active{display:flex}
-.bulk-count{background:var(--accent);color:#fff;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px}
-.bulk-sel{background:#1E293B;color:#fff;border:1px solid #334155;padding:7px 10px;border-radius:8px;font-size:.8rem;font-weight:600;outline:none}
-.kanban-grid{display:none;grid-template-columns:repeat(6,minmax(230px,1fr));gap:12px;overflow-x:auto;padding-bottom:12px;-webkit-overflow-scrolling:touch}
-.kanban-col{background:#E2E8F0;border-radius:12px;padding:10px;min-height:450px;display:flex;flex-direction:column;gap:8px}
-.kanban-head{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;font-weight:900;text-transform:uppercase;padding:4px 4px 6px}
-.kanban-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px;cursor:pointer}
+.bulk-count{background:var(--accent);color:#fff;font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px}
+.bulk-sel{background:#1E293B;color:#fff;border:1px solid #334155;padding:7px 10px;border-radius:8px;font-size:.79rem;font-weight:600;outline:none}
+.kanban-grid{display:none;grid-template-columns:repeat(5,minmax(225px,1fr));gap:11px;overflow-x:auto;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+.kanban-col{background:#E2E8F0;border-radius:12px;padding:10px;min-height:420px;display:flex;flex-direction:column;gap:8px}
+.kanban-head{display:flex;justify-content:space-between;align-items:center;font-size:.73rem;font-weight:900;text-transform:uppercase;padding:3px 4px 6px}
+.kanban-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;cursor:pointer}
 .kanban-card:hover{border-color:var(--accent)}
 
 /* VACANCIES */
-.vac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
-.vac-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.vac-salary{font-size:.96rem;font-weight:800;color:var(--accent);margin:4px 0 8px}
-.vac-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.vac-req-box{background:#F8FAFC;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:.82rem;color:#334155;line-height:1.45}
+.vac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(305px,1fr));gap:14px}
+.vac-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.vac-salary{font-size:.94rem;font-weight:800;color:var(--accent);margin:4px 0 8px}
+.vac-req-box{background:#F8FAFC;border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:.81rem;color:#334155;line-height:1.45}
 
 /* DRAWER & MODALS */
 .drawer-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.58);backdrop-filter:blur(2px);z-index:500;display:none;justify-content:flex-end}
 .drawer-backdrop.active{display:flex}
-.drawer-panel{background:var(--surface);width:100%;max-width:600px;height:100%;overflow-y:auto;padding:22px 24px 36px;box-shadow:-15px 0 45px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:15px}
-.drawer-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--border);padding-bottom:14px}
-.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.detail-box{background:#F8FAFC;border:1px solid var(--border);border-radius:9px;padding:9px 12px}
-.detail-box small{display:block;font-size:.68rem;font-weight:800;color:var(--muted);text-transform:uppercase}
-.detail-box strong{font-size:.88rem;color:var(--dark)}
-.resume-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:12px;padding:12px 14px}
+.drawer-panel{background:var(--surface);width:100%;max-width:620px;height:100%;overflow-y:auto;padding:20px 22px 36px;box-shadow:-15px 0 45px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:14px}
+.drawer-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.detail-box{background:#F8FAFC;border:1px solid var(--border);border-radius:9px;padding:9px 11px}
+.detail-box small{display:block;font-size:.66rem;font-weight:800;color:var(--muted);text-transform:uppercase}
+.detail-box strong{font-size:.86rem;color:var(--dark)}
+.resume-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:12px;padding:11px 14px}
 .resume-bar.empty{background:#F8FAFC;border-color:var(--border)}
+.hist-list{background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-size:.75rem;color:#334155;max-height:125px;overflow-y:auto}
+.hist-item{padding:4px 0;border-bottom:1px solid #E2E8F0}
+.hist-item:last-child{border:none}
 .star-picker{display:inline-flex;gap:4px}
-.star-btn{background:none;border:none;font-size:1.35rem;cursor:pointer;color:#CBD5E1;line-height:1}
+.star-btn{background:none;border:none;font-size:1.3rem;cursor:pointer;color:#CBD5E1;line-height:1}
 .star-btn.lit{color:#F59E0B}
-.quick-note-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.note-chip{background:#F1F5F9;border:1px solid var(--border);color:#334155;font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
+.quick-note-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.note-chip{background:#F1F5F9;border:1px solid var(--border);color:#334155;font-size:.71rem;font-weight:700;padding:4px 8px;border-radius:999px;cursor:pointer}
 .note-chip:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-.schedule-box{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:14px}
-.schedule-box h4{font-size:.85rem;font-weight:900;color:#065F46;margin-bottom:10px}
+.schedule-box{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:13px}
+.schedule-box h4{font-size:.83rem;font-weight:900;color:#065F46;margin-bottom:9px}
+
 .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(3px);z-index:600;display:none;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.active{display:flex}
-.modal-box{background:#fff;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;border-radius:16px;padding:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,.3)}
-.form-field{margin-bottom:12px}
-.form-field label{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;color:#334155;margin-bottom:4px}
-.form-field input,.form-field select,.form-field textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:.88rem;outline:none;background:#fff}
+.modal-box{background:#fff;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;border-radius:16px;padding:22px;box-shadow:0 25px 50px -12px rgba(0,0,0,.3)}
+.form-field{margin-bottom:11px}
+.form-field label{display:block;font-size:.71rem;font-weight:800;text-transform:uppercase;color:#334155;margin-bottom:4px}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:.86rem;outline:none;background:#fff}
 .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--accent)}
 .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.toast{position:fixed;bottom:22px;right:22px;background:var(--dark);color:#fff;padding:12px 18px;border-radius:10px;font-size:.84rem;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:999;display:none}
-.empty-state{text-align:center;padding:48px 20px;color:var(--muted);font-weight:600}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--dark);color:#fff;padding:11px 17px;border-radius:10px;font-size:.83rem;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:999;display:none}
+.empty-state{text-align:center;padding:44px 20px;color:var(--muted);font-weight:600}
 .section-view{display:none}.section-view.active{display:block}
 
 /* MOBILE */
@@ -183,7 +201,7 @@ tr.row-selected td{background:#ECFDF5}
 .login-card{padding:26px 20px;border-radius:16px}
 .login-inp,.inp,.sel,.form-field input,.form-field select,.form-field textarea{font-size:16px}
 .topbar{flex-wrap:wrap;gap:8px}.topbar-actions{width:100%;justify-content:flex-end}
-.kpi-grid{gap:8px}.kpi-card{padding:12px}.kpi-val{font-size:1.35rem}
+.kpi-grid{gap:8px}.kpi-card{padding:11px}.kpi-val{font-size:1.3rem}
 .pills-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .pill{flex-shrink:0}.filter-grid{flex-direction:column;align-items:stretch}
 .search-box,.sal-inp,.filter-grid .sel{width:100%;min-width:0}
@@ -195,32 +213,30 @@ tr.row-selected td{background:#ECFDF5}
 </head>
 <body>
 
-<!-- CLOCK-IN LOGIN -->
+<!-- STAFF CLOCK-IN LOGIN -->
 <div class="login-screen" id="loginScreen">
     <form class="login-card" onsubmit="handleLogin(event)">
-        <span class="role-pill">HR &amp; Telecaller Desk</span>
+        <span class="role-pill">HR &amp; Telecaller Workspace</span>
         <div class="login-brand">freeinterview<span>.in</span></div>
         <div class="login-sub">Select your name to clock in</div>
         <div class="login-field">
-            <div class="login-label-row">
-                <label for="staffSelect">Select Your Name</label>
-                <button type="button" class="reload-btn" onclick="fetchStaffDropdown(true)">↻ Refresh List</button>
+            <div class="login-lbl-row">
+                <label for="staffSelect">Your Name</label>
+                <button type="button" class="reload-btn" onclick="loadStaffDropdown(true)">↻ Refresh</button>
             </div>
-            <select id="staffSelect" class="login-inp" required>
-                <option value="">Loading staff list...</option>
-            </select>
+            <select id="staffSelect" class="login-inp" required><option value="">Loading staff list...</option></select>
         </div>
         <div class="login-field">
             <label for="pinInput">Staff PIN</label>
             <input type="password" id="pinInput" class="login-inp pin-inp" inputmode="numeric" placeholder="Enter PIN" autocomplete="current-password" required>
         </div>
         <div class="login-error" id="loginError"></div>
-        <button type="submit" class="btn btn-accent" id="loginBtn" style="width:100%;padding:14px;">Clock In &amp; Open Workspace →</button>
-        <div class="clock-note">Active work time &amp; actions are automatically logged during your shift.</div>
+        <button type="submit" class="btn btn-accent" id="loginBtn" style="width:100%;padding:14px">Clock In &amp; Open Workspace →</button>
+        <div class="clock-note">Shift time and actions are tracked automatically while working.</div>
     </form>
 </div>
 
-<!-- MAIN EMPLOYEE WORKSPACE -->
+<!-- MAIN SHELL -->
 <div class="app-shell" id="appShell">
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
@@ -228,21 +244,21 @@ tr.row-selected td{background:#ECFDF5}
         <div class="sidebar-brand">
             freeinterview<span>.in</span>
             <div class="staff-card">
-                <div class="staff-name-row"><span class="live-dot" id="liveStatusDot"></span><span id="sidebarStaffName">Staff</span></div>
-                <div class="staff-role-sub" id="sidebarDesignation">HR &amp; Telecaller</div>
-                <div class="staff-timer" id="sidebarShiftTimer">Active: 0m • Actions: 0</div>
+                <div class="staff-name-row"><span class="live-dot" id="liveDot"></span><span id="sbName">Staff</span></div>
+                <div class="staff-role-sub" id="sbRole">Role</div>
+                <div class="staff-timer" id="sbTimer">Active: 0m • Actions: 0</div>
             </div>
         </div>
         <div class="nav-label">Daily Work</div>
-        <button class="nav-item active" onclick="switchView('candidates',this)"><span>Calling Queue</span><span class="nav-badge" id="navCandCount">0</span></button>
-        <button class="nav-item" onclick="switchView('vacancies',this)"><span>Team Job Board</span><span class="nav-badge" id="navVacCount">0</span></button>
-        <button class="nav-item" onclick="switchView('interviews',this)"><span>Interview Tracker</span><span class="nav-badge" id="navIntCount">0</span></button>
+        <button class="nav-item active" id="navBtnCand" onclick="switchView('candidates',this)"><span id="navCandLbl">Calling Queue</span><span class="nav-badge" id="navCand">0</span></button>
+        <button class="nav-item" id="navBtnVac" onclick="switchView('vacancies',this)"><span>Team Job Board</span><span class="nav-badge" id="navVac">0</span></button>
+        <button class="nav-item" id="navBtnInt" onclick="switchView('interviews',this)"><span>Interview Tracker</span><span class="nav-badge" id="navInt">0</span></button>
         <div class="nav-label">Preferences</div>
         <button class="nav-item" onclick="switchView('settings',this)"><span>WhatsApp Defaults</span></button>
         <div class="sidebar-footer">
             <a href="index.html" target="_blank" class="sidebar-link">Candidate Website <span>↗</span></a>
             <a href="resume.html" target="_blank" class="sidebar-link">Resume Builder <span>↗</span></a>
-            <button class="nav-item" style="color:#FCA5A5;margin-top:4px;" onclick="logout()">Clock Out &amp; Sign Out</button>
+            <button class="nav-item" style="color:#FCA5A5;margin-top:4px" onclick="logout(false)">Clock Out &amp; Sign Out</button>
         </div>
     </aside>
 
@@ -252,67 +268,76 @@ tr.row-selected td{background:#ECFDF5}
                 <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
                 <div>
                     <h1 class="page-title" id="pageTitle">Calling Queue</h1>
-                    <div class="sync-meta" id="lastSyncText">Ready</div>
+                    <div class="sync-meta" id="lastSync">Ready</div>
                 </div>
             </div>
             <div class="topbar-actions">
+                <button class="btn btn-amber btn-sm" id="btnNextLead" onclick="claimNextLead()">⚡ Get Next Lead</button>
                 <button class="btn btn-outline btn-sm" onclick="loadDashboard(true)" id="refreshBtn">↻ Sync</button>
-                <button class="btn btn-accent btn-sm" onclick="openManualCandidateModal()">+ Add Lead / Walk-In</button>
+                <button class="btn btn-accent btn-sm" id="btnWalkIn" onclick="openWalkIn()">+ Add Walk-In</button>
             </div>
         </header>
 
         <main class="content-wrap">
-            <!-- VIEW 1: CALLING QUEUE -->
+
+            <!-- VIEW 1: CALLING / HR QUEUE -->
             <section class="section-view active" id="view-candidates">
+                <!-- HR TODAY'S INTERVIEWS QUICK REMINDER STRIP -->
+                <div class="today-banner" id="todayIntBanner">
+                    <div class="today-banner-head">
+                        <h3 id="todayIntTitle">📅 Today's Interviews</h3>
+                        <button class="btn btn-outline btn-sm" onclick="openTodayInterviews()">View All →</button>
+                    </div>
+                    <div class="today-strip" id="todayIntStrip"></div>
+                </div>
+
                 <div class="kpi-grid">
-                    <div class="kpi-card" onclick="applySmartChip('NEW')"><div class="kpi-label">Needs 1st Call</div><div class="kpi-val" id="kpiNew" style="color:var(--blue)">0</div><div class="kpi-sub">Fresh leads</div></div>
-                    <div class="kpi-card" onclick="applySmartChip('FOLLOWUP')"><div class="kpi-label">Follow-Ups Due</div><div class="kpi-val" id="kpiFollowup" style="color:var(--amber)">0</div><div class="kpi-sub">Today &amp; overdue</div></div>
-                    <div class="kpi-card" onclick="switchView('vacancies',document.querySelectorAll('.sidebar .nav-item')[1])"><div class="kpi-label">Open Client Roles</div><div class="kpi-val" id="kpiOpenVac" style="color:var(--accent)">0</div><div class="kpi-sub">Team Job Board</div></div>
-                    <div class="kpi-card" onclick="switchView('interviews',document.querySelectorAll('.sidebar .nav-item')[2])"><div class="kpi-label">My Interviews Set</div><div class="kpi-val" id="kpiMyInt" style="color:var(--purple)">0</div><div class="kpi-sub" id="kpiSessionSub">Shift: 0m • 0 actions</div></div>
+                    <div class="kpi-card" id="kpiCard1" onclick="clickKpi1()"><div class="kpi-label" id="k1Lbl">Needs 1st Call</div><div class="kpi-val" id="k1Val" style="color:var(--blue)">0</div><div class="kpi-sub" id="k1Sub">Fresh leads</div></div>
+                    <div class="kpi-card" onclick="applySmartChip('FOLLOWUP')"><div class="kpi-label">Follow-Ups Due</div><div class="kpi-val" id="kFollow" style="color:var(--amber)">0</div><div class="kpi-sub">Today &amp; overdue</div></div>
+                    <div class="kpi-card" id="kpiCard3" onclick="clickKpi3()"><div class="kpi-label" id="k3Lbl">Open Client Roles</div><div class="kpi-val" id="k3Val" style="color:var(--accent)">0</div><div class="kpi-sub" id="k3Sub">Team Job Board</div></div>
+                    <div class="kpi-card" onclick="applySmartChip('MINE')"><div class="kpi-label">My Active Leads</div><div class="kpi-val" id="kMine" style="color:var(--purple)">0</div><div class="kpi-sub" id="kShiftSub">Shift: 0m • 0 actions</div></div>
                 </div>
 
                 <div class="panel-card">
-                    <div class="pills-bar" id="categoryTabsBar"></div>
-                    <div class="pills-bar" id="smartChipsBar">
-                        <button class="pill smart-active" data-smart="ALL" onclick="applySmartChip('ALL')">All Leads</button>
-                        <button class="pill" data-smart="NEW" onclick="applySmartChip('NEW')">🔥 Uncalled (New)</button>
-                        <button class="pill" data-smart="FOLLOWUP" onclick="applySmartChip('FOLLOWUP')">⏰ Follow-Ups Due</button>
-                        <button class="pill" data-smart="MINE" onclick="applySmartChip('MINE')">👤 Assigned to Me</button>
-                        <button class="pill" data-smart="TOP" onclick="applySmartChip('TOP')">⭐ Shortlisted (4–5★)</button>
-                        <button class="pill" data-smart="DUPLICATES" onclick="applySmartChip('DUPLICATES')">🔁 Repeat Numbers</button>
+                    <div class="pills-bar" id="catTabsBar"></div>
+                    <div class="pills-bar" id="smartBar">
+                        <button class="pill smart-active" data-s="ALL" onclick="applySmartChip('ALL')">All Visible</button>
+                        <button class="pill" id="chipNew" data-s="NEW" onclick="applySmartChip('NEW')">🔥 Uncalled (New)</button>
+                        <button class="pill" data-s="SHORTLISTED" onclick="applySmartChip('SHORTLISTED')">🎯 HR Queue (Shortlisted)</button>
+                        <button class="pill" data-s="FOLLOWUP" onclick="applySmartChip('FOLLOWUP')">⏰ Follow-Ups Due</button>
+                        <button class="pill" data-s="MINE" onclick="applySmartChip('MINE')">👤 My Leads / Claimed</button>
+                        <button class="pill" data-s="DUPLICATES" onclick="applySmartChip('DUPLICATES')">🔁 Repeat Numbers</button>
                     </div>
+
                     <div class="filter-grid">
-                        <input type="text" id="searchInput" class="inp search-box" placeholder="Search name, phone, role, client, or notes..." oninput="debouncedFilter()">
-                        <select id="statusFilter" class="sel" onchange="onFilterChange()">
-                            <option value="ALL">All Stages</option><option value="New">New</option><option value="Called">Called</option>
-                            <option value="Interview Scheduled">Interview Scheduled</option><option value="Selected">Selected</option>
-                            <option value="Rejected">Rejected</option><option value="No Answer">No Answer</option>
+                        <input type="text" id="qInput" class="inp search-box" placeholder="Search name, phone, role, client, notes..." oninput="debouncedFilter()">
+                        <select id="fStage" class="sel" onchange="applyFilters(true)"></select>
+                        <select id="fExp" class="sel" onchange="applyFilters(true)">
+                            <option value="ALL">All Experience</option><option value="FRESHER">Fresher</option>
+                            <option value="0_1">0 – 1 Yr</option><option value="1_3">1 – 3 Yrs</option><option value="3_PLUS">3+ Yrs</option>
                         </select>
-                        <select id="expFilter" class="sel" onchange="onFilterChange()">
-                            <option value="ALL">All Experience</option><option value="FRESHER">Fresher Only</option>
-                            <option value="0_1">0 – 1 Year</option><option value="1_3">1 – 3 Years</option><option value="3_PLUS">3+ Years</option>
-                        </select>
-                        <input type="number" id="minSalaryFilter" class="inp sal-inp" placeholder="Min ₹" oninput="debouncedFilter()">
-                        <input type="number" id="maxSalaryFilter" class="inp sal-inp" placeholder="Max ₹" oninput="debouncedFilter()">
-                        <select id="sourceFilter" class="sel" onchange="onFilterChange()">
+                        <input type="number" id="fMinSal" class="inp sal-inp" placeholder="Min ₹" oninput="debouncedFilter()">
+                        <input type="number" id="fMaxSal" class="inp sal-inp" placeholder="Max ₹" oninput="debouncedFilter()">
+                        <select id="fSource" class="sel" onchange="applyFilters(true)">
                             <option value="ALL">All Sources</option><option value="Website">Website</option><option value="Walk-In">Walk-In</option>
                             <option value="Instagram">Instagram</option><option value="OLX">OLX</option><option value="LinkedIn">LinkedIn</option><option value="Referral">Referral</option>
                         </select>
-                        <select id="dateFilter" class="sel" onchange="onFilterChange()">
-                            <option value="ALL">Any Date</option><option value="TODAY">Applied Today</option><option value="7D">Last 7 Days</option><option value="30D">Last 30 Days</option>
+                        <select id="fClient" class="sel" onchange="applyFilters(true)"><option value="ALL">All Clients</option></select>
+                        <select id="fSort" class="sel" onchange="applyFilters(true)">
+                            <option value="NEWEST">Newest</option><option value="RATING_DESC">Best Rated</option>
+                            <option value="OLDEST">Oldest</option><option value="SAL_ASC">Salary ↑</option><option value="SAL_DESC">Salary ↓</option>
                         </select>
-                        <select id="clientFilter" class="sel" onchange="onFilterChange()"><option value="ALL">All Clients</option></select>
-                        <select id="sortOrder" class="sel" onchange="onFilterChange()">
-                            <option value="NEWEST">Sort: Newest</option><option value="OLDEST">Sort: Oldest</option>
-                            <option value="SAL_ASC">Salary: Low → High</option><option value="SAL_DESC">Salary: High → Low</option><option value="RATING_DESC">Rating: High → Low</option>
-                        </select>
-                        <button class="btn btn-outline btn-sm" onclick="resetAllFilters()">Reset</button>
+                        <button class="btn btn-outline btn-sm" onclick="resetFilters()">Reset</button>
                     </div>
+
                     <div class="table-meta-bar">
                         <div id="resultSummary">Showing 0 leads</div>
-                        <div class="view-switch">
-                            <button id="btnTableView" class="active" onclick="setLayout('table')">Table</button>
-                            <button id="btnKanbanView" onclick="setLayout('kanban')">Board</button>
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                            <button class="btn btn-outline btn-sm" id="btnExportCsv" style="display:none" onclick="exportCSV()">↓ Export CSV</button>
+                            <div class="view-switch">
+                                <button id="btnTbl" class="active" onclick="setLayout('table')">Table</button>
+                                <button id="btnBrd" onclick="setLayout('kanban')">Board</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -322,17 +347,18 @@ tr.row-selected td{background:#ECFDF5}
                         <table>
                             <thead>
                                 <tr>
-                                    <th style="width:36px"><input type="checkbox" class="chk" id="selectPageChk" onchange="toggleSelectPage(this.checked)"></th>
-                                    <th>Candidate</th><th>Role / Source</th><th>Exp &amp; Salary</th><th>Stage</th><th>Assigned &amp; Follow-Up</th><th>Client / Rating</th><th>Actions</th>
+                                    <th id="thChk" style="width:36px"><input type="checkbox" class="chk" id="selPageChk" onchange="toggleSelectPage(this.checked)"></th>
+                                    <th>Candidate</th><th>Role / Source</th><th>Exp &amp; Salary</th><th>Stage</th>
+                                    <th>Claim / Follow-Up</th><th>Client / Rating</th><th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="candidatesTableBody"></tbody>
+                            <tbody id="candTbody"></tbody>
                         </table>
                     </div>
                     <div class="pagination-bar">
                         <div style="display:flex;align-items:center;gap:8px">
                             <span>Rows:</span>
-                            <select id="pageSizeSel" class="sel" style="padding:4px 8px" onchange="changePageSize(this.value)"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option></select>
+                            <select id="pgSize" class="sel" style="padding:4px 8px" onchange="pageSize=Number(this.value)||50;applyFilters(true)"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option></select>
                         </div>
                         <div class="page-btns">
                             <button class="btn btn-outline btn-sm" id="pgFirst" onclick="goPage(1)">«</button>
@@ -349,40 +375,40 @@ tr.row-selected td{background:#ECFDF5}
             <!-- VIEW 2: TEAM JOB BOARD -->
             <section class="section-view" id="view-vacancies">
                 <div class="panel-card">
-                    <div style="margin-bottom:10px">
-                        <h2 style="font-size:1.08rem;font-weight:900">Open Client Vacancies (Team Job Board)</h2>
-                        <p style="font-size:.82rem;color:var(--muted)">Active hiring mandates from Admin. Match candidates and schedule interviews directly.</p>
+                    <div style="margin-bottom:9px">
+                        <h2 style="font-size:1.06rem;font-weight:900">Open Client Vacancies (Team Job Board)</h2>
+                        <p style="font-size:.81rem;color:var(--muted)">Active employer requirements. Pitch matching candidates and route shortlisted profiles to HR.</p>
                     </div>
                     <div class="filter-grid">
-                        <input type="text" id="vacSearch" class="inp search-box" placeholder="Search client, role, location, or requirements..." oninput="renderVacancies()">
-                        <select id="vacCatFilter" class="sel" onchange="renderVacancies()"><option value="ALL">All Categories</option></select>
+                        <input type="text" id="vacQ" class="inp search-box" placeholder="Search client, role, area, requirements..." oninput="renderVacancies()">
+                        <select id="vacCatF" class="sel" onchange="renderVacancies()"><option value="ALL">All Categories</option></select>
                     </div>
                 </div>
-                <div class="vac-grid" id="vacanciesGrid"></div>
+                <div class="vac-grid" id="vacGrid"></div>
             </section>
 
             <!-- VIEW 3: INTERVIEW TRACKER -->
             <section class="section-view" id="view-interviews">
                 <div class="panel-card">
                     <div class="pills-bar" id="intFilterBar">
-                        <button class="pill smart-active" data-if="ALL" onclick="setIntFilter('ALL')">All Scheduled</button>
-                        <button class="pill" data-if="TODAY" onclick="setIntFilter('TODAY')">📅 Today's Interviews</button>
+                        <button class="pill smart-active" data-if="TODAY" onclick="setIntFilter('TODAY')">📅 Today's Interviews</button>
+                        <button class="pill" data-if="ALL" onclick="setIntFilter('ALL')">All Scheduled</button>
                         <button class="pill" data-if="MINE" onclick="setIntFilter('MINE')">👤 Scheduled by Me</button>
                         <button class="pill" data-if="PENDING" onclick="setIntFilter('PENDING')">⏳ Outcome Pending</button>
                     </div>
                     <div class="filter-grid">
-                        <input type="text" id="intSearch" class="inp search-box" placeholder="Search candidate, phone, client, or role..." oninput="renderInterviews()">
-                        <select id="intOutcomeFilter" class="sel" onchange="renderInterviews()">
+                        <input type="text" id="intQ" class="inp search-box" placeholder="Search candidate, phone, client, role..." oninput="renderInterviews()">
+                        <select id="intOutF" class="sel" onchange="renderInterviews()">
                             <option value="ALL">All Outcomes</option><option value="Scheduled">Scheduled</option><option value="Attended">Attended</option>
-                            <option value="No-Show">No-Show</option><option value="Selected">Selected</option><option value="Rejected">Rejected</option><option value="Joined">Joined</option>
+                            <option value="No-show">No-show</option><option value="Selected">Selected</option><option value="Joined">Joined</option><option value="Rejected">Rejected</option>
                         </select>
                     </div>
                 </div>
                 <div class="table-card">
                     <div class="table-scroll">
                         <table style="min-width:940px">
-                            <thead><tr><th>Candidate</th><th>Client &amp; Role</th><th>Interview Slot</th><th>Scheduled By</th><th>Outcome</th><th>Notes</th><th>Actions</th></tr></thead>
-                            <tbody id="interviewsTableBody"></tbody>
+                            <thead><tr><th>Candidate</th><th>Client &amp; Role</th><th>Slot &amp; Venue</th><th>Scheduled By</th><th>Outcome</th><th>Notes</th><th>Actions</th></tr></thead>
+                            <tbody id="intTbody"></tbody>
                         </table>
                     </div>
                 </div>
@@ -390,59 +416,56 @@ tr.row-selected td{background:#ECFDF5}
 
             <!-- VIEW 4: SETTINGS -->
             <section class="section-view" id="view-settings">
-                <div class="panel-card" style="max-width:600px">
-                    <h2 style="font-size:1.05rem;font-weight:900;margin-bottom:12px">WhatsApp Invite Defaults</h2>
+                <div class="panel-card" style="max-width:580px">
+                    <h2 style="font-size:1.05rem;font-weight:900;margin-bottom:12px">WhatsApp Defaults</h2>
                     <div class="form-field"><label>Brand / Team Signature</label><input type="text" id="setBrand" placeholder="freeinterview.in HR Team"></div>
-                    <div class="form-field"><label>Default Interview Office Address</label><textarea id="setAddress" rows="3" placeholder="Guwahati office address..."></textarea></div>
+                    <div class="form-field"><label>Default Guwahati Office Address</label><textarea id="setAddr" rows="3" placeholder="Office address..."></textarea></div>
                     <button class="btn btn-accent" onclick="saveSettings()">Save Defaults</button>
                 </div>
             </section>
+
         </main>
     </div>
 </div>
 
-<!-- BULK BAR -->
+<!-- BULK BAR (SHOWN ONLY IF ROLE HAS bulk_actions) -->
 <div class="bulk-bar" id="bulkBar">
-    <span class="bulk-count" id="bulkCountLabel">0 selected</span>
-    <select id="bulkStatusSel" class="bulk-sel">
-        <option value="">Set Stage...</option><option value="New">New</option><option value="Called">Called</option>
-        <option value="Interview Scheduled">Interview Scheduled</option><option value="Selected">Selected</option><option value="Rejected">Rejected</option><option value="No Answer">No Answer</option>
-    </select>
-    <input type="text" id="bulkClientInp" class="bulk-sel" placeholder="Tag Client..." style="width:135px" list="clientDatalist">
-    <button class="btn btn-outline btn-sm" style="background:#1E293B;color:#fff;border-color:#475569" onclick="runBulkAssignToMe()">Assign to Me</button>
-    <button class="btn btn-accent btn-sm" id="applyBulkBtn" onclick="runBulkUpdate()">Apply</button>
-    <button class="btn btn-sm" style="background:transparent;color:#94A3B8" onclick="clearSelection()">✕</button>
+    <span class="bulk-count" id="bulkCount">0 selected</span>
+    <select id="bStage" class="bulk-sel"></select>
+    <select id="bClient" class="bulk-sel"></select>
+    <button class="btn btn-accent btn-sm" id="bApplyBtn" onclick="runBulkUpdate()">Apply</button>
+    <button class="btn btn-sm" style="background:transparent;color:#94A3B8" onclick="clearSel()">✕</button>
 </div>
 
-<!-- CANDIDATE SCREENING DRAWER (SHEET DETAILS + VIEW RESUME BUTTON ONLY) -->
+<!-- CANDIDATE SCREENING DRAWER (SHEET DETAILS + EXPIRING VIEW RESUME BUTTON ONLY) -->
 <div class="drawer-backdrop" id="candDrawer" onclick="if(event.target.id==='candDrawer')closeDrawer()">
     <div class="drawer-panel">
         <div class="drawer-header">
             <div>
-                <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
-                    <span class="tag-badge tag-cat" id="drTab">Accountant</span>
-                    <span class="tag-badge tag-src" id="drSourceBadge">Website</span>
-                    <span id="drIndexBadge" style="font-size:.74rem;color:var(--muted);font-weight:700"></span>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">
+                    <span class="tag t-cat" id="drTab">Accountant</span>
+                    <span class="tag t-src" id="drSrcTag">Website</span>
+                    <span class="tag t-mine" id="drLockTag" style="display:none">Working: You</span>
                 </div>
-                <h2 id="drName" style="font-size:1.3rem;font-weight:900">Candidate</h2>
-                <div id="drRoleSub" style="font-size:.84rem;color:var(--muted);font-weight:600"></div>
+                <h2 id="drName" style="font-size:1.25rem;font-weight:900">Candidate</h2>
+                <div id="drRoleSub" style="font-size:.82rem;color:var(--muted);font-weight:600"></div>
             </div>
-            <div style="display:flex;gap:6px">
-                <button class="btn btn-outline btn-sm" id="drPrevBtn" onclick="navigateDrawer(-1)">← Prev</button>
-                <button class="btn btn-outline btn-sm" id="drNextBtn" onclick="navigateDrawer(1)">Next →</button>
+            <div style="display:flex;gap:5px">
+                <button class="btn btn-outline btn-sm" id="drNextLeadBtn" onclick="claimNextLead()">⚡ Next</button>
                 <button class="btn btn-outline btn-sm" onclick="closeDrawer()">✕</button>
             </div>
         </div>
 
-        <div id="drDupAlert" style="display:none;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:10px 12px;font-size:.8rem;color:#92400E;font-weight:700"></div>
+        <div id="drLockedWarn" style="display:none;background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:10px 12px;font-size:.8rem;color:var(--red);font-weight:800"></div>
+        <div id="drDupAlert" style="display:none;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:9px 12px;font-size:.79rem;color:#92400E;font-weight:700"></div>
 
-        <!-- DIRECT VIEW RESUME BUTTON (FROM SHEET URL — NO EMBED) -->
+        <!-- DIRECT EXPIRING VIEW RESUME BUTTON (NO IFRAME) -->
         <div class="resume-bar" id="drResumeBar">
             <div>
-                <div style="font-size:.84rem;font-weight:800;color:var(--dark)" id="drResumeTitle">Candidate Resume Attached</div>
-                <div style="font-size:.74rem;color:var(--muted);font-weight:600" id="drResumeSub">Opens directly from Drive link in new tab</div>
+                <div style="font-size:.83rem;font-weight:800" id="drResTitle">Private Resume Ready</div>
+                <div style="font-size:.72rem;color:var(--muted);font-weight:600" id="drResSub">Opens a 5-min expiring secure viewer in a new tab</div>
             </div>
-            <a id="drResumeBtn" href="#" target="_blank" rel="noopener" class="btn btn-blue btn-sm">📄 View Resume ↗</a>
+            <button type="button" id="drResBtn" class="btn btn-blue btn-sm" onclick="openExpiringResume()">📄 View Resume ↗</button>
         </div>
 
         <div class="detail-grid">
@@ -450,309 +473,320 @@ tr.row-selected td{background:#ECFDF5}
             <div class="detail-box"><small>Applied On</small><strong id="drTime"></strong></div>
             <div class="detail-box"><small>Work Experience</small><strong id="drExp"></strong></div>
             <div class="detail-box"><small>Last / Expected Salary</small><strong id="drSalary"></strong></div>
+            <div class="detail-box"><small>Shortlisted By</small><strong id="drShortBy">—</strong></div>
+            <div class="detail-box"><small>Joined By</small><strong id="drJoinBy">—</strong></div>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;background:#F8FAFC;padding:10px 12px;border-radius:10px;border:1px solid var(--border)">
-            <span style="font-size:.76rem;font-weight:800;text-transform:uppercase;color:var(--muted)">Screening Rating</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#F8FAFC;padding:9px 12px;border-radius:10px;border:1px solid var(--border)">
+            <span style="font-size:.74rem;font-weight:800;text-transform:uppercase;color:var(--muted)">Screening Rating</span>
             <div class="star-picker" id="drStars"></div>
         </div>
 
         <div class="form-row-3">
-            <div class="form-field" style="margin:0"><label>Pipeline Stage</label>
-                <select id="drStatus"><option value="New">New</option><option value="Called">Called</option><option value="Interview Scheduled">Interview Scheduled</option><option value="Selected">Selected</option><option value="Rejected">Rejected</option><option value="No Answer">No Answer</option></select>
-            </div>
+            <div class="form-field" style="margin:0"><label>Pipeline Stage</label><select id="drStage"></select></div>
             <div class="form-field" style="margin:0"><label>Follow-Up Date</label><input type="date" id="drFollowUp"></div>
             <div class="form-field" style="margin:0"><label>Lead Source</label>
-                <select id="drSource"><option value="Website">Website</option><option value="Walk-In">Walk-In</option><option value="Instagram">Instagram</option><option value="OLX">OLX</option><option value="LinkedIn">LinkedIn</option><option value="Referral">Referral</option></select>
+                <select id="drSource"><option>Website</option><option>Walk-In</option><option>Instagram</option><option>OLX</option><option>LinkedIn</option><option>Referral</option></select>
             </div>
         </div>
 
-        <div class="form-field" style="margin:0"><label>Client / Company Tag</label><input type="text" id="drClient" placeholder="e.g. ABC Motors GS Road" list="clientDatalist"></div>
+        <div class="form-row-2">
+            <div class="form-field" style="margin:0"><label>Client Company</label><select id="drClient"></select></div>
+            <div class="form-field" id="drJoinDateWrap" style="margin:0"><label>Joining Date</label><input type="date" id="drJoinDate"></div>
+        </div>
 
         <div class="form-field" style="margin:0">
             <label>Call &amp; Screening Notes</label>
             <div class="quick-note-chips">
-                <button type="button" class="note-chip" onclick="appendQuickNote('Ringing / No answer')">+ Ringing</button>
-                <button type="button" class="note-chip" onclick="appendQuickNote('Phone switched off')">+ Switched off</button>
-                <button type="button" class="note-chip" onclick="appendQuickNote('Good communication')">+ Good comms</button>
-                <button type="button" class="note-chip" onclick="appendQuickNote('Immediate joiner')">+ Immediate joiner</button>
-                <button type="button" class="note-chip" onclick="appendQuickNote('Salary too high')">+ High salary</button>
-                <button type="button" class="note-chip" onclick="appendQuickNote('Interested in interview')">+ Interested</button>
+                <button type="button" class="note-chip" onclick="addQuickNote('Ringing / No answer')">+ Ringing</button>
+                <button type="button" class="note-chip" onclick="addQuickNote('Phone switched off')">+ Switched off</button>
+                <button type="button" class="note-chip" onclick="addQuickNote('Good communication — shortlisted for HR')">+ Shortlist for HR</button>
+                <button type="button" class="note-chip" onclick="addQuickNote('Immediate joiner')">+ Immediate</button>
+                <button type="button" class="note-chip" onclick="addQuickNote('Salary expectation high')">+ High salary</button>
             </div>
-            <textarea id="drNotes" rows="3" placeholder="Call summary, notice period, skills verified..."></textarea>
+            <textarea id="drNotes" rows="3" placeholder="Call summary, skills verified, notice period..."></textarea>
         </div>
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-dark" id="saveCandBtn" onclick="saveDrawerCandidate()">Save Call Update</button>
+        <div style="display:flex;gap:7px;flex-wrap:wrap" id="drActionsRow">
+            <button class="btn btn-dark" id="saveCandBtn" onclick="saveDrawer()">Save Update</button>
+            <button class="btn btn-outline" id="releaseBtn" onclick="releaseDrawerLock()">🔓 Release Lock</button>
             <a id="drCallBtn" href="#" class="btn btn-outline">📞 Call</a>
-            <button class="btn btn-wa" onclick="sendQuickWATemplate('followup')">💬 Follow-Up</button>
-            <button class="btn btn-outline" onclick="sendQuickWATemplate('cv')">📄 Ask CV</button>
+            <button class="btn btn-wa" id="drWaFollowBtn" onclick="sendQuickWA('followup')">💬 Follow-Up</button>
+            <button class="btn btn-outline" id="drWaCvBtn" onclick="sendQuickWA('cv')">📄 Ask CV</button>
+            <button class="btn btn-outline" id="drSoftDelBtn" style="display:none;color:var(--red);margin-left:auto" onclick="softDeleteDrawer()">🗑 Delete</button>
         </div>
 
-        <div class="schedule-box">
-            <h4>📅 Schedule Interview &amp; Log to Tracker</h4>
-            <div class="form-field" style="margin-bottom:8px">
-                <label>Select Open Client Vacancy</label>
-                <select id="schVacancySel" onchange="onVacancySelect()"><option value="">-- Custom / Manual Client --</option></select>
-            </div>
-            <div class="form-row-2" style="margin-bottom:8px">
-                <input type="text" id="schClient" class="inp" placeholder="Client / Company Name *">
+        <!-- INTERVIEW SCHEDULER (ONLY WHEN ROLE HAS schedule_interview) -->
+        <div class="schedule-box" id="schBox">
+            <h4>📅 Schedule Interview &amp; Send WhatsApp Invite</h4>
+            <div class="form-field" style="margin-bottom:7px"><select id="schVacSel" class="sel" style="width:100%" onchange="onSchVacPick()"></select></div>
+            <div class="form-row-2" style="margin-bottom:7px">
+                <select id="schClient" class="sel"></select>
                 <input type="text" id="schRole" class="inp" placeholder="Role Title *">
             </div>
-            <div class="form-row-2" style="margin-bottom:8px">
+            <div class="form-row-2" style="margin-bottom:7px">
                 <input type="date" id="schDate" class="inp">
                 <input type="time" id="schTime" class="inp" value="11:00">
             </div>
-            <input type="text" id="schVenue" class="inp" style="width:100%;margin-bottom:10px" placeholder="Interview venue / area or Phone Call">
-            <button class="btn" id="schBtn" style="background:var(--wa);color:#fff;width:100%" onclick="scheduleAndSendWA()">Log Interview &amp; Send WhatsApp Invite →</button>
+            <input type="text" id="schVenue" class="inp" style="width:100%;margin-bottom:9px" placeholder="Interview venue / area or Phone Call">
+            <button class="btn" id="schBtn" style="background:var(--wa);color:#fff;width:100%" onclick="scheduleInterviewWA()">Log Interview &amp; Open WhatsApp →</button>
+        </div>
+
+        <div>
+            <div style="font-size:.71rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Stage History</div>
+            <div class="hist-list" id="drHistory"></div>
         </div>
     </div>
 </div>
 
-<!-- ADD WALK-IN / SOURCED LEAD MODAL -->
-<div class="modal-backdrop" id="manualCandModal" onclick="if(event.target.id==='manualCandModal')closeManualCandidateModal()">
+<!-- MODAL: WALK-IN / SOURCED LEAD -->
+<div class="modal-backdrop" id="walkInModal" onclick="if(event.target.id==='walkInModal')closeModal('walkInModal')">
     <div class="modal-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-            <h2 style="font-size:1.12rem;font-weight:900">Add Walk-In / Sourced Lead</h2>
-            <button class="btn btn-outline btn-sm" onclick="closeManualCandidateModal()">✕</button>
+            <h2 style="font-size:1.1rem;font-weight:900">Add Walk-In / Sourced Lead</h2>
+            <button class="btn btn-outline btn-sm" onclick="closeModal('walkInModal')">✕</button>
         </div>
-        <form onsubmit="saveManualCandidate(event)">
+        <form onsubmit="saveWalkIn(event)">
             <div class="form-row-2">
-                <div class="form-field"><label>Full Name *</label><input type="text" id="mcName" required></div>
-                <div class="form-field"><label>WhatsApp (10 digits) *</label><input type="tel" id="mcPhone" inputmode="numeric" maxlength="10" required></div>
+                <div class="form-field"><label>Full Name *</label><input type="text" id="wiName" required></div>
+                <div class="form-field"><label>WhatsApp (10 digits) *</label><input type="tel" id="wiPhone" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="9876543210" required></div>
             </div>
             <div class="form-row-2">
-                <div class="form-field"><label>Role Applied *</label><input type="text" id="mcRole" placeholder="e.g. Sales Executive" required></div>
-                <div class="form-field"><label>Category Tab</label><select id="mcTab"></select></div>
+                <div class="form-field"><label>Role *</label><input type="text" id="wiRole" required></div>
+                <div class="form-field"><label>Category</label><select id="wiTab"></select></div>
             </div>
             <div class="form-row-2">
-                <div class="form-field"><label>Experience</label><input type="text" id="mcExp" placeholder="2 Years / Fresher"></div>
-                <div class="form-field"><label>Last / Expected Salary</label><input type="text" id="mcSalary" placeholder="₹18,000"></div>
+                <div class="form-field"><label>Experience</label><input type="text" id="wiExp" placeholder="2 Years / Fresher"></div>
+                <div class="form-field"><label>Expected Salary</label><input type="text" id="wiSal" placeholder="₹18,000"></div>
             </div>
             <div class="form-row-2">
-                <div class="form-field"><label>Lead Source *</label>
-                    <select id="mcSource"><option value="Walk-In">Walk-In</option><option value="OLX">OLX</option><option value="LinkedIn">LinkedIn</option><option value="Instagram">Instagram</option><option value="Referral">Referral</option></select>
-                </div>
-                <div class="form-field"><label>Follow-Up Date</label><input type="date" id="mcFollowUp"></div>
+                <div class="form-field"><label>Lead Source *</label><select id="wiSrc"><option>Walk-In</option><option>OLX</option><option>LinkedIn</option><option>Instagram</option><option>Referral</option></select></div>
+                <div class="form-field"><label>Follow-Up Date</label><input type="date" id="wiFollow"></div>
             </div>
-            <div class="form-field"><label>Notes</label><textarea id="mcNotes" rows="2"></textarea></div>
-            <button type="submit" class="btn btn-accent" id="saveManualBtn" style="width:100%;padding:12px">Save Candidate</button>
+            <div class="form-field"><label>Notes</label><textarea id="wiNotes" rows="2"></textarea></div>
+            <button type="submit" class="btn btn-accent" id="wiBtn" style="width:100%;padding:12px">Save Candidate</button>
         </form>
     </div>
 </div>
 
-<!-- EDIT INTERVIEW MODAL -->
-<div class="modal-backdrop" id="editIntModal" onclick="if(event.target.id==='editIntModal')closeEditInterview()">
+<!-- MODAL: EDIT INTERVIEW -->
+<div class="modal-backdrop" id="editIntModal" onclick="if(event.target.id==='editIntModal')closeModal('editIntModal')">
     <div class="modal-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-            <h2 style="font-size:1.1rem;font-weight:900">Update Interview Details</h2>
-            <button class="btn btn-outline btn-sm" onclick="closeEditInterview()">✕</button>
+            <h2 style="font-size:1.1rem;font-weight:900">Update Interview</h2>
+            <button class="btn btn-outline btn-sm" onclick="closeModal('editIntModal')">✕</button>
         </div>
-        <form onsubmit="saveEditInterview(event)">
+        <form onsubmit="saveEditInt(event)">
             <input type="hidden" id="eiId">
-            <div style="font-size:.86rem;font-weight:800;margin-bottom:12px" id="eiHeader"></div>
+            <div style="font-size:.85rem;font-weight:800;margin-bottom:10px" id="eiHead"></div>
             <div class="form-row-2">
-                <div class="form-field"><label>Interview Date</label><input type="date" id="eiDate"></div>
-                <div class="form-field"><label>Interview Time</label><input type="time" id="eiTime"></div>
+                <div class="form-field"><label>Date</label><input type="date" id="eiDate"></div>
+                <div class="form-field"><label>Time</label><input type="time" id="eiTime"></div>
             </div>
             <div class="form-field"><label>Venue / Mode</label><input type="text" id="eiVenue"></div>
             <div class="form-field"><label>Outcome</label>
-                <select id="eiOutcome"><option value="Scheduled">Scheduled</option><option value="Attended">Attended</option><option value="No-Show">No-Show</option><option value="Selected">Selected</option><option value="Rejected">Rejected</option><option value="Joined">Joined</option></select>
+                <select id="eiOut"><option>Scheduled</option><option>Attended</option><option>No-show</option><option>Selected</option><option>Joined</option><option>Rejected</option></select>
             </div>
-            <div class="form-field"><label>Interview Feedback / Notes</label><textarea id="eiNotes" rows="3"></textarea></div>
-            <button type="submit" class="btn btn-accent" id="saveIntBtn" style="width:100%;padding:12px">Save Interview Update</button>
+            <div class="form-field"><label>Feedback Notes</label><textarea id="eiNotes" rows="3"></textarea></div>
+            <button type="submit" class="btn btn-accent" id="eiBtn" style="width:100%;padding:12px">Save Interview</button>
         </form>
     </div>
 </div>
 
-<datalist id="clientDatalist"></datalist>
-<div class="toast" id="toast">Saved!</div>
+<div class="toast" id="toast">Saved</div>
 
 <script>
-const CANDIDATES_API_URL = "https://script.google.com/macros/s/AKfycbxNgMEB4M0X6mtB2btcjj44FtaXIDL4taqlmp4g-zGgvtunF8ou595sFFPdebsZWb3QTw/exec";
-const OPS_API_URL = "https://script.google.com/macros/s/AKfycbzZ41AmwjylysFZHxe8lACJI2D0Gj7gpIB85iqPF0QqFAE-O9Sh2LDPrB61JzAKzBoR/exec";
-
-const STATUSES = ["New","Called","Interview Scheduled","Selected","Rejected","No Answer"];
-const INT_OUTCOMES = ["Scheduled","Attended","No-Show","Selected","Rejected","Joined"];
+const API_URL = "https://script.google.com/macros/s/AKfycbxNgMEB4M0X6mtB2btcjj44FtaXIDL4taqlmp4g-zGgvtunF8ou595sFFPdebsZWb3QTw/exec";
+const INT_OUTCOMES = ["Scheduled","Attended","No-show","Selected","Joined","Rejected"];
 const HEARTBEAT_MS = 3 * 60 * 1000;
 
-let EMP_PIN = sessionStorage.getItem("fi_emp_pin") || "";
-let STAFF_NAME = sessionStorage.getItem("fi_emp_name") || "";
-let STAFF_ROLE = sessionStorage.getItem("fi_emp_desig") || "HR & Telecaller";
-let SESSION_ID = sessionStorage.getItem("fi_emp_session") || "";
-let ACTIVE_MINS = Number(sessionStorage.getItem("fi_emp_mins") || "0");
-let SESSION_ACTIONS = Number(sessionStorage.getItem("fi_emp_actions") || "0");
+let TOKEN = sessionStorage.getItem("fi_staff_token") || "";
+let USER = JSON.parse(sessionStorage.getItem("fi_staff_user") || "null");
+let PERMS = JSON.parse(sessionStorage.getItem("fi_staff_perms") || "{}");
+let ACTIVE_MINS = Number(sessionStorage.getItem("fi_staff_mins") || "0");
+let ACTIONS = Number(sessionStorage.getItem("fi_staff_acts") || "0");
+let STAFF_LIST_CACHE = [];
 
-let STATE = { candidates: [], vacancies: [], interviews: [], tabs: ["Accountant","Sales","HR","Others"] };
-let PHONE_COUNTS = {}, FILTERED = [], SELECTED_IDS = new Set();
-let activeCategory = "ALL", activeSmartChip = "ALL", intQuickFilter = "ALL", layoutMode = "table";
+let STATE = { stages: [], tabs: ["Accountant","Sales","HR","Others"], candidates: [], vacancies: [], interviews: [], clients: [] };
+let PHONE_COUNTS = {}, FILTERED = [], SELECTED = new Set();
+let activeCat = "ALL", smartChip = "ALL", intFilter = "TODAY", layout = "table";
 let currentPage = 1, pageSize = 50, totalPages = 1;
-let drawerCand = null, drawerRating = 0, lastActivityMs = Date.now(), heartbeatTimer = null;
+let drawerCand = null, drawerRating = 0, lastActMs = Date.now(), hbTimer = null;
 
 const esc = s => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const statusCls = s => "st-" + String(s || "New").replace(/\s+/g, "-");
-const normPhone = p => String(p || "").replace(/[^0-9]/g, "").slice(-10);
+const stCls = s => "st-" + String(s || "New").replace(/\s+/g, "-");
+const normPh = p => String(p || "").replace(/[^0-9]/g, "").slice(-10);
 const todayISO = () => { const d = new Date(), p = n => String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; };
-const parseSalaryNum = str => { const s = String(str||"").toLowerCase().replace(/,/g,""), m = s.match(/(\d+(?:\.\d+)?)\s*(k)?/); if(!m) return 0; let v = parseFloat(m[1]); if(m[2]==="k"||v<200) v*=1000; return Math.round(v); };
-const parseAppliedDate = str => { const d = new Date(String(str||"").replace(/-/g," ")); return isNaN(d.getTime()) ? null : d; };
+const salNum = s => { const m = String(s||"").toLowerCase().replace(/,/g,"").match(/(\d+(?:\.\d+)?)\s*(k)?/); if(!m) return 0; let v = parseFloat(m[1]); if(m[2]==="k"||v<200) v*=1000; return Math.round(v); };
 
-function showToast(msg){ const t=document.getElementById("toast"); t.innerText=msg; t.style.display="block"; clearTimeout(window._tt); window._tt=setTimeout(()=>{t.style.display="none";},2800); }
+function toast(msg){ const t=document.getElementById("toast"); t.innerText=msg; t.style.display="block"; clearTimeout(window._tt); window._tt=setTimeout(()=>{t.style.display="none";},2800); }
 function toggleSidebar(){ document.getElementById("sidebar").classList.toggle("open"); document.getElementById("sidebarOverlay").classList.toggle("active"); }
 function closeSidebar(){ document.getElementById("sidebar").classList.remove("open"); document.getElementById("sidebarOverlay").classList.remove("active"); }
+function closeModal(id){ document.getElementById(id).classList.remove("active"); }
 
-async function postTo(url, payload){
-    const res = await fetch(url, {
+async function api(payload){
+    const res = await fetch(API_URL, {
         method: "POST", redirect: "follow",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ ...payload, pin: EMP_PIN, staffName: STAFF_NAME, sessionId: SESSION_ID })
+        body: JSON.stringify({ ...payload, token: TOKEN })
     });
     const raw = await res.text();
-    if(raw.trim().startsWith("<")) throw new Error("Connection error.");
-    return JSON.parse(raw);
+    if(raw.trim().startsWith("<")) throw new Error("Connection error. Please try again.");
+    const json = JSON.parse(raw);
+    if(json.result === "unauthorized" && payload.action !== "staffLogin"){
+        toast(json.message || "Session ended.");
+        logout(true);
+        throw new Error(json.message || "Unauthorized");
+    }
+    return json;
 }
-const candPost = p => postTo(CANDIDATES_API_URL, p);
-const opsPost = p => postTo(OPS_API_URL, p);
 
 // STAFF DROPDOWN
-async function fetchStaffDropdown(feedback){
+async function loadStaffDropdown(feedback){
     const sel = document.getElementById("staffSelect");
     sel.innerHTML = `<option value="">Loading staff list...</option>`;
     try {
-        const res = await fetch(OPS_API_URL, { redirect: "follow" });
-        const data = JSON.parse(await res.text());
-        if(data.result === "success" && Array.isArray(data.staff) && data.staff.length){
-            sel.innerHTML = `<option value="">-- Select your name --</option>` + data.staff.map(s =>
-                `<option value="${esc(s.name)}">${esc(s.name)}${s.designation ? ' ('+esc(s.designation)+')' : ''}</option>`
+        const res = await fetch(API_URL + "?action=staffDropdown", { redirect: "follow" });
+        const d = JSON.parse(await res.text());
+        if(d.result === "success" && Array.isArray(d.staff) && d.staff.length){
+            STAFF_LIST_CACHE = d.staff;
+            sel.innerHTML = `<option value="">-- Select your name --</option>` + d.staff.map(s =>
+                `<option value="${esc(s.userId)}">${esc(s.name)} — ${esc(s.role)}</option>`
             ).join("");
-            if(feedback) showToast("Staff list refreshed");
+            if(feedback) toast("Staff list refreshed");
         } else sel.innerHTML = `<option value="">No active staff found</option>`;
-    } catch(_){ sel.innerHTML = `<option value="">Could not load staff — tap Refresh</option>`; }
+    } catch(_){ sel.innerHTML = `<option value="">Tap Refresh to load staff</option>`; }
 }
 
-// ACTIVE WORK TRACKER
-function markActivity(){ lastActivityMs = Date.now(); const d = document.getElementById("liveStatusDot"); if(d) d.classList.remove("idle"); }
-function updateShiftBadge(){
-    const hrs = Math.floor(ACTIVE_MINS/60), mins = ACTIVE_MINS%60;
-    const t = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
-    document.getElementById("sidebarShiftTimer").innerText = `Active: ${t} • Actions: ${SESSION_ACTIONS}`;
-    document.getElementById("kpiSessionSub").innerText = `Shift: ${t} • ${SESSION_ACTIONS} actions`;
-    sessionStorage.setItem("fi_emp_mins", String(ACTIVE_MINS));
-    sessionStorage.setItem("fi_emp_actions", String(SESSION_ACTIONS));
+// SHIFT TRACKER
+function markAct(){ lastActMs = Date.now(); const d=document.getElementById("liveDot"); if(d) d.classList.remove("idle"); }
+function updateTimerUI(){
+    const h = Math.floor(ACTIVE_MINS/60), m = ACTIVE_MINS%60, t = h>0 ? `${h}h ${m}m` : `${m}m`;
+    document.getElementById("sbTimer").innerText = `Active: ${t} • Actions: ${ACTIONS}`;
+    document.getElementById("kShiftSub").innerText = `Shift: ${t} • ${ACTIONS} actions`;
+    sessionStorage.setItem("fi_staff_mins", String(ACTIVE_MINS));
+    sessionStorage.setItem("fi_staff_acts", String(ACTIONS));
 }
-function bumpActions(count, notifyOps){
-    const n = count || 1;
-    SESSION_ACTIONS += n;
-    markActivity(); updateShiftBadge();
-    if(notifyOps && SESSION_ID) opsPost({ action: "logAction", count: n }).catch(()=>{});
-}
+function bumpAct(n){ ACTIONS += (n||1); markAct(); updateTimerUI(); }
 async function sendHeartbeat(){
-    if(!SESSION_ID || !EMP_PIN) return;
-    const active = document.visibilityState === "visible" && (Date.now() - lastActivityMs) <= HEARTBEAT_MS;
-    const d = document.getElementById("liveStatusDot"); if(d) d.classList.toggle("idle", !active);
+    if(!TOKEN) return;
+    const working = document.visibilityState === "visible" && (Date.now() - lastActMs) <= HEARTBEAT_MS;
+    const d = document.getElementById("liveDot"); if(d) d.classList.toggle("idle", !working);
     try {
-        const res = await opsPost({ action: "heartbeat", status: active ? "Online" : "Idle", incrementMinutes: active ? 3 : 0 });
-        if(res.result === "success" && typeof res.activeMinutes === "number"){ ACTIVE_MINS = res.activeMinutes; updateShiftBadge(); }
+        const r = await api({ action: "heartbeat", status: working ? "Online" : "Idle", incrementMinutes: working ? 3 : 0 });
+        if(r.result === "success" && typeof r.activeMinutes === "number"){ ACTIVE_MINS = r.activeMinutes; updateTimerUI(); }
     } catch(_){}
 }
 function startTracking(){
-    ["mousemove","keydown","click","scroll","touchstart"].forEach(ev => window.addEventListener(ev, markActivity, { passive: true }));
-    clearInterval(heartbeatTimer);
-    heartbeatTimer = setInterval(sendHeartbeat, HEARTBEAT_MS);
-    updateShiftBadge();
+    ["mousemove","keydown","click","scroll","touchstart"].forEach(e => window.addEventListener(e, markAct, { passive: true }));
+    clearInterval(hbTimer); hbTimer = setInterval(sendHeartbeat, HEARTBEAT_MS); updateTimerUI();
 }
-function stopTracking(){ clearInterval(heartbeatTimer); heartbeatTimer = null; }
+function stopTracking(){ clearInterval(hbTimer); hbTimer = null; }
 window.addEventListener("pagehide", () => {
-    if(SESSION_ID && EMP_PIN && navigator.sendBeacon){
-        const body = JSON.stringify({ action: "logoutSession", pin: EMP_PIN, staffName: STAFF_NAME, sessionId: SESSION_ID });
-        navigator.sendBeacon(OPS_API_URL, new Blob([body], { type: "text/plain;charset=utf-8" }));
+    if(TOKEN && navigator.sendBeacon){
+        navigator.sendBeacon(API_URL, new Blob([JSON.stringify({ action: "logout", token: TOKEN })], { type: "text/plain;charset=utf-8" }));
     }
 });
 
 // LOGIN / LOGOUT
 async function handleLogin(e){
     e.preventDefault();
-    const chosenName = document.getElementById("staffSelect").value.trim();
+    const uid = document.getElementById("staffSelect").value;
     const pin = document.getElementById("pinInput").value.trim();
     const btn = document.getElementById("loginBtn"), err = document.getElementById("loginError");
     err.style.display = "none";
-    if(!chosenName){ err.innerText = "Please select your name from the list."; err.style.display = "block"; return; }
+    if(!uid){ err.innerText = "Please select your name."; err.style.display = "block"; return; }
+    const picked = STAFF_LIST_CACHE.find(x => x.userId === uid);
     btn.disabled = true; btn.innerText = "Clocking In...";
-    EMP_PIN = pin; STAFF_NAME = chosenName;
     try {
-        const data = await opsPost({ action: "employeeLogin", staffName: chosenName });
-        if(data.result === "success"){
-            if(data.user && data.user.role === "admin"){
-                EMP_PIN = ""; STAFF_NAME = "";
-                err.innerHTML = 'This is an Admin PIN. Please sign in at <a href="admin.html" style="color:var(--red);font-weight:900">admin.html →</a>';
-                err.style.display = "block"; return;
-            }
-            STAFF_NAME = (data.user && data.user.name) || chosenName;
-            STAFF_ROLE = (data.user && data.user.designation) || "HR & Telecaller";
-            SESSION_ID = data.sessionId || "";
-            ACTIVE_MINS = 0; SESSION_ACTIONS = 0;
-            sessionStorage.setItem("fi_emp_pin", EMP_PIN);
-            sessionStorage.setItem("fi_emp_name", STAFF_NAME);
-            sessionStorage.setItem("fi_emp_desig", STAFF_ROLE);
-            sessionStorage.setItem("fi_emp_session", SESSION_ID);
+        const d = await api({ action: "staffLogin", userId: uid, staffName: picked ? picked.name : "", pin });
+        if(d.result === "success" && d.token){
+            TOKEN = d.token; USER = d.user; PERMS = d.permissions || {}; ACTIVE_MINS = 0; ACTIONS = 0;
+            sessionStorage.setItem("fi_staff_token", TOKEN);
+            sessionStorage.setItem("fi_staff_user", JSON.stringify(USER));
+            sessionStorage.setItem("fi_staff_perms", JSON.stringify(PERMS));
             showApp();
-        } else if(data.result === "unauthorized"){
-            EMP_PIN = ""; STAFF_NAME = ""; err.innerText = "Invalid PIN. Please try again."; err.style.display = "block";
         } else {
-            EMP_PIN = ""; STAFF_NAME = ""; err.innerText = data.message || "Unable to clock in right now."; err.style.display = "block";
+            err.innerText = (d.result === "locked" || (d.message && d.message.includes("disabled"))) ? d.message : "Invalid PIN. Please try again.";
+            err.style.display = "block";
         }
     } catch(_){
-        EMP_PIN = ""; STAFF_NAME = ""; err.innerText = "Connection error. Please check your internet and try again."; err.style.display = "block";
+        err.innerText = "Connection error. Please check your internet and try again.";
+        err.style.display = "block";
     } finally { btn.disabled = false; btn.innerText = "Clock In & Open Workspace →"; }
 }
-async function logout(){
+async function logout(silent){
     stopTracking();
-    if(SESSION_ID && EMP_PIN){ try{ await opsPost({ action: "logoutSession" }); } catch(_){} }
-    ["fi_emp_pin","fi_emp_name","fi_emp_desig","fi_emp_session","fi_emp_mins","fi_emp_actions"].forEach(k => sessionStorage.removeItem(k));
-    EMP_PIN = ""; STAFF_NAME = ""; SESSION_ID = ""; ACTIVE_MINS = 0; SESSION_ACTIONS = 0;
+    if(TOKEN && !silent){ await api({ action: "logout" }).catch(()=>{}); }
+    ["fi_staff_token","fi_staff_user","fi_staff_perms","fi_staff_mins","fi_staff_acts"].forEach(k => sessionStorage.removeItem(k));
+    TOKEN = ""; USER = null; PERMS = {};
     document.getElementById("appShell").style.display = "none";
     document.getElementById("loginScreen").style.display = "flex";
     document.getElementById("pinInput").value = "";
-    fetchStaffDropdown(false);
+    loadStaffDropdown(false);
 }
 function showApp(){
     document.getElementById("loginScreen").style.display = "none";
     document.getElementById("appShell").style.display = "block";
-    document.getElementById("sidebarStaffName").innerText = STAFF_NAME;
-    document.getElementById("sidebarDesignation").innerText = STAFF_ROLE;
+    document.getElementById("sbName").innerText = USER.name;
+    document.getElementById("sbRole").innerText = `${USER.role}${USER.designation ? ' • ' + USER.designation : ''}`;
     loadSettings(); startTracking(); loadDashboard(false);
 }
-if(EMP_PIN && STAFF_NAME && SESSION_ID) showApp(); else fetchStaffDropdown(false);
+if(TOKEN && USER) showApp(); else loadStaffDropdown(false);
 
-// SYNC BOTH SPREADSHEETS
+// APPLY SERVER PERMISSIONS TO UI
+function applyPermissionsUI(){
+    const isHR = USER && USER.role === "HR";
+    document.getElementById("navCandLbl").innerText = isHR ? "HR Queue & Leads" : "Calling Queue";
+    document.getElementById("navBtnVac").style.display = PERMS.view_vacancies ? "flex" : "none";
+    document.getElementById("navBtnInt").style.display = PERMS.view_interviews ? "flex" : "none";
+    document.getElementById("btnNextLead").style.display = PERMS.claim_leads ? "inline-flex" : "none";
+    document.getElementById("drNextLeadBtn").style.display = PERMS.claim_leads ? "inline-flex" : "none";
+    document.getElementById("btnWalkIn").style.display = PERMS.add_walkin ? "inline-flex" : "none";
+    document.getElementById("btnExportCsv").style.display = PERMS.export_csv ? "inline-flex" : "none";
+    document.getElementById("thChk").style.display = PERMS.bulk_actions ? "" : "none";
+    document.getElementById("schBox").style.display = PERMS.schedule_interview ? "block" : "none";
+    document.getElementById("drSoftDelBtn").style.display = PERMS.soft_delete ? "inline-flex" : "none";
+    document.getElementById("chipNew").style.display = PERMS.view_new_leads ? "inline-block" : "none";
+
+    // Role-specific KPI labels
+    if(isHR){
+        document.getElementById("k1Lbl").innerText = "HR Queue (Shortlisted)";
+        document.getElementById("k1Sub").innerText = "Ready for interview";
+        document.getElementById("k3Lbl").innerText = "Today's Interviews";
+        document.getElementById("k3Sub").innerText = "Tap to send reminders";
+    } else {
+        document.getElementById("k1Lbl").innerText = "Needs 1st Call";
+        document.getElementById("k1Sub").innerText = "New & uncalled leads";
+        document.getElementById("k3Lbl").innerText = "Open Client Roles";
+        document.getElementById("k3Sub").innerText = "Team Job Board";
+    }
+}
+
+// BOOTSTRAP SYNC
 async function loadDashboard(feedback){
     const btn = document.getElementById("refreshBtn"); btn.innerText = "Syncing..."; btn.disabled = true;
     try {
-        const [candRes, opsRes] = await Promise.all([
-            candPost({ action: "getCandidates" }),
-            opsPost({ action: "getEmployeeOps" })
-        ]);
-        if(candRes.result === "unauthorized" || opsRes.result === "unauthorized"){ logout(); return; }
-        if(candRes.result === "success"){
-            STATE.tabs = candRes.tabs && candRes.tabs.length ? candRes.tabs : ["Accountant","Sales","HR","Others"];
-            PHONE_COUNTS = {};
-            STATE.candidates = (candRes.candidates || []).map(c => {
-                const ph = normPhone(c.whatsapp);
-                if(ph) PHONE_COUNTS[ph] = (PHONE_COUNTS[ph] || 0) + 1;
-                return {
-                    ...c, _phone: ph, _salNum: parseSalaryNum(c.salary), _dateObj: parseAppliedDate(c.timestamp),
-                    _hay: `${c.fullName} ${c.whatsapp} ${c.role} ${c.tabName} ${c.notes} ${c.clientTag} ${c.assignedTo} ${c.source} ${c.salary}`.toLowerCase()
-                };
-            });
-        }
-        if(opsRes.result === "success"){
-            STATE.vacancies = opsRes.vacancies || [];
-            STATE.interviews = opsRes.interviews || [];
-        }
-        SELECTED_IDS.clear(); updateBulkBar(); populateDropdowns(); renderKPIs(); renderCategoryTabs();
-        applyFiltersAndRender(true); renderVacancies(); renderInterviews();
-        document.getElementById("lastSyncText").innerText = `Synced ${new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})} • ${STATE.candidates.length.toLocaleString()} leads`;
-        if(feedback) showToast("Synced latest leads & vacancies");
-    } catch(_){ showToast("Sync failed. Check connection."); }
+        const d = await api({ action: "getBootstrap" });
+        if(d.result !== "success") return toast(d.message || "Sync error");
+        USER = d.user || USER;
+        PERMS = d.permissions || PERMS;
+        sessionStorage.setItem("fi_staff_perms", JSON.stringify(PERMS));
+        STATE = { ...STATE, ...d };
+        PHONE_COUNTS = {};
+        STATE.candidates = (d.candidates || []).map(c => {
+            const ph = c.phoneMasked ? "" : normPh(c.whatsapp);
+            if(ph) PHONE_COUNTS[ph] = (PHONE_COUNTS[ph] || 0) + 1;
+            return { ...c, _ph: ph, _sal: salNum(c.salary), _hay: `${c.fullName} ${c.whatsapp} ${c.role} ${c.tabName} ${c.notes} ${c.clientTag} ${c.workingBy} ${c.source}`.toLowerCase() };
+        });
+
+        applyPermissionsUI();
+        SELECTED.clear(); updateBulkBar();
+        populateDropdowns(); renderKPIs(); renderTodayBanner(); renderCatTabs();
+        applyFilters(true); renderVacancies(); renderInterviews();
+        document.getElementById("lastSync").innerText = `Synced ${new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})} • ${STATE.candidates.length.toLocaleString()} leads`;
+        if(feedback) toast("Synced latest leads & roles");
+    } catch(ex){ toast(ex.message || "Sync failed"); }
     finally { btn.innerText = "↻ Sync"; btn.disabled = false; }
 }
 
@@ -761,501 +795,528 @@ function switchView(v, btn){
     document.getElementById("view-"+v).classList.add("active");
     document.querySelectorAll(".sidebar .nav-item").forEach(b => b.classList.remove("active"));
     if(btn) btn.classList.add("active");
-    document.getElementById("pageTitle").innerText = ({candidates:"Calling Queue",vacancies:"Team Job Board",interviews:"Interview Tracker",settings:"WhatsApp Defaults"})[v] || "Workspace";
+    const isHR = USER && USER.role === "HR";
+    document.getElementById("pageTitle").innerText = ({ candidates: isHR?"HR Queue & Leads":"Calling Queue", vacancies:"Team Job Board", interviews:"Interview Tracker", settings:"WhatsApp Defaults" })[v] || "Workspace";
     closeSidebar();
 }
 
 function populateDropdowns(){
-    const clients = [...new Set([...STATE.candidates.map(c=>c.clientTag), ...STATE.vacancies.map(v=>v.clientName)].filter(Boolean))].sort();
-    document.getElementById("clientFilter").innerHTML = `<option value="ALL">All Clients</option>` + clients.map(cl=>`<option value="${esc(cl)}">${esc(cl)}</option>`).join("");
-    document.getElementById("clientDatalist").innerHTML = clients.map(cl=>`<option value="${esc(cl)}">`).join("");
+    const allStages = STATE.stages.length ? STATE.stages : ["New","Called","No Answer","Shortlisted","Interview Scheduled","Attended","No-show","Selected","Joined","Rejected"];
+    const allowed = Array.isArray(PERMS.allowed_stages) && PERMS.allowed_stages.length ? PERMS.allowed_stages : allStages;
+
+    document.getElementById("fStage").innerHTML = `<option value="ALL">All Stages</option>` + allStages.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
+    document.getElementById("bStage").innerHTML = `<option value="">Set Stage...</option>` + allowed.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
+
+    const cliNames = [...new Set([...STATE.clients.map(c=>c.companyName), ...STATE.vacancies.map(v=>v.clientName), ...STATE.candidates.map(c=>c.clientTag)].filter(Boolean))].sort();
+    const cliOpts = cliNames.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    document.getElementById("fClient").innerHTML = `<option value="ALL">All Clients</option>${cliOpts}`;
+    document.getElementById("bClient").innerHTML = `<option value="__KEEP__">Set Client...</option>${cliOpts}`;
+    document.getElementById("drClient").innerHTML = `<option value="">-- Select Client --</option>${cliOpts}`;
+    document.getElementById("schClient").innerHTML = `<option value="">-- Select Client * --</option>${cliOpts}`;
+
     const tabOpts = STATE.tabs.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
-    document.getElementById("mcTab").innerHTML = tabOpts;
-    document.getElementById("vacCatFilter").innerHTML = `<option value="ALL">All Categories</option>` + tabOpts;
-    document.getElementById("schVacancySel").innerHTML = `<option value="">-- Custom / Manual Client --</option>` + STATE.vacancies.map(v =>
-        `<option value="${esc(v.id)}">${esc(v.clientName)} — ${esc(v.role)} (${esc(v.salaryCap||"Open")})</option>`
-    ).join("");
+    document.getElementById("wiTab").innerHTML = tabOpts;
+    document.getElementById("vacCatF").innerHTML = `<option value="ALL">All Categories</option>${tabOpts}`;
+    document.getElementById("schVacSel").innerHTML = `<option value="">-- Pick Open Vacancy --</option>` +
+        STATE.vacancies.map(v=>`<option value="${esc(v.id)}">${esc(v.clientName)} — ${esc(v.role)} (${esc(v.salaryCap||"Open")})</option>`).join("");
 }
 
 function renderKPIs(){
-    const list = STATE.candidates, today = todayISO();
-    document.getElementById("kpiNew").innerText = list.filter(c=>c.status==="New").length.toLocaleString();
-    document.getElementById("kpiFollowup").innerText = list.filter(c=>c.followUpDate && c.followUpDate<=today && c.status!=="Selected" && c.status!=="Rejected").length.toLocaleString();
-    document.getElementById("kpiOpenVac").innerText = STATE.vacancies.length.toLocaleString();
-    document.getElementById("kpiMyInt").innerText = STATE.interviews.filter(i=>i.scheduledBy.toLowerCase()===STAFF_NAME.toLowerCase()).length.toLocaleString();
-    document.getElementById("navCandCount").innerText = list.length;
-    document.getElementById("navVacCount").innerText = STATE.vacancies.length;
-    document.getElementById("navIntCount").innerText = STATE.interviews.length;
+    const list = STATE.candidates, today = todayISO(), isHR = USER && USER.role === "HR";
+    const todayInts = STATE.interviews.filter(i => i.interviewDate === today);
+    document.getElementById("k1Val").innerText = (isHR ? list.filter(c=>c.status==="Shortlisted").length : list.filter(c=>c.status==="New").length).toLocaleString();
+    document.getElementById("kFollow").innerText = list.filter(c=>c.followUpDate && c.followUpDate<=today && c.status!=="Joined" && c.status!=="Rejected").length.toLocaleString();
+    document.getElementById("k3Val").innerText = (isHR ? todayInts.length : STATE.vacancies.length).toLocaleString();
+    document.getElementById("kMine").innerText = list.filter(c=>c.assignedTo.toLowerCase()===USER.name.toLowerCase() || c.workingBy.toLowerCase()===USER.name.toLowerCase()).length.toLocaleString();
+    document.getElementById("navCand").innerText = list.length;
+    document.getElementById("navVac").innerText = STATE.vacancies.length;
+    document.getElementById("navInt").innerText = STATE.interviews.length;
+}
+function clickKpi1(){ applySmartChip(USER && USER.role === "HR" ? "SHORTLISTED" : "NEW"); }
+function clickKpi3(){
+    if(USER && USER.role === "HR") openTodayInterviews();
+    else if(PERMS.view_vacancies) switchView("vacancies", document.getElementById("navBtnVac"));
 }
 
-function renderCategoryTabs(){
+// HR TODAY'S INTERVIEWS BANNER (1-TAP WHATSAPP REMINDER)
+function renderTodayBanner(){
+    const banner = document.getElementById("todayIntBanner");
+    if(!PERMS.view_interviews){ banner.style.display="none"; return; }
+    const today = todayISO(), list = STATE.interviews.filter(i => i.interviewDate === today);
+    if(!list.length){ banner.style.display="none"; return; }
+    banner.style.display = "block";
+    document.getElementById("todayIntTitle").innerText = `📅 Today's Interviews (${list.length})`;
+    document.getElementById("todayIntStrip").innerHTML = list.map(i => {
+        const ph = normPh(i.whatsapp);
+        const msg = `Hi ${i.candidateName}, reminder for your FREE *${i.role}* interview today at ${i.interviewTime} (${i.venue}). Please confirm you are on the way! — ${localStorage.getItem("fi_hr_brand")||"freeinterview.in HR Team"}`;
+        return `<div class="today-chip">
+            <div><div style="font-size:.82rem;font-weight:800">${esc(i.candidateName)}</div><div class="cand-sub">${esc(i.clientName)} • ${esc(i.interviewTime||"Today")}</div></div>
+            ${PERMS.view_full_phone && ph ? `<a class="btn btn-wa btn-sm" href="https://wa.me/91${ph}?text=${encodeURIComponent(msg)}" target="_blank">💬 Remind</a>` : `<span class="tag t-today">${esc(i.outcome)}</span>`}
+        </div>`;
+    }).join("");
+}
+function openTodayInterviews(){ setIntFilter("TODAY"); switchView("interviews", document.getElementById("navBtnInt")); }
+
+// FILTERS & PAGINATION
+function renderCatTabs(){
     const counts = { ALL: STATE.candidates.length };
-    STATE.tabs.forEach(t => counts[t] = 0);
-    STATE.candidates.forEach(c => { counts[c.tabName] = (counts[c.tabName] || 0) + 1; });
-    document.getElementById("categoryTabsBar").innerHTML = ["ALL", ...STATE.tabs].map(t =>
-        `<button class="pill ${activeCategory===t?'active':''}" onclick="setCategory('${esc(t)}')">${t==='ALL'?'All Roles':esc(t)} (${(counts[t]||0).toLocaleString()})</button>`
+    STATE.tabs.forEach(t=>counts[t]=0);
+    STATE.candidates.forEach(c=>{ counts[c.tabName]=(counts[c.tabName]||0)+1; });
+    document.getElementById("catTabsBar").innerHTML = ["ALL",...STATE.tabs].map(t =>
+        `<button class="pill ${activeCat===t?'active':''}" onclick="activeCat='${esc(t)}';renderCatTabs();applyFilters(true)">${t==='ALL'?'All Roles':esc(t)} (${counts[t]||0})</button>`
     ).join("");
 }
-function setCategory(cat){ activeCategory = cat; renderCategoryTabs(); applyFiltersAndRender(true); }
 function applySmartChip(chip){
-    activeSmartChip = chip;
-    document.querySelectorAll("#smartChipsBar .pill").forEach(b => b.classList.toggle("smart-active", b.dataset.smart === chip));
-    applyFiltersAndRender(true);
+    smartChip = chip;
+    document.querySelectorAll("#smartBar .pill").forEach(b => b.classList.toggle("smart-active", b.dataset.s === chip));
+    applyFilters(true);
 }
-function resetAllFilters(){
-    activeCategory = "ALL"; activeSmartChip = "ALL";
-    ["searchInput","minSalaryFilter","maxSalaryFilter"].forEach(id => document.getElementById(id).value = "");
-    ["statusFilter","expFilter","sourceFilter","dateFilter","clientFilter"].forEach(id => document.getElementById(id).value = "ALL");
-    document.getElementById("sortOrder").value = "NEWEST";
-    renderCategoryTabs(); applySmartChip("ALL");
+function resetFilters(){
+    activeCat="ALL"; smartChip="ALL";
+    ["qInput","fMinSal","fMaxSal"].forEach(id=>document.getElementById(id).value="");
+    ["fStage","fExp","fSource","fClient"].forEach(id=>document.getElementById(id).value="ALL");
+    document.getElementById("fSort").value="NEWEST";
+    renderCatTabs(); applySmartChip("ALL");
 }
-let _ft;
-function debouncedFilter(){ clearTimeout(_ft); _ft = setTimeout(()=>applyFiltersAndRender(true), 180); }
-function onFilterChange(){ applyFiltersAndRender(true); }
-function setLayout(mode){
-    layoutMode = mode;
-    document.getElementById("btnTableView").classList.toggle("active", mode==="table");
-    document.getElementById("btnKanbanView").classList.toggle("active", mode==="kanban");
-    document.getElementById("tableWrap").style.display = mode==="table" ? "block" : "none";
-    document.getElementById("kanbanWrap").style.display = mode==="kanban" ? "grid" : "none";
-    renderCurrentView();
+let _ft; function debouncedFilter(){ clearTimeout(_ft); _ft=setTimeout(()=>applyFilters(true),180); }
+function setLayout(m){
+    layout=m;
+    document.getElementById("btnTbl").classList.toggle("active",m==="table");
+    document.getElementById("btnBrd").classList.toggle("active",m==="kanban");
+    document.getElementById("tableWrap").style.display=m==="table"?"block":"none";
+    document.getElementById("kanbanWrap").style.display=m==="kanban"?"grid":"none";
+    renderView();
 }
 
-function applyFiltersAndRender(resetPage){
-    const q = document.getElementById("searchInput").value.toLowerCase().trim();
-    const st = document.getElementById("statusFilter").value, ex = document.getElementById("expFilter").value;
-    const src = document.getElementById("sourceFilter").value, dateRng = document.getElementById("dateFilter").value;
-    const minSal = Number(document.getElementById("minSalaryFilter").value) || 0, maxSal = Number(document.getElementById("maxSalaryFilter").value) || 0;
-    const client = document.getElementById("clientFilter").value, sort = document.getElementById("sortOrder").value;
-    const today = todayISO(), nowMs = Date.now();
+function applyFilters(resetPage){
+    const q=document.getElementById("qInput").value.toLowerCase().trim(), st=document.getElementById("fStage").value;
+    const ex=document.getElementById("fExp").value, src=document.getElementById("fSource").value, cli=document.getElementById("fClient").value;
+    const sort=document.getElementById("fSort").value, minS=Number(document.getElementById("fMinSal").value)||0, maxS=Number(document.getElementById("fMaxSal").value)||0;
+    const today=todayISO(), me=USER.name.toLowerCase();
 
     FILTERED = STATE.candidates.filter(c => {
-        if(activeCategory !== "ALL" && c.tabName !== activeCategory) return false;
-        if(activeSmartChip === "NEW" && c.status !== "New") return false;
-        if(activeSmartChip === "FOLLOWUP" && !(c.followUpDate && c.followUpDate <= today && c.status !== "Selected" && c.status !== "Rejected")) return false;
-        if(activeSmartChip === "MINE" && c.assignedTo.toLowerCase() !== STAFF_NAME.toLowerCase()) return false;
-        if(activeSmartChip === "TOP" && c.rating < 4) return false;
-        if(activeSmartChip === "DUPLICATES" && !(c._phone && PHONE_COUNTS[c._phone] > 1)) return false;
-        if(st !== "ALL" && c.status !== st) return false;
-        if(src !== "ALL" && c.source !== src) return false;
-        if(ex !== "ALL"){
-            const e = c.experience.toLowerCase();
+        if(activeCat!=="ALL" && c.tabName!==activeCat) return false;
+        if(smartChip==="NEW" && c.status!=="New") return false;
+        if(smartChip==="SHORTLISTED" && c.status!=="Shortlisted") return false;
+        if(smartChip==="FOLLOWUP" && !(c.followUpDate && c.followUpDate<=today && c.status!=="Joined" && c.status!=="Rejected")) return false;
+        if(smartChip==="MINE" && c.assignedTo.toLowerCase()!==me && c.workingBy.toLowerCase()!==me) return false;
+        if(smartChip==="DUPLICATES" && !(c._ph && PHONE_COUNTS[c._ph]>1)) return false;
+        if(st!=="ALL" && c.status!==st) return false;
+        if(src!=="ALL" && c.source!==src) return false;
+        if(cli!=="ALL" && c.clientTag!==cli) return false;
+        if(ex!=="ALL"){
+            const e=c.experience.toLowerCase();
             if(ex==="FRESHER" && !e.includes("fresher")) return false;
             if(ex==="0_1" && !(e.includes("0 - 1")||e.includes("0-1")||e==="1 year")) return false;
             if(ex==="1_3" && !(e.includes("1 - 3")||e.includes("2 year")||e.includes("3 year"))) return false;
-            if(ex==="3_PLUS" && !(e.includes("3 - 5")||e.includes("5+")||e.includes("4")||e.includes("5 -")||e.includes("10+"))) return false;
+            if(ex==="3_PLUS" && !(e.includes("3 - 5")||e.includes("5+")||e.includes("4")||e.includes("5 -"))) return false;
         }
-        if(minSal > 0 && c._salNum < minSal) return false;
-        if(maxSal > 0 && (c._salNum === 0 || c._salNum > maxSal)) return false;
-        if(dateRng !== "ALL"){
-            if(!c._dateObj) return false;
-            const d = (nowMs - c._dateObj.getTime()) / 86400000;
-            if(dateRng==="TODAY" && d>1) return false;
-            if(dateRng==="7D" && d>7) return false;
-            if(dateRng==="30D" && d>30) return false;
-        }
-        if(client !== "ALL" && c.clientTag !== client) return false;
+        if(minS>0 && c._sal<minS) return false;
+        if(maxS>0 && (c._sal===0 || c._sal>maxS)) return false;
         if(q && !c._hay.includes(q)) return false;
         return true;
     });
 
-    if(sort === "OLDEST") FILTERED.reverse();
-    else if(sort === "SAL_ASC") FILTERED.sort((a,b)=>a._salNum-b._salNum);
-    else if(sort === "SAL_DESC") FILTERED.sort((a,b)=>b._salNum-a._salNum);
-    else if(sort === "RATING_DESC") FILTERED.sort((a,b)=>b.rating-a.rating);
+    if(sort==="OLDEST") FILTERED.reverse();
+    else if(sort==="SAL_ASC") FILTERED.sort((a,b)=>a._sal-b._sal);
+    else if(sort==="SAL_DESC") FILTERED.sort((a,b)=>b._sal-a._sal);
+    else if(sort==="RATING_DESC") FILTERED.sort((a,b)=>b.rating-a.rating);
 
     totalPages = Math.max(1, Math.ceil(FILTERED.length / pageSize));
     if(resetPage) currentPage = 1;
     if(currentPage > totalPages) currentPage = totalPages;
-    renderCurrentView();
+    renderView();
 }
-function changePageSize(v){ pageSize = Number(v) || 50; applyFiltersAndRender(true); }
-function goPage(p){ if(p<1 || p>totalPages) return; currentPage = p; renderCurrentView(); window.scrollTo({top:0,behavior:"smooth"}); }
+function goPage(p){ if(p<1||p>totalPages) return; currentPage=p; renderView(); window.scrollTo({top:0,behavior:"smooth"}); }
 
-function renderCurrentView(){
-    const total = FILTERED.length, start = (currentPage-1)*pageSize, end = Math.min(start+pageSize, total);
-    document.getElementById("resultSummary").innerText = total ? `Showing ${start+1}–${end} of ${total.toLocaleString()} leads` : "No matching leads";
-    if(layoutMode === "table") renderTable(FILTERED.slice(start, end)); else renderKanban();
+function renderView(){
+    const tot=FILTERED.length, s=(currentPage-1)*pageSize, e=Math.min(s+pageSize, tot);
+    document.getElementById("resultSummary").innerText = tot ? `Showing ${s+1}–${e} of ${tot.toLocaleString()} leads` : "No matching leads";
+    if(layout==="table") renderTable(FILTERED.slice(s,e)); else renderKanban();
     document.getElementById("pgLabel").innerText = `Page ${currentPage} of ${totalPages}`;
-    document.getElementById("pgFirst").disabled = currentPage === 1;
-    document.getElementById("pgPrev").disabled = currentPage === 1;
-    document.getElementById("pgNext").disabled = currentPage === totalPages;
-    document.getElementById("pgLast").disabled = currentPage === totalPages;
+    document.getElementById("pgFirst").disabled = currentPage===1;
+    document.getElementById("pgPrev").disabled = currentPage===1;
+    document.getElementById("pgNext").disabled = currentPage===totalPages;
+    document.getElementById("pgLast").disabled = currentPage===totalPages;
+}
+
+function buildStageOptions(cur){
+    const allowed = Array.isArray(PERMS.allowed_stages) ? PERMS.allowed_stages : [];
+    const opts = [];
+    if(!allowed.includes(cur)) opts.push(`<option value="${esc(cur)}" selected disabled>${esc(cur)} (Locked)</option>`);
+    allowed.forEach(s => opts.push(`<option value="${esc(s)}" ${s===cur?'selected':''}>${esc(s)}</option>`));
+    return opts.join("");
 }
 
 function renderTable(items){
-    const tbody = document.getElementById("candidatesTableBody"), today = todayISO();
-    if(!items.length){ tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">No candidates match these filters.</div></td></tr>`; document.getElementById("selectPageChk").checked=false; return; }
-    document.getElementById("selectPageChk").checked = items.every(c => SELECTED_IDS.has(c.id));
-    tbody.innerHTML = items.map(c => {
-        const isSel = SELECTED_IDS.has(c.id), dup = c._phone ? PHONE_COUNTS[c._phone] : 0, wa = c._phone ? "91"+c._phone : "";
+    const tb = document.getElementById("candTbody"), today = todayISO(), showChk = Boolean(PERMS.bulk_actions);
+    if(!items.length){ tb.innerHTML=`<tr><td colspan="${showChk?8:7}"><div class="empty-state">No leads match these filters.</div></td></tr>`; return; }
+    if(showChk) document.getElementById("selPageChk").checked = items.every(c=>SELECTED.has(c.id));
+
+    tb.innerHTML = items.map(c => {
+        const isSel = SELECTED.has(c.id), dup = c._ph ? PHONE_COUNTS[c._ph] : 0;
+        let lockBadge = "";
+        if(c.lockedByOther) lockBadge = `<span class="tag t-lock">Being handled by ${esc(c.workingBy)}</span>`;
+        else if(c.workingBy) lockBadge = `<span class="tag t-mine">Working: You</span>`;
         let fb = "";
         if(c.followUpDate){
-            if(c.followUpDate < today) fb = `<span class="tag-badge tag-overdue">Overdue ${esc(c.followUpDate)}</span>`;
-            else if(c.followUpDate === today) fb = `<span class="tag-badge tag-today">Today</span>`;
-            else fb = `<span class="cand-sub">📅 ${esc(c.followUpDate)}</span>`;
+            if(c.followUpDate<today) fb=`<span class="tag t-over">Overdue ${esc(c.followUpDate)}</span>`;
+            else if(c.followUpDate===today) fb=`<span class="tag t-today">Today</span>`;
+            else fb=`<span class="cand-sub">📅 ${esc(c.followUpDate)}</span>`;
         }
-        const stars = c.rating ? `<div class="stars-mini">${"★".repeat(c.rating)}${"☆".repeat(5-c.rating)}</div>` : "";
-        return `
-        <tr class="${isSel?'row-selected':''}">
-            <td><input type="checkbox" class="chk" ${isSel?'checked':''} onchange="toggleSelectOne('${esc(c.id)}',this.checked)"></td>
+        return `<tr class="${isSel?'row-selected':''} ${c.lockedByOther?'row-locked':''}">
+            ${showChk?`<td><input type="checkbox" class="chk" ${isSel?'checked':''} ${c.lockedByOther?'disabled':''} onchange="toggleSel('${esc(c.id)}',this.checked)"></td>`:''}
             <td>
-                <div class="cand-name" onclick="openDrawer('${esc(c.id)}')">${esc(c.fullName||"Unnamed")}${dup>1?`<span class="tag-badge tag-dup" onclick="event.stopPropagation();filterByPhone('${esc(c._phone)}')">🔁 ${dup}x</span>`:''}</div>
+                <div class="cand-name" onclick="openAndClaim('${esc(c.id)}')">${esc(c.fullName||"Unnamed")}
+                    ${dup>1?`<span class="tag t-dup" onclick="event.stopPropagation();document.getElementById('qInput').value='${esc(c._ph)}';applyFilters(true)">🔁 ${dup}x</span>`:''}
+                </div>
                 <div class="cand-sub">${esc(c.whatsapp)} • ${esc(c.timestamp)}</div>
             </td>
-            <td><div style="font-weight:700">${esc(c.role)}</div><span class="tag-badge tag-cat">${esc(c.tabName)}</span> <span class="tag-badge tag-src">${esc(c.source||"Website")}</span></td>
+            <td><div style="font-weight:700">${esc(c.role)}</div><span class="tag t-cat">${esc(c.tabName)}</span> <span class="tag t-src">${esc(c.source)}</span></td>
             <td><div style="font-weight:700">${esc(c.experience||"-")}</div><div class="cand-sub">${esc(c.salary||"-")}</div></td>
-            <td><select class="status-select ${statusCls(c.status)}" onchange="quickStatusChange('${esc(c.id)}',this)">${STATUSES.map(s=>`<option value="${s}" ${c.status===s?'selected':''}>${s}</option>`).join("")}</select></td>
-            <td><div style="font-weight:700;font-size:.8rem">${esc(c.assignedTo||"Unassigned")}</div>${fb}</td>
-            <td>${c.clientTag?`<span class="tag-badge tag-client">${esc(c.clientTag)}</span>`:'<span class="cand-sub">—</span>'}${stars}</td>
+            <td><select class="status-select ${stCls(c.status)}" ${c.lockedByOther?'disabled':''} onchange="quickStage('${esc(c.id)}',this)">${buildStageOptions(c.status)}</select></td>
+            <td>${lockBadge}<div class="cand-sub">${esc(c.assignedTo||"Unassigned")}</div>${fb}</td>
+            <td>${c.clientTag?`<span class="tag t-client">${esc(c.clientTag)}</span>`:'<span class="cand-sub">—</span>'}${c.rating?`<div class="stars-mini">${"★".repeat(c.rating)}</div>`:''}</td>
             <td>
-                <div style="display:flex;gap:5px">
-                    <button class="btn btn-outline btn-sm" onclick="openDrawer('${esc(c.id)}')">Screen</button>
-                    ${c.resumeUrl?`<a class="btn btn-blue btn-sm" href="${esc(c.resumeUrl)}" target="_blank" rel="noopener">Resume</a>`:''}
-                    <a class="btn btn-wa btn-sm" href="https://wa.me/${wa}" target="_blank">WA</a>
+                <div style="display:flex;gap:4px">
+                    <button class="btn btn-outline btn-sm" onclick="openAndClaim('${esc(c.id)}')">${c.lockedByOther?'View':'Screen'}</button>
+                    ${c.hasResume && PERMS.view_resumes ? `<button class="btn btn-blue btn-sm" onclick="openResumeById('${esc(c.id)}',this)">Resume</button>` : ''}
+                    ${!c.phoneMasked && c._ph ? `<a class="btn btn-wa btn-sm" href="https://wa.me/91${c._ph}" target="_blank">WA</a>` : ''}
                 </div>
             </td>
         </tr>`;
     }).join("");
 }
-function filterByPhone(ph){ document.getElementById("searchInput").value = ph; applySmartChip("ALL"); }
+
 function renderKanban(){
-    const CAP = 40;
-    document.getElementById("kanbanWrap").innerHTML = STATUSES.map(st => {
-        const items = FILTERED.filter(c=>c.status===st);
-        return `<div class="kanban-col"><div class="kanban-head"><span>${st}</span><span style="background:#fff;padding:2px 8px;border-radius:999px">${items.length}</span></div>
-            ${items.slice(0,CAP).map(c=>`<div class="kanban-card" onclick="openDrawer('${esc(c.id)}')"><div style="font-weight:800;font-size:.85rem">${esc(c.fullName)}</div><div style="font-size:.75rem;color:var(--accent);font-weight:700;margin:2px 0">${esc(c.role)}</div><div style="font-size:.73rem;color:var(--muted)">${esc(c.experience)} • ${esc(c.salary)}</div></div>`).join("")}
-            ${items.length>CAP?`<div style="text-align:center;font-size:.74rem;color:var(--muted);font-weight:700;padding:6px">+ ${items.length-CAP} more</div>`:''}</div>`;
+    const cols = USER.role === "Telecaller" ? ["New","Called","No Answer","Shortlisted"] : ["Shortlisted","Interview Scheduled","Attended","Selected","Joined"];
+    document.getElementById("kanbanWrap").innerHTML = cols.map(st => {
+        const list = FILTERED.filter(c=>c.status===st);
+        return `<div class="kanban-col"><div class="kanban-head"><span>${st}</span><span style="background:#fff;padding:2px 8px;border-radius:999px">${list.length}</span></div>
+            ${list.slice(0,35).map(c=>`<div class="kanban-card" onclick="openAndClaim('${esc(c.id)}')"><div style="font-weight:800;font-size:.83rem">${esc(c.fullName)}</div><div style="font-size:.74rem;color:var(--accent);font-weight:700">${esc(c.role)}</div><div class="cand-sub">${esc(c.experience)} • ${esc(c.salary)}</div>${c.lockedByOther?`<span class="tag t-lock">Handled by ${esc(c.workingBy)}</span>`:''}</div>`).join("")}</div>`;
     }).join("");
 }
 
-// BULK
-function toggleSelectOne(id, chk){ chk ? SELECTED_IDS.add(id) : SELECTED_IDS.delete(id); updateBulkBar(); renderCurrentView(); }
-function toggleSelectPage(chk){ const s=(currentPage-1)*pageSize; FILTERED.slice(s,s+pageSize).forEach(c=>chk?SELECTED_IDS.add(c.id):SELECTED_IDS.delete(c.id)); updateBulkBar(); renderCurrentView(); }
-function clearSelection(){ SELECTED_IDS.clear(); updateBulkBar(); renderCurrentView(); }
-function updateBulkBar(){ document.getElementById("bulkCountLabel").innerText=`${SELECTED_IDS.size} selected`; document.getElementById("bulkBar").classList.toggle("active", SELECTED_IDS.size>0); }
-async function runBulkAssignToMe(){ await executeBulk({ assignedTo: STAFF_NAME }); }
-async function runBulkUpdate(){
-    const status = document.getElementById("bulkStatusSel").value, clientTag = document.getElementById("bulkClientInp").value.trim();
-    const updates = {}; if(status) updates.status = status; if(clientTag) updates.clientTag = clientTag;
-    if(!Object.keys(updates).length) return showToast("Pick a Stage or Client first");
-    await executeBulk(updates);
-}
-async function executeBulk(updates){
-    const items = STATE.candidates.filter(c=>SELECTED_IDS.has(c.id)).map(c=>({tabName:c.tabName,rowIndex:c.rowIndex,whatsapp:c.whatsapp,timestamp:c.timestamp}));
-    const btn = document.getElementById("applyBulkBtn"); btn.disabled=true; btn.innerText="Saving...";
+// LEAD CLAIMING & "GET NEXT LEAD" (STEP 3)
+async function claimNextLead(){
+    const btn = document.getElementById("btnNextLead");
+    btn.disabled = true; btn.innerText = "Finding...";
     try {
-        const res = await candPost({ action: "bulkUpdateCandidates", items, updates });
+        const res = await api({ action: "getNextLead" });
+        if(res.result === "success" && res.candidate){
+            const c = res.candidate;
+            const ph = c.phoneMasked ? "" : normPh(c.whatsapp);
+            const enriched = { ...c, _ph: ph, _sal: salNum(c.salary), lockedByOther: false, _hay: `${c.fullName} ${c.whatsapp} ${c.role} ${c.tabName} ${c.notes} ${c.clientTag} ${c.workingBy} ${c.source}`.toLowerCase() };
+            const idx = STATE.candidates.findIndex(x => x.id === enriched.id);
+            if(idx !== -1) STATE.candidates[idx] = enriched; else STATE.candidates.unshift(enriched);
+            applyFilters(false);
+            openDrawerUI(enriched, false);
+            toast(`Claimed: ${enriched.fullName}`);
+        } else {
+            toast(res.message || "No unclaimed leads left in your queue.");
+        }
+    } finally { btn.disabled = false; btn.innerText = "⚡ Get Next Lead"; }
+}
+
+async function openAndClaim(id){
+    const c = STATE.candidates.find(x => x.id === id); if(!c) return;
+    if(c.lockedByOther){
+        openDrawerUI(c, true);
+        return toast(`Being handled by ${c.workingBy}`);
+    }
+    if(PERMS.claim_leads){
+        const res = await api({ action: "claimLead", tabName: c.tabName, rowIndex: c.rowIndex, whatsapp: c.phoneMasked ? "" : c.whatsapp, timestamp: c.timestamp, fullName: c.fullName });
+        if(res.result === "locked"){
+            c.workingBy = res.workingBy; c.lockedByOther = true;
+            renderView(); openDrawerUI(c, true);
+            return toast(res.message);
+        }
         if(res.result === "success"){
-            STATE.candidates.forEach(c => {
-                if(SELECTED_IDS.has(c.id)){
-                    if(updates.status) c.status = updates.status;
-                    if(updates.assignedTo !== undefined) c.assignedTo = updates.assignedTo;
-                    if(updates.clientTag !== undefined) c.clientTag = updates.clientTag;
-                    c._hay = `${c.fullName} ${c.whatsapp} ${c.role} ${c.tabName} ${c.notes} ${c.clientTag} ${c.assignedTo} ${c.source} ${c.salary}`.toLowerCase();
-                }
-            });
-            bumpActions(res.updatedCount || 1, true);
-            document.getElementById("bulkStatusSel").value=""; document.getElementById("bulkClientInp").value="";
-            clearSelection(); populateDropdowns(); renderKPIs(); applyFiltersAndRender(false);
-            showToast(`Updated ${res.updatedCount} leads`);
-        } else showToast(res.message || "Update failed");
-    } catch(_){ showToast("Update failed."); }
-    finally { btn.disabled=false; btn.innerText="Apply"; }
-}
-async function quickStatusChange(id, sel){
-    const c = STATE.candidates.find(x=>x.id===id); if(!c) return;
-    const ns = sel.value; sel.className = "status-select " + statusCls(ns); c.status = ns;
-    if(!c.assignedTo) c.assignedTo = STAFF_NAME;
-    renderKPIs();
-    try {
-        const res = await candPost({ action:"updateCandidate", tabName:c.tabName, rowIndex:c.rowIndex, whatsapp:c.whatsapp, timestamp:c.timestamp, status:ns, assignedTo:c.assignedTo });
-        if(res.result === "success"){ bumpActions(1, true); showToast(`${c.fullName} → ${ns}`); }
-        else showToast(res.message || "Save failed");
-    } catch(_){ showToast("Save failed."); }
+            c.workingBy = USER.name; c.lockedAt = res.lockedAt; c.lockedByOther = false;
+            renderView();
+        }
+    }
+    openDrawerUI(c, false);
 }
 
-// SCREENING DRAWER (SHEET DETAILS + VIEW RESUME BUTTON)
-function openDrawer(id){
-    const idx = FILTERED.findIndex(x=>x.id===id);
-    const c = idx !== -1 ? FILTERED[idx] : STATE.candidates.find(x=>x.id===id);
-    if(!c) return;
+function openDrawerUI(c, readOnlyLock){
     drawerCand = c; drawerRating = c.rating || 0;
-
     document.getElementById("drTab").innerText = c.tabName;
-    document.getElementById("drSourceBadge").innerText = c.source || "Website";
-    document.getElementById("drIndexBadge").innerText = idx !== -1 ? `${idx+1} of ${FILTERED.length}` : "";
-    document.getElementById("drPrevBtn").disabled = idx <= 0;
-    document.getElementById("drNextBtn").disabled = idx === -1 || idx >= FILTERED.length - 1;
+    document.getElementById("drSrcTag").innerText = c.source || "Website";
     document.getElementById("drName").innerText = c.fullName || "Unnamed";
     document.getElementById("drRoleSub").innerText = "Applied for " + c.role;
     document.getElementById("drPhone").innerText = c.whatsapp;
     document.getElementById("drTime").innerText = c.timestamp;
     document.getElementById("drExp").innerText = c.experience || "-";
     document.getElementById("drSalary").innerText = c.salary || "-";
-    document.getElementById("drStatus").value = c.status || "New";
+    document.getElementById("drShortBy").innerText = c.shortlistedBy || "—";
+    document.getElementById("drJoinBy").innerText = c.joinedBy || "—";
+
+    const lockWarn = document.getElementById("drLockedWarn"), lockTag = document.getElementById("drLockTag");
+    if(readOnlyLock){
+        lockWarn.innerText = `🔒 Being handled by ${c.workingBy}. Edits are locked until released or 30m idle.`;
+        lockWarn.style.display = "block"; lockTag.style.display = "none";
+    } else {
+        lockWarn.style.display = "none";
+        lockTag.style.display = c.workingBy ? "inline-block" : "none";
+    }
+
+    document.getElementById("drStage").innerHTML = buildStageOptions(c.status || "New");
+    document.getElementById("drStage").disabled = readOnlyLock;
     document.getElementById("drFollowUp").value = c.followUpDate || "";
     document.getElementById("drSource").value = c.source || "Website";
     document.getElementById("drClient").value = c.clientTag || "";
+    document.getElementById("drJoinDate").value = c.joiningDate || "";
+    document.getElementById("drJoinDateWrap").style.display = (PERMS.allowed_stages || []).includes("Joined") ? "block" : "none";
     document.getElementById("drNotes").value = c.notes || "";
-    document.getElementById("drCallBtn").href = "tel:" + c.whatsapp;
+    document.getElementById("saveCandBtn").disabled = readOnlyLock;
+    document.getElementById("releaseBtn").style.display = (!readOnlyLock && c.workingBy) ? "inline-flex" : "none";
 
-    // Direct View Resume button wired to sheet URL
-    const rBar = document.getElementById("drResumeBar"), rBtn = document.getElementById("drResumeBtn");
-    if(c.resumeUrl){
-        rBar.classList.remove("empty");
-        document.getElementById("drResumeTitle").innerText = "Resume File Ready";
-        document.getElementById("drResumeSub").innerText = "Opens directly in a new tab";
-        rBtn.href = c.resumeUrl; rBtn.style.display = "inline-flex";
+    // Respect phone masking
+    const canContact = !c.phoneMasked && Boolean(c._ph);
+    document.getElementById("drCallBtn").style.display = canContact ? "inline-flex" : "none";
+    document.getElementById("drCallBtn").href = canContact ? "tel:" + c.whatsapp : "#";
+    document.getElementById("drWaFollowBtn").style.display = canContact ? "inline-flex" : "none";
+    document.getElementById("drWaCvBtn").style.display = canContact ? "inline-flex" : "none";
+
+    // Expiring resume link bar (no iframe)
+    const rBar = document.getElementById("drResumeBar"), rBtn = document.getElementById("drResBtn");
+    if(c.hasResume && PERMS.view_resumes){
+        rBar.classList.remove("empty"); document.getElementById("drResTitle").innerText = "Private Resume Ready";
+        document.getElementById("drResSub").innerText = "Opens a 5-min expiring secure viewer in a new tab"; rBtn.style.display = "inline-flex";
     } else {
         rBar.classList.add("empty");
-        document.getElementById("drResumeTitle").innerText = "No Resume Uploaded";
-        document.getElementById("drResumeSub").innerText = "Ask candidate on WhatsApp to send CV";
+        document.getElementById("drResTitle").innerText = c.hasResume ? "Resume Access Restricted" : "No Resume Uploaded";
+        document.getElementById("drResSub").innerText = c.hasResume ? "Role lacks resume view permission" : "Ask candidate on WhatsApp to send CV";
         rBtn.style.display = "none";
     }
 
-    renderStarPicker();
-    const dupBox = document.getElementById("drDupAlert");
-    if(c._phone && PHONE_COUNTS[c._phone] > 1){
-        const others = STATE.candidates.filter(x=>x._phone===c._phone && x.id!==c.id);
-        dupBox.innerHTML = `🔁 Repeat Applicant: Also applied for ${others.map(o=>`<strong>${esc(o.role)}</strong> (${esc(o.status)})`).join(", ")}`;
-        dupBox.style.display = "block";
-    } else dupBox.style.display = "none";
+    const dupEl = document.getElementById("drDupAlert");
+    if(c._ph && PHONE_COUNTS[c._ph] > 1){
+        const oth = STATE.candidates.filter(x=>x._ph===c._ph && x.id!==c.id);
+        dupEl.innerHTML = `🔁 Duplicate phone — also applied for ${oth.map(o=>`<b>${esc(o.role)}</b> (${esc(o.status)})`).join(", ")}`;
+        dupEl.style.display = "block";
+    } else dupEl.style.display = "none";
 
-    document.getElementById("schVacancySel").value = "";
+    const hist = Array.isArray(c.stageHistory) ? c.stageHistory : [];
+    document.getElementById("drHistory").innerHTML = hist.length
+        ? hist.slice().reverse().map(h=>`<div class="hist-item"><b>${esc(h.to)}</b> ${h.from?`from ${esc(h.from)}`:''} • by <b>${esc(h.by)}</b> on ${esc(h.at)}</div>`).join("")
+        : `<div class="cand-sub">No stage changes yet.</div>`;
+
+    // Pre-fill interview scheduler (HR)
+    document.getElementById("schVacSel").value = "";
     document.getElementById("schClient").value = c.clientTag || "";
     document.getElementById("schRole").value = c.role || "";
     document.getElementById("schDate").value = new Date(Date.now()+86400000).toISOString().split("T")[0];
-    document.getElementById("schTime").value = "11:00";
-    document.getElementById("schVenue").value = localStorage.getItem("fi_hr_address") || "Our Guwahati Office";
+    document.getElementById("schVenue").value = localStorage.getItem("fi_hr_address") || "Guwahati Office";
+    document.getElementById("schBtn").disabled = readOnlyLock;
+
+    renderStars();
     document.getElementById("candDrawer").classList.add("active");
 }
-function navigateDrawer(step){ if(!drawerCand) return; const idx = FILTERED.findIndex(x=>x.id===drawerCand.id); if(idx+step>=0 && idx+step<FILTERED.length) openDrawer(FILTERED[idx+step].id); }
 function closeDrawer(){ document.getElementById("candDrawer").classList.remove("active"); drawerCand = null; }
-function renderStarPicker(){ document.getElementById("drStars").innerHTML = [1,2,3,4,5].map(n=>`<button type="button" class="star-btn ${n<=drawerRating?'lit':''}" onclick="setDrawerRating(${n})">★</button>`).join(""); }
-function setDrawerRating(n){ drawerRating = (drawerRating===n) ? 0 : n; renderStarPicker(); }
-function appendQuickNote(text){
-    const box = document.getElementById("drNotes"), stamp = new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"});
-    const line = `[${stamp} - ${STAFF_NAME}] ${text}`;
-    box.value = box.value.trim() ? box.value.trim() + "\n" + line : line;
-}
+function renderStars(){ document.getElementById("drStars").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="star-btn ${n<=drawerRating?'lit':''}" onclick="drawerRating=(drawerRating===${n})?0:${n};renderStars()">★</button>`).join(""); }
+function addQuickNote(txt){ const b=document.getElementById("drNotes"), d=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"}); b.value=(b.value.trim()?b.value.trim()+"\n":"")+`[${d} - ${USER.name}] ${txt}`; }
 
-async function saveDrawerCandidate(){
-    if(!drawerCand) return;
-    const btn = document.getElementById("saveCandBtn");
-    const payload = {
-        action:"updateCandidate", tabName:drawerCand.tabName, rowIndex:drawerCand.rowIndex,
-        whatsapp:drawerCand.whatsapp, timestamp:drawerCand.timestamp,
-        status:document.getElementById("drStatus").value, assignedTo:drawerCand.assignedTo || STAFF_NAME,
-        followUpDate:document.getElementById("drFollowUp").value, clientTag:document.getElementById("drClient").value.trim(),
-        source:document.getElementById("drSource").value, notes:document.getElementById("drNotes").value.trim(), rating:drawerRating
-    };
-    btn.disabled=true; btn.innerText="Saving...";
+async function openResumeById(id, btn){
+    const c = STATE.candidates.find(x=>x.id===id); if(!c) return;
+    const old = btn ? btn.innerText : ""; if(btn){ btn.disabled=true; btn.innerText="Opening..."; }
     try {
-        const res = await candPost(payload);
-        if(res.result === "success"){
-            Object.assign(drawerCand, payload);
-            drawerCand._hay = `${drawerCand.fullName} ${drawerCand.whatsapp} ${drawerCand.role} ${drawerCand.tabName} ${drawerCand.notes} ${drawerCand.clientTag} ${drawerCand.assignedTo} ${drawerCand.source} ${drawerCand.salary}`.toLowerCase();
-            bumpActions(1, true); populateDropdowns(); renderKPIs(); renderCurrentView();
-            showToast("Call update saved");
-        } else showToast(res.message || "Save failed");
-    } catch(_){ showToast("Save failed."); }
-    finally { btn.disabled=false; btn.innerText="Save Call Update"; }
+        const res = await api({ action:"getResumeLink", tabName:c.tabName, rowIndex:c.rowIndex, whatsapp:c.phoneMasked?"":c.whatsapp, timestamp:c.timestamp, fullName:c.fullName });
+        if(res.result==="success" && res.url) window.open(res.url, "_blank", "noopener");
+        else toast(res.message || "Could not open resume");
+    } finally { if(btn){ btn.disabled=false; btn.innerText=old; } }
+}
+function openExpiringResume(){ if(drawerCand) openResumeById(drawerCand.id, document.getElementById("drResBtn")); }
+
+async function releaseDrawerLock(){
+    if(!drawerCand) return;
+    await api({ action:"releaseLead", tabName:drawerCand.tabName, rowIndex:drawerCand.rowIndex, whatsapp:drawerCand.phoneMasked?"":drawerCand.whatsapp, timestamp:drawerCand.timestamp, fullName:drawerCand.fullName });
+    drawerCand.workingBy = ""; drawerCand.lockedAt = 0;
+    closeDrawer(); renderView(); toast("Lead lock released");
 }
 
-function onVacancySelect(){
-    const v = STATE.vacancies.find(x=>x.id===document.getElementById("schVacancySel").value); if(!v) return;
+async function saveDrawer(){
+    if(!drawerCand) return;
+    const btn = document.getElementById("saveCandBtn"); btn.disabled=true; btn.innerText="Saving...";
+    try {
+        const res = await api({
+            action:"updateCandidate", tabName:drawerCand.tabName, rowIndex:drawerCand.rowIndex,
+            whatsapp:drawerCand.phoneMasked?"":drawerCand.whatsapp, timestamp:drawerCand.timestamp, fullName:drawerCand.fullName,
+            status:document.getElementById("drStage").value, followUpDate:document.getElementById("drFollowUp").value,
+            clientTag:document.getElementById("drClient").value, source:document.getElementById("drSource").value,
+            joiningDate:document.getElementById("drJoinDate").value, notes:document.getElementById("drNotes").value.trim(), rating:drawerRating
+        });
+        if(res.result==="success"){ bumpAct(1); toast("Saved!"); loadDashboard(false); }
+        else toast(res.message || "Save failed");
+    } finally { btn.disabled=false; btn.innerText="Save Update"; }
+}
+
+async function quickStage(id, sel){
+    const c = STATE.candidates.find(x=>x.id===id); if(!c) return;
+    const ns = sel.value; sel.className = "status-select " + stCls(ns);
+    const res = await api({ action:"updateCandidate", tabName:c.tabName, rowIndex:c.rowIndex, whatsapp:c.phoneMasked?"":c.whatsapp, timestamp:c.timestamp, fullName:c.fullName, status:ns });
+    if(res.result==="success"){ c.status=ns; bumpAct(1); renderKPIs(); toast(`${c.fullName} → ${ns}`); }
+    else { toast(res.message || "Permission denied"); loadDashboard(false); }
+}
+
+async function softDeleteDrawer(){
+    if(!drawerCand || !confirm(`Move ${drawerCand.fullName} to Trash?`)) return;
+    const res = await api({ action:"softDeleteCandidate", tabName:drawerCand.tabName, rowIndex:drawerCand.rowIndex, whatsapp:drawerCand.phoneMasked?"":drawerCand.whatsapp, timestamp:drawerCand.timestamp, fullName:drawerCand.fullName });
+    if(res.result==="success"){ closeDrawer(); toast("Moved to Trash"); loadDashboard(false); } else toast(res.message||"Denied");
+}
+
+// BULK (IF PERMITTED)
+function toggleSel(id,chk){ chk?SELECTED.add(id):SELECTED.delete(id); updateBulkBar(); renderView(); }
+function toggleSelectPage(chk){ const s=(currentPage-1)*pageSize; FILTERED.slice(s,s+pageSize).forEach(c=>{ if(!c.lockedByOther) chk?SELECTED.add(c.id):SELECTED.delete(c.id); }); updateBulkBar(); renderView(); }
+function clearSel(){ SELECTED.clear(); updateBulkBar(); renderView(); }
+function updateBulkBar(){ document.getElementById("bulkCount").innerText=`${SELECTED.size} selected`; document.getElementById("bulkBar").classList.toggle("active", Boolean(PERMS.bulk_actions) && SELECTED.size>0); }
+async function runBulkUpdate(){
+    const status=document.getElementById("bStage").value, clientTag=document.getElementById("bClient").value;
+    const updates={}; if(status) updates.status=status; if(clientTag!=="__KEEP__") updates.clientTag=clientTag;
+    if(!Object.keys(updates).length) return toast("Select a stage or client");
+    const items = STATE.candidates.filter(c=>SELECTED.has(c.id)).map(c=>({tabName:c.tabName,rowIndex:c.rowIndex,whatsapp:c.phoneMasked?"":c.whatsapp,timestamp:c.timestamp,fullName:c.fullName}));
+    const btn=document.getElementById("bApplyBtn"); btn.disabled=true;
+    try {
+        const res = await api({ action:"bulkUpdateCandidates", items, updates });
+        if(res.result==="success"){ bumpAct(res.updatedCount||1); toast(`Updated ${res.updatedCount} leads`); loadDashboard(false); }
+        else toast(res.message||"Bulk failed");
+    } finally { btn.disabled=false; }
+}
+
+// WHATSAPP & SCHEDULE INTERVIEW
+function sendQuickWA(tpl){
+    if(!drawerCand || drawerCand.phoneMasked || !drawerCand._ph) return;
+    const brand = localStorage.getItem("fi_hr_brand") || "freeinterview.in HR Team";
+    const msg = tpl === "followup"
+        ? `Hi ${drawerCand.fullName}, this is ${USER.name} from ${brand} regarding your *${drawerCand.role}* application. Are you free for a quick 2-minute call today?`
+        : `Hi ${drawerCand.fullName}, this is ${USER.name} from ${brand}. Please create a clean free PDF resume here: https://freeinterview.in/resume.html and send it to us.`;
+    window.open(`https://wa.me/91${drawerCand._ph}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+function onSchVacPick(){
+    const v = STATE.vacancies.find(x=>x.id===document.getElementById("schVacSel").value); if(!v) return;
     document.getElementById("schClient").value = v.clientName || "";
     document.getElementById("schRole").value = v.role || "";
     if(v.location) document.getElementById("schVenue").value = v.location;
 }
-
-async function scheduleAndSendWA(){
+async function scheduleInterviewWA(){
     if(!drawerCand) return;
-    const clientName = document.getElementById("schClient").value.trim(), role = document.getElementById("schRole").value.trim();
-    const date = document.getElementById("schDate").value, time = document.getElementById("schTime").value;
-    const venue = document.getElementById("schVenue").value.trim() || "Guwahati", vacancyId = document.getElementById("schVacancySel").value;
-    if(!clientName || !role || !date) return showToast("Enter Client Name, Role, and Date");
-
-    const btn = document.getElementById("schBtn"); btn.disabled=true; btn.innerText="Logging Interview...";
+    const clientName=document.getElementById("schClient").value, role=document.getElementById("schRole").value.trim();
+    const date=document.getElementById("schDate").value, time=document.getElementById("schTime").value, venue=document.getElementById("schVenue").value.trim()||"Guwahati";
+    if(!clientName||!role||!date) return toast("Select Client, Role, and Date");
+    const btn=document.getElementById("schBtn"); btn.disabled=true; btn.innerText="Scheduling...";
     try {
-        // Log to Ops Sheet + Sync candidate row in Candidate Sheet in parallel
-        const [intRes] = await Promise.all([
-            opsPost({
-                action: "scheduleInterview",
-                interview: { candidateName:drawerCand.fullName, whatsapp:drawerCand.whatsapp, tabName:drawerCand.tabName, vacancyId, clientName, role, interviewDate:date, interviewTime:time, venue, notes:document.getElementById("drNotes").value.trim() }
-            }),
-            candPost({
-                action: "updateCandidate", tabName:drawerCand.tabName, rowIndex:drawerCand.rowIndex,
-                whatsapp:drawerCand.whatsapp, timestamp:drawerCand.timestamp,
-                status: "Interview Scheduled", assignedTo: drawerCand.assignedTo || STAFF_NAME,
-                followUpDate: date, clientTag: clientName
-            })
-        ]);
-        if(intRes.result === "success"){
-            bumpActions(1, false); // opsPost already incremented session actions
-            const wa = drawerCand._phone ? "91"+drawerCand._phone : "";
-            const brand = localStorage.getItem("fi_hr_brand") || "freeinterview.in HR Team";
-            const msg = `Hi ${drawerCand.fullName},\n\nThis is ${STAFF_NAME} from ${brand}. Your profile for *${role}* has been shortlisted for a FREE direct interview.\n\n📅 Date: ${date}\n⏰ Time: ${time}\n📍 Venue: ${venue}\n\nPlease reply *YES* to confirm your slot.`;
-            window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank");
-            showToast("Interview logged & WhatsApp opened!");
-            loadDashboard(false);
-        } else showToast(intRes.message || "Could not log interview");
-    } catch(_){ showToast("Network error logging interview"); }
-    finally { btn.disabled=false; btn.innerText="Log Interview & Send WhatsApp Invite →"; }
+        const res = await api({ action:"scheduleInterview", interview:{ candidateName:drawerCand.fullName, whatsapp:drawerCand.phoneMasked?"":drawerCand.whatsapp, tabName:drawerCand.tabName, rowIndex:drawerCand.rowIndex, timestamp:drawerCand.timestamp, vacancyId:document.getElementById("schVacSel").value, clientName, role, interviewDate:date, interviewTime:time, venue, notes:document.getElementById("drNotes").value.trim() } });
+        if(res.result==="success"){
+            bumpAct(1);
+            if(!drawerCand.phoneMasked && drawerCand._ph){
+                const brand = localStorage.getItem("fi_hr_brand") || "freeinterview.in HR Team";
+                const msg = `Hi ${drawerCand.fullName},\n\nThis is ${USER.name} from ${brand}. You are shortlisted for a FREE direct interview for *${role}*.\n\n📅 Date: ${date}\n⏰ Time: ${time}\n📍 Venue: ${venue}\n\nPlease reply *YES* to confirm. (Reminder: We never charge candidates.)`;
+                window.open(`https://wa.me/91${drawerCand._ph}?text=${encodeURIComponent(msg)}`,"_blank");
+            }
+            toast("Interview logged!"); loadDashboard(false);
+        } else toast(res.message || "Permission denied");
+    } finally { btn.disabled=false; btn.innerText="Log Interview & Open WhatsApp →"; }
 }
 
-function sendQuickWATemplate(tpl){
-    if(!drawerCand) return;
-    const wa = drawerCand._phone ? "91"+drawerCand._phone : "";
-    const brand = localStorage.getItem("fi_hr_brand") || "freeinterview.in HR Team";
-    const msg = tpl === "followup"
-        ? `Hi ${drawerCand.fullName}, this is ${STAFF_NAME} from ${brand} regarding your *${drawerCand.role}* application. Are you available for a quick 2-minute call today?`
-        : `Hi ${drawerCand.fullName}, this is ${STAFF_NAME} from ${brand}. Please make a clean free PDF resume on your phone here: https://freeinterview.in/resume.html and send it to us.`;
-    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank");
-}
-
-// TEAM JOB BOARD
+// VACANCIES & INTERVIEW TRACKER
 function renderVacancies(){
-    const q = document.getElementById("vacSearch").value.toLowerCase().trim(), cat = document.getElementById("vacCatFilter").value;
-    const grid = document.getElementById("vacanciesGrid");
-    const list = STATE.vacancies.filter(v => (cat==="ALL"||v.category===cat) && (!q || `${v.clientName} ${v.role} ${v.location} ${v.requirements} ${v.salaryCap}`.toLowerCase().includes(q)));
-    if(!list.length){ grid.innerHTML = `<div class="panel-card empty-state" style="grid-column:1/-1">No open client vacancies right now.</div>`; return; }
-    grid.innerHTML = list.map(v => {
-        const match = STATE.candidates.filter(c=>c.tabName===v.category && (c.status==="New"||c.status==="Called")).length;
+    const q=document.getElementById("vacQ").value.toLowerCase().trim(), cat=document.getElementById("vacCatF").value;
+    const list = STATE.vacancies.filter(v=>(cat==="ALL"||v.category===cat)&&(!q||`${v.clientName} ${v.role} ${v.location} ${v.requirements}`.toLowerCase().includes(q)));
+    const g = document.getElementById("vacGrid");
+    if(!list.length){ g.innerHTML=`<div class="panel-card empty-state" style="grid-column:1/-1">No open client vacancies right now.</div>`; return; }
+    g.innerHTML = list.map(v => {
+        const cnt = STATE.candidates.filter(c=>c.tabName===v.category).length;
         return `<div class="vac-card">
             <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-                    <span class="tag-badge tag-cat">${esc(v.category)}</span>
-                    <span class="tag-badge tag-client">${v.openings} Opening${v.openings>1?'s':''}</span>
-                </div>
-                <h3 style="font-size:1.15rem;font-weight:900">${esc(v.role)}</h3>
-                <div style="font-size:.84rem;font-weight:700;color:#334155">${esc(v.clientName||"Client")} • 📍 ${esc(v.location||"Guwahati")}</div>
-                <div class="vac-salary">${esc(v.salaryCap||"Best in Industry")}</div>
-                <div class="vac-meta">${v.expReq?`<span class="tag-badge tag-src">Exp: ${esc(v.expReq)}</span>`:''}<span class="tag-badge tag-src">Posted: ${esc(v.createdAt||"Active")}</span></div>
-                <div class="vac-req-box">${esc(v.requirements||"Standard screening requirements.")}</div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="tag t-cat">${esc(v.category)}</span><span class="tag t-client">${v.openings} Opening${v.openings>1?'s':''}</span></div>
+                <h3 style="font-size:1.1rem;font-weight:900">${esc(v.role)}</h3>
+                <div style="font-size:.82rem;font-weight:700;color:#334155">${esc(v.clientName)} • 📍 ${esc(v.location||"Guwahati")}</div>
+                <div class="vac-salary">${esc(v.salaryCap||"Open Budget")} ${v.expReq?`(${esc(v.expReq)})`:''}</div>
+                <div class="vac-req-box">${esc(v.requirements||"Standard requirements.")}</div>
             </div>
-            <button class="btn btn-dark" style="width:100%" onclick="findMatchesForVacancy('${esc(v.category)}')">Find ${esc(v.category)} Candidates (${match} active) →</button>
+            <button class="btn btn-dark" style="width:100%" onclick="activeCat='${esc(v.category)}';renderCatTabs();applyFilters(true);switchView('candidates',document.getElementById('navBtnCand'))">View ${esc(v.category)} Pool (${cnt}) →</button>
         </div>`;
     }).join("");
 }
-function findMatchesForVacancy(cat){
-    activeCategory = cat; renderCategoryTabs(); applyFiltersAndRender(true);
-    switchView("candidates", document.querySelector(".sidebar .nav-item"));
-}
 
-// INTERVIEW TRACKER
-function setIntFilter(mode){
-    intQuickFilter = mode;
-    document.querySelectorAll("#intFilterBar .pill").forEach(b => b.classList.toggle("smart-active", b.dataset.if === mode));
-    renderInterviews();
-}
+function setIntFilter(m){ intFilter=m; document.querySelectorAll("#intFilterBar .pill").forEach(b=>b.classList.toggle("smart-active",b.dataset.if===m)); renderInterviews(); }
 function renderInterviews(){
-    const q = document.getElementById("intSearch").value.toLowerCase().trim(), outF = document.getElementById("intOutcomeFilter").value, today = todayISO();
+    const q=document.getElementById("intQ").value.toLowerCase().trim(), of=document.getElementById("intOutF").value, today=todayISO();
     const list = STATE.interviews.filter(i => {
-        if(intQuickFilter==="TODAY" && i.interviewDate!==today) return false;
-        if(intQuickFilter==="MINE" && i.scheduledBy.toLowerCase()!==STAFF_NAME.toLowerCase()) return false;
-        if(intQuickFilter==="PENDING" && i.outcome!=="Scheduled") return false;
-        if(outF!=="ALL" && i.outcome!==outF) return false;
-        if(q && !`${i.candidateName} ${i.whatsapp} ${i.clientName} ${i.role} ${i.scheduledBy} ${i.notes}`.toLowerCase().includes(q)) return false;
+        if(intFilter==="TODAY" && i.interviewDate!==today) return false;
+        if(intFilter==="MINE" && i.scheduledBy.toLowerCase()!==USER.name.toLowerCase()) return false;
+        if(intFilter==="PENDING" && i.outcome!=="Scheduled") return false;
+        if(of!=="ALL" && i.outcome!==of) return false;
+        if(q && !`${i.candidateName} ${i.whatsapp} ${i.clientName} ${i.role} ${i.scheduledBy}`.toLowerCase().includes(q)) return false;
         return true;
     });
-    const tbody = document.getElementById("interviewsTableBody");
-    if(!list.length){ tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">No interviews match these filters.</div></td></tr>`; return; }
-    tbody.innerHTML = list.map(i => {
-        const wa = normPhone(i.whatsapp) ? "91"+normPhone(i.whatsapp) : "";
-        const rem = `Hi ${i.candidateName}, gentle reminder for your *${i.role}* interview on ${i.interviewDate} at ${i.interviewTime} (${i.venue}). Please confirm you are on the way!`;
+    const tb = document.getElementById("intTbody");
+    if(!list.length){ tb.innerHTML=`<tr><td colspan="7"><div class="empty-state">No interviews match these filters.</div></td></tr>`; return; }
+    tb.innerHTML = list.map(i => {
+        const ph = normPh(i.whatsapp);
+        const rem = `Hi ${i.candidateName}, reminder for your FREE *${i.role}* interview on ${i.interviewDate} at ${i.interviewTime} (${i.venue}). Please confirm you are on the way!`;
         return `<tr>
-            <td><div style="font-weight:800">${esc(i.candidateName)}</div><div class="cand-sub">${esc(i.whatsapp)}</div></td>
-            <td><div style="font-weight:800">${esc(i.clientName||"-")}</div><div class="cand-sub">${esc(i.role)}</div></td>
-            <td><div style="font-weight:700">${esc(i.interviewDate||"-")} ${i.interviewTime?'• '+esc(i.interviewTime):''} ${i.interviewDate===today?'<span class="tag-badge tag-today">Today</span>':''}</div><div class="cand-sub">📍 ${esc(i.venue||"-")}</div></td>
-            <td style="font-size:.8rem;font-weight:700">${esc(i.scheduledBy)}</td>
-            <td><select class="status-select ${statusCls(i.outcome)}" onchange="quickInterviewOutcome('${esc(i.id)}',this)">${INT_OUTCOMES.map(o=>`<option value="${o}" ${i.outcome===o?'selected':''}>${o}</option>`).join("")}</select></td>
-            <td style="font-size:.78rem;color:var(--muted);max-width:200px">${esc(i.notes||"—")}</td>
-            <td><div style="display:flex;gap:5px"><button class="btn btn-outline btn-sm" onclick="openEditInterview('${esc(i.id)}')">Edit</button><a class="btn btn-wa btn-sm" href="https://wa.me/${wa}?text=${encodeURIComponent(rem)}" target="_blank">Remind</a></div></td>
+            <td><b>${esc(i.candidateName)}</b><div class="cand-sub">${PERMS.view_full_phone?esc(i.whatsapp):"Masked"}</div></td>
+            <td><b>${esc(i.clientName||"-")}</b><div class="cand-sub">${esc(i.role)}</div></td>
+            <td><b>${esc(i.interviewDate||"-")}</b> ${i.interviewTime?'• '+esc(i.interviewTime):''} ${i.interviewDate===today?'<span class="tag t-today">Today</span>':''}<div class="cand-sub">📍 ${esc(i.venue||"-")}</div></td>
+            <td>${esc(i.scheduledBy)}</td>
+            <td><select class="status-select ${stCls(i.outcome)}" ${PERMS.manage_interviews?'':'disabled'} onchange="quickIntOut('${esc(i.id)}',this)">${INT_OUTCOMES.map(o=>`<option value="${o}" ${i.outcome===o?'selected':''}>${o}</option>`).join("")}</select></td>
+            <td style="font-size:.77rem;color:var(--muted);max-width:190px">${esc(i.notes||"—")}</td>
+            <td><div style="display:flex;gap:5px">
+                ${PERMS.manage_interviews?`<button class="btn btn-outline btn-sm" onclick="openEditInt('${esc(i.id)}')">Edit</button>`:''}
+                ${PERMS.view_full_phone && ph ? `<a class="btn btn-wa btn-sm" href="https://wa.me/91${ph}?text=${encodeURIComponent(rem)}" target="_blank">💬 Remind</a>` : ''}
+            </div></td>
         </tr>`;
     }).join("");
 }
-
-async function syncInterviewSelectionToCandidate(item, outcome){
-    if(outcome !== "Selected" && outcome !== "Joined") return;
-    const ph = normPhone(item.whatsapp);
-    const match = STATE.candidates.find(c => c._phone === ph && (!item.tabName || c.tabName === item.tabName));
-    if(match){
-        match.status = "Selected";
-        await candPost({ action:"updateCandidate", tabName:match.tabName, rowIndex:match.rowIndex, whatsapp:match.whatsapp, timestamp:match.timestamp, status:"Selected" }).catch(()=>{});
-    }
+async function quickIntOut(id, sel){
+    const outcome = sel.value; sel.className="status-select "+stCls(outcome);
+    const res = await api({ action:"updateInterview", interviewId:id, outcome });
+    if(res.result==="success"){ bumpAct(1); toast(`Interview → ${outcome}`); loadDashboard(false); } else toast(res.message||"Denied");
 }
-async function quickInterviewOutcome(id, sel){
-    const item = STATE.interviews.find(x=>x.id===id); if(!item) return;
-    const outcome = sel.value; sel.className = "status-select " + statusCls(outcome); item.outcome = outcome;
-    try {
-        const res = await opsPost({ action:"updateInterview", interviewId:id, outcome });
-        if(res.result === "success"){
-            await syncInterviewSelectionToCandidate(item, outcome);
-            bumpActions(1, false); showToast(`Interview → ${outcome}`);
-        } else showToast(res.message || "Update failed");
-    } catch(_){ showToast("Update failed"); }
-}
-function openEditInterview(id){
+function openEditInt(id){
     const i = STATE.interviews.find(x=>x.id===id); if(!i) return;
-    document.getElementById("eiId").value = i.id;
-    document.getElementById("eiHeader").innerText = `${i.candidateName} — ${i.role} (${i.clientName})`;
-    document.getElementById("eiDate").value = i.interviewDate || "";
-    document.getElementById("eiTime").value = i.interviewTime || "";
-    document.getElementById("eiVenue").value = i.venue || "";
-    document.getElementById("eiOutcome").value = i.outcome || "Scheduled";
-    document.getElementById("eiNotes").value = i.notes || "";
+    document.getElementById("eiId").value=i.id; document.getElementById("eiHead").innerText=`${i.candidateName} — ${i.role} (${i.clientName})`;
+    document.getElementById("eiDate").value=i.interviewDate||""; document.getElementById("eiTime").value=i.interviewTime||"";
+    document.getElementById("eiVenue").value=i.venue||""; document.getElementById("eiOut").value=i.outcome||"Scheduled"; document.getElementById("eiNotes").value=i.notes||"";
     document.getElementById("editIntModal").classList.add("active");
 }
-function closeEditInterview(){ document.getElementById("editIntModal").classList.remove("active"); }
-async function saveEditInterview(e){
+async function saveEditInt(e){
     e.preventDefault();
-    const btn = document.getElementById("saveIntBtn"); btn.disabled=true; btn.innerText="Saving...";
-    const id = document.getElementById("eiId").value, outcome = document.getElementById("eiOutcome").value;
+    const btn=document.getElementById("eiBtn"); btn.disabled=true;
     try {
-        const res = await opsPost({
-            action:"updateInterview", interviewId:id, interviewDate:document.getElementById("eiDate").value,
-            interviewTime:document.getElementById("eiTime").value, venue:document.getElementById("eiVenue").value.trim(),
-            outcome, notes:document.getElementById("eiNotes").value.trim()
-        });
-        if(res.result === "success"){
-            const item = STATE.interviews.find(x=>x.id===id);
-            if(item) await syncInterviewSelectionToCandidate(item, outcome);
-            bumpActions(1, false); closeEditInterview(); showToast("Interview updated"); loadDashboard(false);
-        } else showToast(res.message || "Update failed");
-    } finally { btn.disabled=false; btn.innerText="Save Interview Update"; }
+        const res = await api({ action:"updateInterview", interviewId:document.getElementById("eiId").value, interviewDate:document.getElementById("eiDate").value, interviewTime:document.getElementById("eiTime").value, venue:document.getElementById("eiVenue").value.trim(), outcome:document.getElementById("eiOut").value, notes:document.getElementById("eiNotes").value.trim() });
+        if(res.result==="success"){ bumpAct(1); closeModal("editIntModal"); toast("Interview updated"); loadDashboard(false); } else toast(res.message||"Error");
+    } finally { btn.disabled=false; }
 }
 
-// WALK-IN LEAD
-function openManualCandidateModal(){ document.getElementById("manualCandModal").classList.add("active"); }
-function closeManualCandidateModal(){ document.getElementById("manualCandModal").classList.remove("active"); }
-async function saveManualCandidate(e){
+// WALK-IN, AUDITED CSV & SETTINGS
+function openWalkIn(){ document.getElementById("walkInModal").classList.add("active"); }
+async function saveWalkIn(e){
     e.preventDefault();
-    const btn = document.getElementById("saveManualBtn"); btn.disabled=true; btn.innerText="Saving...";
+    const btn=document.getElementById("wiBtn"); btn.disabled=true;
     try {
-        const res = await candPost({
-            action:"addCandidate", fullName:document.getElementById("mcName").value.trim(),
-            whatsapp:"+91"+document.getElementById("mcPhone").value.replace(/[^0-9]/g,""),
-            role:document.getElementById("mcRole").value.trim(), categoryTab:document.getElementById("mcTab").value,
-            experience:document.getElementById("mcExp").value.trim(), salary:document.getElementById("mcSalary").value.trim(),
-            source:document.getElementById("mcSource").value, followUpDate:document.getElementById("mcFollowUp").value,
-            notes:document.getElementById("mcNotes").value.trim()
-        });
-        if(res.result === "success"){ bumpActions(1, true); closeManualCandidateModal(); e.target.reset(); showToast("Candidate added"); loadDashboard(false); }
-        else showToast(res.message || "Save failed");
-    } finally { btn.disabled=false; btn.innerText="Save Candidate"; }
+        const res = await api({ action:"addCandidate", fullName:document.getElementById("wiName").value.trim(), whatsapp:document.getElementById("wiPhone").value.trim(), role:document.getElementById("wiRole").value.trim(), categoryTab:document.getElementById("wiTab").value, experience:document.getElementById("wiExp").value.trim(), salary:document.getElementById("wiSal").value.trim(), source:document.getElementById("wiSrc").value, followUpDate:document.getElementById("wiFollow").value, notes:document.getElementById("wiNotes").value.trim() });
+        if(res.result==="success"){ bumpAct(1); closeModal("walkInModal"); e.target.reset(); toast("Candidate added"); loadDashboard(false); } else toast(res.message||"Error");
+    } finally { btn.disabled=false; }
 }
-
-// SETTINGS
+async function exportCSV(){
+    if(!PERMS.export_csv || !FILTERED.length) return;
+    await api({ action:"exportCandidates", rowCount:FILTERED.length, filterSummary:`staff_export` }).catch(()=>{});
+    const headers=["Timestamp","Name","WhatsApp","Category","Role","Exp","Salary","Stage","Client","Source","Notes"];
+    const rows=FILTERED.map(c=>[c.timestamp,c.fullName,c.whatsapp,c.tabName,c.role,c.experience,c.salary,c.status,c.clientTag,c.source,c.notes].map(v=>`"${String(v||"").replace(/"/g,'""')}"`).join(","));
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([[headers.join(","),...rows].join("\n")],{type:"text/csv;charset=utf-8;"})); a.download=`leads_${todayISO()}.csv`; a.click();
+    toast("Exported & logged");
+}
 function loadSettings(){
     document.getElementById("setBrand").value = localStorage.getItem("fi_hr_brand") || "freeinterview.in HR Team";
-    document.getElementById("setAddress").value = localStorage.getItem("fi_hr_address") || "Guwahati, Assam";
+    document.getElementById("setAddr").value = localStorage.getItem("fi_hr_address") || "Guwahati, Assam";
 }
 function saveSettings(){
     localStorage.setItem("fi_hr_brand", document.getElementById("setBrand").value.trim());
-    localStorage.setItem("fi_hr_address", document.getElementById("setAddress").value.trim());
-    showToast("Defaults saved");
+    localStorage.setItem("fi_hr_address", document.getElementById("setAddr").value.trim());
+    toast("Defaults saved");
 }
 </script>
 </body>
