@@ -1,1106 +1,1540 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>freeinterview.in — Direct Interviews. Zero Candidate Fees.</title>
-<meta name="description" content="Direct job interviews across Guwahati and Assam for Accounts, Sales, HR, and Office roles. 100% free for candidates.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root {
-    --ink: #09090B;
-    --ink-2: #18181B;
-    --muted: #52525B;
-    --subtle: #71717A;
-    --line: #E4E4E7;
-    --line-strong: #D4D4D8;
-    --surface: #FFFFFF;
-    --bg: #FAFAFA;
-    --tint: #F4F4F5;
-    --red: #DC2626;
-    --red-dark: #B91C1C;
-    --green: #059669;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>freeinterview.in | Direct Job Interviews — 100% Free</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-red: #DC2626;
+            --brand-red-hover: #B91C1C;
+            --brand-dark: #111827;
+            --brand-surface: #FFFFFF;
+            --brand-bg: #F9FAFB;
+            --border-color: #E5E7EB;
+            --text-muted: #6B7280;
+            --wa-green: #25D366;
+            --wa-green-hover: #1EBE5A;
+        }
 
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-/* LIVE PLACEMENT TICKER */
-.ticker {
-    background: var(--ink);
-    color: #D4D4D8;
-    border-bottom: 1px solid #27272A;
-    overflow: hidden;
-    white-space: nowrap;
-    padding: 9px 0;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-}
-.ticker-track {
-    display: inline-flex;
-    align-items: center;
-    gap: 36px;
-    padding-left: 100%;
-    animation: tickerMove 32s linear infinite;
-}
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker-item { display: inline-flex; align-items: center; gap: 8px; }
-.ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: #10B981; flex-shrink: 0; }
-.ticker-item strong { color: #FFFFFF; font-weight: 600; }
-@keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        body {
+            background-color: var(--brand-bg);
+            color: var(--brand-dark);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
 
-/* HEADER */
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-}
-.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-.nav-bar {
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-.brand {
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    color: var(--ink);
-    text-decoration: none;
-}
-.brand span { color: var(--red); }
-.nav-links { display: flex; align-items: center; gap: 24px; }
-.nav-link {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.15s ease;
-}
-.nav-link:hover { color: var(--ink); }
-.nav-cta { display: flex; align-items: center; gap: 10px; }
+        body.modal-open {
+            overflow: hidden;
+        }
 
-/* BUTTONS */
-.btn {
-    border: 1px solid transparent;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: all 0.15s ease;
-    white-space: nowrap;
-}
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn-primary { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
-.btn-primary:hover { background: #27272A; border-color: #27272A; }
-.btn-secondary { background: #FFFFFF; color: var(--ink); border-color: var(--line-strong); }
-.btn-secondary:hover { border-color: var(--ink); background: var(--bg); }
-.btn-lg { padding: 13px 22px; font-size: 0.9rem; }
-.btn-sm { padding: 8px 13px; font-size: 0.8rem; }
+        /* ================= UNIFIED STICKY TOP BAR (HEADER + TICKER) ================= */
+        .top-fixed-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
 
-/* HERO */
-.hero {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    padding: 72px 0 56px;
-}
-.hero-inner { max-width: 740px; }
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-bottom: 18px;
-}
-.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
-.hero h1 {
-    font-size: clamp(2.15rem, 4.8vw, 3.4rem);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 1.08;
-    color: var(--ink);
-    margin-bottom: 18px;
-}
-.hero h1 span { color: var(--red); }
-.hero-copy {
-    font-size: 1.04rem;
-    color: var(--muted);
-    max-width: 590px;
-    margin-bottom: 28px;
-    font-weight: 400;
-}
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+        .site-header {
+            background: var(--brand-surface);
+            border-bottom: 1px solid var(--border-color);
+        }
 
-.metrics-bar {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--line);
-    padding-top: 24px;
-    gap: 24px;
-}
-.metric strong {
-    display: block;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 2px;
-}
-.metric span { font-size: 0.8rem; color: var(--subtle); }
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 13px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-/* SECTIONS */
-.section { padding: 64px 0; }
-.section-white { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.sec-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 28px;
-}
-.sec-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--subtle);
-    margin-bottom: 6px;
-}
-.sec-title {
-    font-size: 1.55rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-}
-.sec-sub { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+        .brand-logo {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--brand-dark);
+            text-decoration: none;
+            letter-spacing: -0.6px;
+            display: inline-flex;
+            align-items: center;
+        }
 
-/* JOB CARDS (NO CITY BADGES, SHARP ARCHITECTURAL STYLE) */
-.jobs-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-.job-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.job-card:hover {
-    border-color: var(--ink);
-    box-shadow: 0 10px 28px -16px rgba(9, 9, 11, 0.18);
-}
-.job-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 14px;
-}
-.job-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 9px;
-    background: var(--tint);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-.job-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.71rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    background: var(--bg);
-    border: 1px solid var(--line);
-    padding: 4px 10px;
-    border-radius: 6px;
-}
-.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-.job-status.urgent { color: var(--red-dark); background: #FEF2F2; border-color: #FECACA; }
-.job-status.urgent .status-dot { background: var(--red); }
+        .brand-logo span {
+            color: var(--brand-red);
+        }
 
-.job-title {
-    font-size: 1.2rem;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    margin-bottom: 4px;
-}
-.job-salary {
-    font-size: 0.94rem;
-    font-weight: 700;
-    color: var(--ink-2);
-    font-variant-numeric: tabular-nums;
-    margin-bottom: 10px;
-}
-.job-salary span { font-size: 0.8rem; font-weight: 500; color: var(--subtle); }
-.job-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
-.job-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.job-tag {
-    font-size: 0.73rem;
-    font-weight: 500;
-    color: var(--muted);
-    background: var(--bg);
-    border: 1px solid var(--line);
-    padding: 3px 9px;
-    border-radius: 5px;
-}
-.job-footer {
-    border-top: 1px solid var(--line);
-    padding-top: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-.job-fee-note { font-size: 0.76rem; font-weight: 600; color: var(--subtle); }
+        /* ================= INFINITE PLACEMENT TICKER ================= */
+        .ticker-wrap {
+            background: var(--brand-dark);
+            color: #FFFFFF;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 10px 0;
+            border-bottom: 1px solid #1F2937;
+            user-select: none;
+        }
 
-/* PROCESS */
-.process-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
-    overflow: hidden;
-}
-.process-step {
-    padding: 28px 24px;
-    border-right: 1px solid var(--line);
-}
-.process-step:last-child { border-right: none; }
-.step-index {
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: var(--red);
-    margin-bottom: 12px;
-}
-.process-step h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.015em; }
-.process-step p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+        @media (max-width: 480px) {
+            .header-inner {
+                padding: 10px 16px;
+            }
+            .brand-logo {
+                font-size: 1.2rem;
+            }
+            .ticker-wrap {
+                padding: 8px 0;
+            }
+        }
 
-/* ABOUT, CONTACT & CANDIDATE PROTECTION */
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 28px;
-    align-items: stretch;
-}
-.about-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
-}
-.about-card h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
-.about-card p { font-size: 0.89rem; color: var(--muted); line-height: 1.6; }
-.anti-fraud {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    background: var(--ink);
-    color: #FFFFFF;
-    border-radius: 10px;
-    padding: 15px 16px;
-}
-.anti-fraud svg { flex-shrink: 0; color: #F87171; margin-top: 2px; }
-.anti-fraud strong { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 2px; }
-.anti-fraud span { font-size: 0.8rem; color: #D4D4D8; }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 48s linear infinite;
+            will-change: transform;
+        }
 
-.contact-panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-.contact-list { display: flex; flex-direction: column; }
-.contact-row {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-}
-.contact-row:first-child { padding-top: 0; }
-.contact-row:last-child { border-bottom: none; padding-bottom: 0; }
-.contact-row small {
-    display: block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--subtle);
-    margin-bottom: 3px;
-}
-.contact-row div, .contact-row a {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-}
-.contact-row a:hover { color: var(--red); text-decoration: underline; }
+        .ticker-wrap:hover .ticker-track {
+            animation-play-state: paused;
+        }
 
-/* FOOTER */
-.site-footer {
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    padding: 24px 0;
-}
-.footer-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 0.8rem;
-    color: var(--subtle);
-}
-.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-.footer-links a { text-decoration: none; color: var(--muted); font-weight: 500; }
-.footer-links a:hover { color: var(--ink); }
+        .ticker-group {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
 
-/* APPLICATION MODAL */
-.modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(9, 9, 11, 0.62);
-    backdrop-filter: blur(4px);
-    z-index: 500;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-}
-.modal-backdrop.active { display: flex; }
-.modal-box {
-    background: var(--surface);
-    width: 100%;
-    max-width: 500px;
-    max-height: 92vh;
-    overflow-y: auto;
-    border-radius: 14px;
-    border: 1px solid var(--line);
-    padding: 26px 24px;
-    box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.35);
-}
-.modal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 18px;
-}
-.modal-head h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.025em; }
-.modal-head p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-.close-btn {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-.close-btn:hover { border-color: var(--ink); }
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0 22px;
+            color: #E5E7EB;
+        }
 
-.field { margin-bottom: 14px; }
-.field label {
-    display: block;
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--ink-2);
-    margin-bottom: 5px;
-}
-.field input[type="text"],
-.field input[type="tel"],
-.field select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    font-size: 0.88rem;
-    color: var(--ink);
-    background: #FFFFFF;
-    outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.field input:focus, .field select:focus {
-    border-color: var(--ink);
-    box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.08);
-}
-.phone-group {
-    display: flex;
-    align-items: stretch;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    overflow: hidden;
-    background: #FFFFFF;
-}
-.phone-group:focus-within {
-    border-color: var(--ink);
-    box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.08);
-}
-.phone-prefix {
-    display: flex;
-    align-items: center;
-    padding: 0 12px;
-    background: var(--tint);
-    border-right: 1px solid var(--line);
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--muted);
-}
-.phone-group input { border: none !important; box-shadow: none !important; border-radius: 0 !important; flex: 1; }
-.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .ticker-item strong {
+            color: #FFFFFF;
+            font-weight: 800;
+        }
 
-.upload-zone {
-    border: 1px dashed var(--line-strong);
-    border-radius: 8px;
-    padding: 14px;
-    background: var(--bg);
-    transition: border-color 0.15s ease;
-}
-.upload-zone:hover { border-color: var(--ink); }
-.upload-zone input[type="file"] { width: 100%; font-size: 0.82rem; color: var(--muted); }
-.upload-meta {
-    margin-top: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 0.75rem;
-    color: var(--subtle);
-}
-.upload-meta a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+        .ticker-role {
+            color: #FCA5A5;
+            font-weight: 700;
+        }
 
-.consent-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 11px 12px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    margin: 14px 0;
-    font-size: 0.78rem;
-    color: var(--muted);
-    line-height: 1.45;
-    cursor: pointer;
-}
-.consent-row input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--ink); flex-shrink: 0; }
-.consent-row a { color: var(--ink); font-weight: 600; text-decoration: underline; }
+        .ticker-check {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #10B981;
+            color: #FFFFFF;
+            font-size: 0.65rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
 
-.form-err {
-    display: none;
-    background: #FEF2F2;
-    border: 1px solid #FECACA;
-    color: var(--red-dark);
-    font-size: 0.81rem;
-    font-weight: 600;
-    padding: 10px 12px;
-    border-radius: 8px;
-    margin-bottom: 12px;
-}
+        .ticker-divider {
+            color: #4B5563;
+            font-size: 0.75rem;
+        }
 
-.success-view { display: none; text-align: center; padding: 14px 4px; }
-.success-check {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #ECFDF5;
-    color: var(--green);
-    border: 1px solid #A7F3D0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 14px;
-}
-.success-view h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
-.success-view p { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
-.dup-banner {
-    display: none;
-    background: #FFFBEB;
-    border: 1px solid #FDE68A;
-    color: #92400E;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 9px 12px;
-    border-radius: 8px;
-    margin-bottom: 12px;
-}
-.success-protection {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    color: var(--ink-2);
-    font-size: 0.79rem;
-    font-weight: 600;
-    padding: 10px 12px;
-    border-radius: 8px;
-    margin-bottom: 18px;
-}
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
 
-/* RESPONSIVE */
-@media (max-width: 860px) {
-    .nav-links { display: none; }
-    .jobs-grid, .process-grid, .about-grid { grid-template-columns: 1fr; }
-    .process-step { border-right: none; border-bottom: 1px solid var(--line); }
-    .process-step:last-child { border-bottom: none; }
-    .metrics-bar { grid-template-columns: 1fr; gap: 14px; }
-}
-@media (max-width: 600px) {
-    .container { padding: 0 16px; }
-    .hero { padding: 44px 0 36px; }
-    .section { padding: 44px 0; }
-    .form-row-2 { grid-template-columns: 1fr; }
-    .field input[type="text"], .field input[type="tel"], .field select { font-size: 16px; }
-    .modal-box { padding: 20px 18px; }
-    .nav-cta .btn-secondary { display: none; }
-}
-</style>
+        /* ================= HERO ================= */
+        .main-container {
+            flex: 1;
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 36px 20px 64px;
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 36px;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #FEF2F2;
+            color: var(--brand-red);
+            border: 1px solid #FECACA;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--brand-red);
+            border-radius: 50%;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.3); }
+        }
+
+        .hero h1 {
+            font-size: clamp(1.7rem, 4vw, 2.45rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 10px;
+            color: var(--brand-dark);
+        }
+
+        .hero p {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ================= 2x2 ROLE GRID ================= */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 720px) {
+            .main-container {
+                padding: 24px 16px 48px;
+            }
+            .hero {
+                margin-bottom: 24px;
+            }
+            .roles-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+        }
+
+        .role-card {
+            background: var(--brand-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .role-card:hover {
+            border-color: var(--brand-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px -6px rgba(17, 24, 39, 0.09);
+        }
+
+        .role-card:active {
+            transform: scale(0.99);
+        }
+
+        .role-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .role-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: var(--brand-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-dark);
+            flex-shrink: 0;
+        }
+
+        .role-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #065F46;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .role-info {
+            margin-top: 16px;
+        }
+
+        .role-info h2 {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--brand-dark);
+            margin-bottom: 4px;
+        }
+
+        .role-salary {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--brand-red);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .role-salary span {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .role-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            line-height: 1.45;
+        }
+
+        .role-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .meta-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #374151;
+            background: #F3F4F6;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .role-apply-btn {
+            width: 100%;
+            background: var(--brand-dark);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 16px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s ease;
+        }
+
+        .role-card:hover .role-apply-btn {
+            background: var(--brand-red);
+        }
+
+        /* ================= RESUME BUILDER STRIP ================= */
+        .resume-strip {
+            margin-top: 28px;
+            background: var(--brand-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .resume-strip-text h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 3px;
+        }
+
+        .resume-strip-text p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .resume-strip-btn {
+            background: #FFFFFF;
+            color: var(--brand-dark);
+            border: 2px solid var(--brand-dark);
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .resume-strip-btn:hover {
+            background: var(--brand-dark);
+            color: #FFFFFF;
+        }
+
+        /* ================= ABOUT, CONTACT & ANTI-FRAUD STRIP ================= */
+        .trust-strip {
+            margin-top: 16px;
+            background: var(--brand-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px 24px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        @media (max-width: 720px) {
+            .trust-strip {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 20px 18px;
+            }
+        }
+
+        .trust-strip h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 6px;
+        }
+
+        .trust-strip p {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .fraud-notice {
+            margin-top: 12px;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .fraud-notice svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: var(--brand-red);
+        }
+
+        .contact-box {
+            background: var(--brand-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-item small {
+            display: block;
+            font-size: 0.69rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .contact-item span,
+        .contact-item a {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--brand-red);
+            text-decoration: underline;
+        }
+
+        /* ================= APPLICATION MODAL / BOTTOM SHEET ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-sheet {
+            background: var(--brand-surface);
+            width: 100%;
+            max-width: 480px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            padding: 26px 24px 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 540px) {
+            .modal-backdrop {
+                align-items: flex-end;
+                padding: 0;
+            }
+            .modal-sheet {
+                border-radius: 22px 22px 0 0;
+                max-height: 90vh;
+                padding: 22px 18px 26px;
+            }
+            .text-input, .phone-wrap input {
+                font-size: 16px !important;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 18px;
+        }
+
+        .modal-role-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--brand-red);
+            margin-bottom: 4px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--brand-dark);
+            line-height: 1.2;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--brand-bg);
+            color: var(--brand-dark);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--brand-dark);
+            color: #fff;
+            border-color: var(--brand-dark);
+        }
+
+        /* ================= FORM FIELDS ================= */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .req {
+            color: var(--brand-red);
+        }
+
+        .upload-zone {
+            border: 2px dashed #D1D5DB;
+            border-radius: 12px;
+            padding: 18px 14px;
+            text-align: center;
+            background: var(--brand-bg);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .upload-zone:hover, .upload-zone.has-file {
+            border-color: var(--brand-dark);
+            background: #F3F4F6;
+        }
+
+        .upload-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .upload-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--brand-dark);
+        }
+
+        .upload-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .file-selected-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #065F46;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .file-name-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .clear-file-btn {
+            background: none;
+            border: none;
+            color: var(--brand-red);
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .no-resume-link {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--brand-red);
+            text-decoration: none;
+        }
+
+        .no-resume-link:hover {
+            text-decoration: underline;
+        }
+
+        .pill-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill-btn {
+            background: var(--brand-surface);
+            border: 1.5px solid #D1D5DB;
+            color: #374151;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            flex: 1 1 auto;
+            text-align: center;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--brand-dark);
+        }
+
+        .pill-btn.selected {
+            background: var(--brand-dark);
+            border-color: var(--brand-dark);
+            color: #FFFFFF;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #D1D5DB;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--brand-dark);
+            outline: none;
+            transition: border-color 0.15s ease;
+            background: #fff;
+        }
+
+        .text-input:focus {
+            border-color: var(--brand-dark);
+            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+        }
+
+        .phone-wrap {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #D1D5DB;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            transition: border-color 0.15s ease;
+        }
+
+        .phone-wrap:focus-within {
+            border-color: var(--brand-dark);
+            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+        }
+
+        .phone-prefix {
+            padding: 12px 12px 12px 14px;
+            background: var(--brand-bg);
+            border-right: 1px solid var(--border-color);
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #374151;
+        }
+
+        .phone-wrap input {
+            border: none;
+            outline: none;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            width: 100%;
+            color: var(--brand-dark);
+        }
+
+        .consent-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--brand-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 11px 12px;
+            margin-bottom: 14px;
+            font-size: 0.78rem;
+            color: #374151;
+            font-weight: 500;
+            line-height: 1.45;
+            cursor: pointer;
+        }
+
+        .consent-label input {
+            margin-top: 2px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--brand-dark);
+            flex-shrink: 0;
+        }
+
+        .consent-label a {
+            color: var(--brand-red);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .consent-label a:hover {
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            color: var(--brand-red);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--brand-red);
+            color: #FFFFFF;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover {
+            background: var(--brand-red-hover);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* ================= SUCCESS STATE ================= */
+        .success-box {
+            display: none;
+            text-align: center;
+            padding: 14px 4px 6px;
+        }
+
+        .success-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #ECFDF5;
+            color: #059669;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            font-size: 1.7rem;
+            font-weight: 900;
+        }
+
+        .success-box h3 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: var(--brand-dark);
+        }
+
+        .success-box p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .dup-alert {
+            display: none;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            color: #92400E;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 9px 11px;
+            border-radius: 9px;
+            margin-bottom: 12px;
+        }
+
+        .success-free-note {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 9px 11px;
+            border-radius: 9px;
+            margin-bottom: 16px;
+        }
+
+        .wa-btn {
+            background: var(--wa-green);
+            color: #FFFFFF;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            transition: background 0.2s ease;
+        }
+
+        .wa-btn:hover {
+            background: var(--wa-green-hover);
+        }
+
+        .done-btn {
+            width: 100%;
+            background: var(--brand-bg);
+            color: var(--brand-dark);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* ================= FOOTER ================= */
+        .site-footer {
+            background: var(--brand-surface);
+            border-top: 1px solid var(--border-color);
+            padding: 26px 20px;
+            margin-top: auto;
+        }
+
+        .footer-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-dark);
+            text-decoration: underline;
+        }
+
+        .footer-copy {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+    </style>
 </head>
 <body>
 
-<!-- LIVE PLACEMENT TICKER -->
-<div class="ticker" aria-label="Recent candidate placements">
-    <div class="ticker-track" id="tickerTrack">
-        <span class="ticker-item"><span class="ticker-dot"></span><strong>Ankur</strong> — Placed as Accountant</span>
-        <span class="ticker-item"><span class="ticker-dot"></span><strong>Priya</strong> — Placed as HR Executive</span>
-        <span class="ticker-item"><span class="ticker-dot"></span><strong>Bikash</strong> — Placed as Sales Executive</span>
-        <span class="ticker-item"><span class="ticker-dot"></span><strong>Rituraj</strong> — Placed as Office Assistant</span>
-    </div>
-</div>
+    <!-- FIXED TOP SECTION: BRAND HEADER + RUNNING PLACEMENT TICKER -->
+    <div class="top-fixed-bar">
+        <header class="site-header">
+            <div class="header-inner">
+                <a href="index.html" class="brand-logo">freeinterview<span>.in</span></a>
+            </div>
+        </header>
 
-<!-- HEADER -->
-<header class="site-header">
-    <div class="container nav-bar">
-        <a href="index.html" class="brand">freeinterview<span>.in</span></a>
-        <nav class="nav-links" aria-label="Primary navigation">
-            <a href="#openings" class="nav-link">Openings</a>
-            <a href="#process" class="nav-link">Process</a>
-            <a href="#about" class="nav-link">About &amp; Contact</a>
-        </nav>
-        <div class="nav-cta">
-            <a href="resume.html" class="btn btn-secondary btn-sm">Resume Builder</a>
-            <a href="#openings" class="btn btn-primary btn-sm">Apply Now</a>
+        <div class="ticker-wrap" aria-label="Recent Job Placements">
+            <div class="ticker-track" id="tickerTrack"></div>
         </div>
     </div>
-</header>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="container">
-        <div class="hero-inner">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> Guwahati &amp; Assam Hiring Desk</div>
-            <h1>Direct interviews with verified employers. <span>Zero fees.</span></h1>
-            <p class="hero-copy">Submit your resume once. Our screening associates review your profile and call you directly to schedule employer interviews. Employers pay us—candidates never pay a rupee.</p>
-            <div class="hero-actions">
-                <a href="#openings" class="btn btn-primary btn-lg">
-                    View Open Roles
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </a>
-                <a href="resume.html" class="btn btn-secondary btn-lg">Build Free PDF Resume</a>
-            </div>
-        </div>
-        <div class="metrics-bar">
-            <div class="metric">
-                <strong>₹0 Candidate Fees</strong>
-                <span>No registration, interview, or placement charges.</span>
-            </div>
-            <div class="metric">
-                <strong>Direct HR Screening</strong>
-                <span>Real associates review your CV and call you directly.</span>
-            </div>
-            <div class="metric">
-                <strong>Verified Local Roles</strong>
-                <span>Accounts, Sales, HR, and Office openings across Assam.</span>
-            </div>
-        </div>
-    </div>
-</section>
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+        <section class="hero">
+            <div class="hero-pill"><span class="live-dot"></span> Active Hiring</div>
+            <h1>Select your role. Get a direct interview call.</h1>
+            <p>Apply in under 30 seconds. No long forms, no consultancy fees.</p>
+        </section>
 
-<!-- OPEN ROLES -->
-<section class="section" id="openings">
-    <div class="container">
-        <div class="sec-header">
+        <!-- 2x2 JOB CATEGORY GRID (Auto-synced with Admin Panel CMS; instant default fallback) -->
+        <section class="roles-grid" id="rolesGrid"></section>
+
+        <!-- RESUME BUILDER TIE-IN -->
+        <section class="resume-strip">
+            <div class="resume-strip-text">
+                <h3>Don't have a resume on your phone?</h3>
+                <p>Skip the cyber cafe. Build a clean, recruiter-ready PDF resume in 2 minutes for free.</p>
+            </div>
+            <a href="resume.html" class="resume-strip-btn">Build Free Resume →</a>
+        </section>
+
+        <!-- ABOUT, CONTACT & CANDIDATE PROTECTION -->
+        <section class="trust-strip" id="about">
             <div>
-                <div class="sec-label">Active Categories</div>
-                <h2 class="sec-title">Current Job Openings</h2>
-                <p class="sec-sub">Select your target category and submit your details. We call shortlisted candidates directly after reviewing resumes.</p>
-            </div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openApply('General Application','Others')">Apply for Other Roles</button>
-        </div>
-
-        <div class="jobs-grid" id="jobsGrid">
-            <div class="job-card"><p class="job-desc" style="margin:0">Loading open positions...</p></div>
-        </div>
-    </div>
-</section>
-
-<!-- PROCESS -->
-<section class="section section-white" id="process">
-    <div class="container">
-        <div class="sec-header">
-            <div>
-                <div class="sec-label">How It Works</div>
-                <h2 class="sec-title">Three steps to your interview</h2>
-            </div>
-        </div>
-        <div class="process-grid">
-            <div class="process-step">
-                <div class="step-index">01</div>
-                <h3>Submit your profile</h3>
-                <p>Choose your role category, enter your 10-digit WhatsApp number, and attach your resume in PDF, Word, or image format.</p>
-            </div>
-            <div class="process-step">
-                <div class="step-index">02</div>
-                <h3>Short screening call</h3>
-                <p>Our team reviews your resume and calls you to align your experience, salary expectation, and preferred work area.</p>
-            </div>
-            <div class="process-step">
-                <div class="step-index">03</div>
-                <h3>Direct employer interview</h3>
-                <p>Receive your confirmed interview slot and venue details on WhatsApp. Show up prepared—never pay anyone for an interview.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ABOUT, CONTACT & CANDIDATE PROTECTION -->
-<section class="section" id="about">
-    <div class="container">
-        <div class="about-grid">
-            <div class="about-card">
-                <div>
-                    <div class="sec-label">About freeinterview.in</div>
-                    <h2>Built for transparent local recruitment</h2>
-                    <p>freeinterview.in is a recruitment and staffing desk operating out of Kahilipara, Guwahati. We work directly with businesses across Assam to source screened candidates for Accounts, Sales, Human Resources, and Office Administration mandates. Our fee comes exclusively from hiring employers.</p>
+                <h3>About freeinterview.in</h3>
+                <p>We connect job seekers directly with verified hiring employers after reviewing resumes. Companies pay us for recruitment—candidates apply completely free.</p>
+                <div class="fraud-notice">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span>We never charge candidates. Never pay anyone for an interview.</span>
                 </div>
-                <div class="anti-fraud">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-                    <div>
-                        <strong>We never charge candidates. Never pay anyone for an interview.</strong>
-                        <span>If anyone asks you for money in the name of freeinterview.in, report it immediately to freeinterview.hr@gmail.com.</span>
+            </div>
+            <div class="contact-box">
+                <div class="contact-item">
+                    <small>Location</small>
+                    <span>Kahilipara, Guwahati, Assam</span>
+                </div>
+                <div class="contact-item">
+                    <small>HR &amp; Support Email</small>
+                    <a href="mailto:freeinterview.hr@gmail.com">freeinterview.hr@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <small>Screening Hours</small>
+                    <span>Mon – Sat, 10:00 AM – 6:30 PM</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="index.html" class="brand-logo" style="font-size: 1.15rem;">freeinterview<span>.in</span></a>
+            <div class="footer-links">
+                <a href="resume.html">Free Resume Builder</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="mailto:freeinterview.hr@gmail.com">freeinterview.hr@gmail.com</a>
+            </div>
+            <div class="footer-copy">&copy; 2026 freeinterview.in — Kahilipara, Guwahati</div>
+        </div>
+    </footer>
+
+    <!-- APPLICATION MODAL / BOTTOM SHEET -->
+    <div class="modal-backdrop" id="applyModal" onclick="handleBackdropClick(event)">
+        <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalRoleTitle">
+            
+            <div class="modal-header">
+                <div>
+                    <div class="modal-role-tag">Quick Application</div>
+                    <h2 class="modal-title" id="modalRoleTitle">Apply for Accountant</h2>
+                </div>
+                <button class="modal-close" type="button" onclick="closeApplyModal()" aria-label="Close">✕</button>
+            </div>
+
+            <!-- FORM STATE -->
+            <form id="applyForm" onsubmit="submitApplication(event)" novalidate>
+                <input type="hidden" id="selectedRole" value="">
+                <input type="hidden" id="selectedCategoryTab" value="">
+
+                <!-- 1. UPLOAD RESUME -->
+                <div class="form-group">
+                    <label class="form-label">1. Upload Resume <span class="req">*</span></label>
+                    
+                    <div class="upload-zone" id="uploadZone">
+                        <input type="file" id="inpResume" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleFileSelect(this)">
+                        <div class="upload-title">Tap to upload PDF / DOC / Photo</div>
+                        <div class="upload-sub">Max file size: 5 MB</div>
                     </div>
-                </div>
-            </div>
 
-            <div class="contact-panel">
-                <div>
-                    <div class="sec-label" style="margin-bottom:14px">Contact Information</div>
-                    <div class="contact-list">
-                        <div class="contact-row">
-                            <small>Location</small>
-                            <div>Kahilipara, Guwahati, Assam</div>
-                        </div>
-                        <div class="contact-row">
-                            <small>HR &amp; Support Email</small>
-                            <a href="mailto:freeinterview.hr@gmail.com">freeinterview.hr@gmail.com</a>
-                        </div>
-                        <div class="contact-row">
-                            <small>Screening Hours</small>
-                            <div>Monday – Saturday, 10:00 AM – 6:30 PM IST</div>
-                        </div>
+                    <div class="file-selected-bar" id="fileSelectedBar">
+                        <span class="file-name-text" id="fileNameDisplay">resume.pdf</span>
+                        <button type="button" class="clear-file-btn" onclick="clearSelectedFile()">Remove</button>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- FOOTER -->
-<footer class="site-footer">
-    <div class="container footer-row">
-        <div>© 2026 freeinterview.in · Kahilipara, Guwahati</div>
-        <div class="footer-links">
-            <a href="#openings">Openings</a>
-            <a href="resume.html">Resume Builder</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="mailto:freeinterview.hr@gmail.com">freeinterview.hr@gmail.com</a>
-        </div>
-    </div>
-</footer>
-
-<!-- APPLICATION MODAL -->
-<div class="modal-backdrop" id="applyModal" onclick="if(event.target.id==='applyModal')closeApply()">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-        <div id="applyFormWrap">
-            <div class="modal-head">
-                <div>
-                    <h2 id="mTitle">Submit Application</h2>
-                    <p id="mSub">We review your resume and call you directly.</p>
-                </div>
-                <button type="button" class="close-btn" aria-label="Close" onclick="closeApply()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                </button>
-            </div>
-
-            <form id="applyForm" onsubmit="submitApplication(event)">
-                <input type="hidden" id="fCategoryTab" value="Others">
-
-                <div class="field">
-                    <label for="fName">Full Name *</label>
-                    <input type="text" id="fName" placeholder="Enter your full name" autocomplete="name" required>
+                    <a href="resume.html" class="no-resume-link">No resume? Create one free in 2 mins →</a>
                 </div>
 
-                <div class="field">
-                    <label for="fPhone">WhatsApp Number (10 digits) *</label>
-                    <div class="phone-group">
+                <!-- 2. WORK EXPERIENCE -->
+                <div class="form-group">
+                    <label class="form-label">2. Work Experience <span class="req">*</span></label>
+                    <div class="pill-grid" id="expPills">
+                        <button type="button" class="pill-btn" onclick="selectExp(this, 'Fresher')">Fresher</button>
+                        <button type="button" class="pill-btn" onclick="selectExp(this, '0 - 1 Year')">0–1 Yr</button>
+                        <button type="button" class="pill-btn" onclick="selectExp(this, '1 - 3 Years')">1–3 Yrs</button>
+                        <button type="button" class="pill-btn" onclick="selectExp(this, '3 - 5 Years')">3–5 Yrs</button>
+                        <button type="button" class="pill-btn" onclick="selectExp(this, '5+ Years')">5+ Yrs</button>
+                    </div>
+                    <input type="hidden" id="inpExp" value="">
+                </div>
+
+                <!-- 3. LAST SALARY -->
+                <div class="form-group">
+                    <label class="form-label" id="salaryLabel">3. Last Monthly Salary (₹) <span class="req">*</span></label>
+                    <div class="pill-grid" id="salaryPills" style="margin-bottom: 10px;">
+                        <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹10,000 - ₹15,000')">₹10k–15k</button>
+                        <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹15,000 - ₹25,000')">₹15k–25k</button>
+                        <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹25,000 - ₹40,000')">₹25k–40k</button>
+                        <button type="button" class="pill-btn" onclick="selectSalaryChip(this, '₹40,000+')">₹40k+</button>
+                    </div>
+                    <input type="text" id="inpSalary" class="text-input" placeholder="Or type exact monthly salary (e.g. 18,000)" oninput="clearSalaryChips()">
+                </div>
+
+                <!-- 4. FULL NAME -->
+                <div class="form-group">
+                    <label class="form-label">4. Full Name <span class="req">*</span></label>
+                    <input type="text" id="inpFullName" class="text-input" placeholder="Enter your full name" autocomplete="name">
+                </div>
+
+                <!-- 5. WHATSAPP NO. -->
+                <div class="form-group">
+                    <label class="form-label">5. WhatsApp Number <span class="req">*</span></label>
+                    <div class="phone-wrap">
                         <span class="phone-prefix">+91</span>
-                        <input type="tel" id="fPhone" inputmode="numeric" maxlength="10" placeholder="9876543210" autocomplete="tel-national" required>
+                        <input type="tel" id="inpWhatsapp" inputmode="numeric" maxlength="10" placeholder="10-digit WhatsApp number" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                     </div>
                 </div>
 
-                <div class="field">
-                    <label for="fRole">Role Applying For *</label>
-                    <input type="text" id="fRole" placeholder="e.g. Accountant, Sales Executive" required>
-                </div>
-
-                <div class="form-row-2">
-                    <div class="field">
-                        <label for="fExp">Work Experience *</label>
-                        <select id="fExp" required>
-                            <option value="Fresher">Fresher</option>
-                            <option value="0 - 1 Year">0 – 1 Year</option>
-                            <option value="1 - 3 Years">1 – 3 Years</option>
-                            <option value="3 - 5 Years">3 – 5 Years</option>
-                            <option value="5+ Years">5+ Years</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="fSalary">Expected Monthly Salary *</label>
-                        <input type="text" id="fSalary" placeholder="e.g. ₹15,000" required>
-                    </div>
-                </div>
-
-                <div class="field">
-                    <label for="fResume">Resume / CV (PDF, DOC, DOCX, JPG, PNG — Max 5 MB)</label>
-                    <div class="upload-zone">
-                        <input type="file" id="fResume" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
-                        <div class="upload-meta">
-                            <span id="fileInfo">Optional, though profiles with resumes are prioritized.</span>
-                            <a href="resume.html" target="_blank">Create free PDF resume</a>
-                        </div>
-                    </div>
-                </div>
-
-                <label class="consent-row">
-                    <input type="checkbox" id="fConsent" required>
-                    <span>I agree to the <a href="privacy.html" target="_blank">Privacy Policy</a> and consent to receive screening calls and interview updates from freeinterview.in via phone or WhatsApp.</span>
+                <!-- PRIVACY & WHATSAPP CONSENT -->
+                <label class="consent-label">
+                    <input type="checkbox" id="inpConsent" onchange="hideError()">
+                    <span>I agree to the <a href="privacy.html" target="_blank">Privacy Policy</a> and allow freeinterview.in to contact me on phone/WhatsApp regarding job interviews.</span>
                 </label>
 
-                <div id="turnstileBox" style="margin-bottom:12px"></div>
-                <div class="form-err" id="formErr"></div>
+                <!-- Optional Cloudflare Turnstile widget (auto-renders only when TURNSTILE_SITE_KEY is set) -->
+                <div id="turnstileBox" style="margin-bottom: 12px;"></div>
 
-                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn" style="width:100%">Submit Application</button>
+                <div class="error-msg" id="formError">Please complete all required fields.</div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>Submit Application</span>
+                    <span>→</span>
+                </button>
             </form>
-        </div>
 
-        <div class="success-view" id="applySuccess">
-            <div class="success-check">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <!-- SUCCESS STATE -->
+            <div class="success-box" id="successBox">
+                <div class="success-icon">✓</div>
+                <h3>Application Received!</h3>
+                <p>Our recruitment team has received your profile for <strong id="successRoleName"></strong>. If shortlisted, you will receive a direct interview call on WhatsApp.</p>
+                <div class="dup-alert" id="dupAlert">Note: Your number already exists in our records — this application has been linked to your profile.</div>
+                <div class="success-free-note">We never charge candidates. Never pay anyone for an interview.</div>
+                <a href="https://whatsapp.com/channel/0029Vb95jUBBVJkvPuyslk3h" target="_blank" class="wa-btn">
+                    Join our WhatsApp Channel for Daily Job Updates
+                </a>
+                <button type="button" class="done-btn" onclick="closeApplyModal()">Back to Roles</button>
             </div>
-            <h2>Application Received</h2>
-            <p>Thank you, <strong id="sName">Candidate</strong>. Our screening team will review your profile and reach out on phone or WhatsApp for matching openings.</p>
-            <div class="dup-banner" id="dupNote">
-                Your phone number already exists in our records — we have linked this new application to your profile.
-            </div>
-            <div class="success-protection">
-                We never charge candidates. Never pay anyone for an interview.
-            </div>
-            <button type="button" class="btn btn-primary" style="width:100%" onclick="closeApply()">Close</button>
+
         </div>
     </div>
-</div>
 
-<script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxNgMEB4M0X6mtB2btcjj44FtaXIDL4taqlmp4g-zGgvtunF8ou595sFFPdebsZWb3QTw/exec";
-const TURNSTILE_SITE_KEY = ""; // Optional: add Cloudflare Turnstile Site Key when TURNSTILE_SECRET is set in Apps Script
+    <script>
+        // ======================================================
+        // UNIFIED BACKEND ENDPOINT & OPTIONAL TURNSTILE KEY
+        // ======================================================
+        const APPLY_DB_URL = "https://script.google.com/macros/s/AKfycbxNgMEB4M0X6mtB2btcjj44FtaXIDL4taqlmp4g-zGgvtunF8ou595sFFPdebsZWb3QTw/exec";
+        const TURNSTILE_SITE_KEY = ""; // Paste Cloudflare Turnstile Site Key when TURNSTILE_SECRET is enabled in Apps Script
 
-const FALLBACK_JOBS = [
-    { title: "Accountant", categoryTab: "Accountant", badge: "Hiring Now", salary: "₹15,000 – ₹50,000", description: "Tally Prime, GST filing, billing, reconciliation, and daily accounts handling.", tags: "Full-Time, Fresher & Experienced", icon: "calculator" },
-    { title: "Sales", categoryTab: "Sales", badge: "Urgent", salary: "₹12,000 – ₹40,000", description: "Field sales, showroom executives, B2B/B2C client handling, and telesales roles.", tags: "Fixed + Incentives, Fresher & Experienced", icon: "trending" },
-    { title: "HR", categoryTab: "HR", badge: "Hiring Now", salary: "₹12,000 – ₹35,000", description: "Recruitment coordination, candidate screening, payroll support, and office admin.", tags: "Office Role, Fresher & Experienced", icon: "users" },
-    { title: "Office Support", categoryTab: "Others", badge: "Immediate Join", salary: "₹8,000 – ₹15,000", description: "Office assistance, document handling, hospitality, and daily support tasks.", tags: "Day Shift, 10th / 12th Pass", icon: "briefcase" }
-];
+        const DEFAULT_PLACEMENTS = [
+            { name: "Ankur", role: "Accountant" },
+            { name: "Priya", role: "HR Executive" },
+            { name: "Bikash", role: "Sales Executive" },
+            { name: "Rituraj", role: "Office Boy" },
+            { name: "Neha", role: "Accounts Assistant" },
+            { name: "Debajit", role: "Field Sales Executive" },
+            { name: "Puja", role: "HR Coordinator" },
+            { name: "Kaushik", role: "Senior Accountant" },
+            { name: "Sneha", role: "Tele-Sales Executive" },
+            { name: "Rohit", role: "Office Assistant" },
+            { name: "Manisha", role: "Back Office & Billing" },
+            { name: "Dipankar", role: "Showroom Sales" },
+            { name: "Pallabi", role: "Junior HR" },
+            { name: "Jyoti", role: "Tally Accountant" }
+        ];
 
-const SVG_ICONS = {
-    calculator: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>',
-    trending: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
-    users: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-    briefcase: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>',
-    headphones: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
-    laptop: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>',
-    truck: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>'
-};
+        const DEFAULT_JOBS = [
+            { title: "Accountant", categoryTab: "Accountant", badge: "Hiring Now", salary: "₹15,000 – ₹50,000", description: "Tally Prime, GST filing, billing, reconciliation, and daily accounts handling.", tags: "Full-Time, Fresher & Experienced", icon: "calculator" },
+            { title: "Sales", categoryTab: "Sales", badge: "Urgent", salary: "₹12,000 – ₹40,000", description: "Field sales, showroom executives, B2B/B2C client handling, and telesales roles.", tags: "Fixed + Incentives, Fresher & Experienced", icon: "trending" },
+            { title: "HR", categoryTab: "HR", badge: "Hiring Now", salary: "₹12,000 – ₹35,000", description: "Recruitment coordination, candidate screening, payroll support, and office admin.", tags: "Office Role, Fresher & Experienced", icon: "users" },
+            { title: "Office Boy", categoryTab: "Others", badge: "Immediate Join", salary: "₹8,000 – ₹15,000", description: "Office assistance, document handling, hospitality, and daily support tasks.", tags: "Day Shift, 10th / 12th Pass", icon: "briefcase" }
+        ];
 
-const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-let turnstileToken = "";
+        const ROLE_ICONS = {
+            calculator: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>',
+            trending: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+            users: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+            briefcase: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+            headphones: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
+            laptop: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>',
+            truck: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>'
+        };
 
-async function loadPublicData() {
-    try {
-        const res = await fetch(API_URL, { redirect: "follow" });
-        const d = JSON.parse(await res.text());
-        if (d.result === "success") {
-            renderJobs(Array.isArray(d.jobs) && d.jobs.length ? d.jobs : FALLBACK_JOBS);
-            if (Array.isArray(d.ticker) && d.ticker.length) renderTicker(d.ticker);
-            return;
+        const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+        function renderTicker(list) {
+            const items = (Array.isArray(list) && list.length) ? list : DEFAULT_PLACEMENTS;
+            const itemsHTML = items.map(p => `
+                <span class="ticker-item">
+                    <span class="ticker-check">✓</span>
+                    <span><strong>${esc(p.name)}</strong> got a <span class="ticker-role">${esc(p.role)}</span> job</span>
+                </span>
+                <span class="ticker-divider">•</span>
+            `).join('');
+
+            const track = document.getElementById('tickerTrack');
+            track.innerHTML = `<div class="ticker-group">${itemsHTML}</div><div class="ticker-group" aria-hidden="true">${itemsHTML}</div>`;
         }
-    } catch (_) {}
-    renderJobs(FALLBACK_JOBS);
-}
 
-function renderTicker(items) {
-    const html = items.map(t =>
-        `<span class="ticker-item"><span class="ticker-dot"></span><strong>${esc(t.name)}</strong> — Placed as ${esc(t.role)}</span>`
-    ).join("");
-    document.getElementById("tickerTrack").innerHTML = html + html;
-}
-
-function renderJobs(jobs) {
-    document.getElementById("jobsGrid").innerHTML = jobs.map(j => {
-        const urgent = /urgent|immediate/i.test(j.badge || "");
-        const tags = String(j.tags || "").split(",").map(x => x.trim()).filter(Boolean);
-        const iconSvg = SVG_ICONS[j.icon] || SVG_ICONS.briefcase;
-        return `
-        <article class="job-card">
-            <div>
-                <div class="job-card-top">
-                    <div class="job-icon">${iconSvg}</div>
-                    <span class="job-status ${urgent ? 'urgent' : ''}"><span class="status-dot"></span>${esc(j.badge || "Hiring Now")}</span>
-                </div>
-                <h3 class="job-title">${esc(j.title)}</h3>
-                <div class="job-salary">${esc(j.salary)} <span>/ month</span></div>
-                <p class="job-desc">${esc(j.description)}</p>
-                <div class="job-tags">${tags.map(t => `<span class="job-tag">${esc(t)}</span>`).join("")}</div>
-            </div>
-            <div class="job-footer">
-                <span class="job-fee-note">Zero candidate fees</span>
-                <button type="button" class="btn btn-primary btn-sm" onclick="openApply('${esc(j.title)}','${esc(j.categoryTab || "Others")}')">
-                    Apply
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </button>
-            </div>
-        </article>`;
-    }).join("");
-}
-
-function initTurnstile() {
-    if (!TURNSTILE_SITE_KEY || window._tsLoaded) return;
-    window._tsLoaded = true;
-    const s = document.createElement("script");
-    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    s.async = true;
-    s.defer = true;
-    s.onload = () => {
-        if (window.turnstile) {
-            window.turnstile.render("#turnstileBox", {
-                sitekey: TURNSTILE_SITE_KEY,
-                callback: tok => { turnstileToken = tok; },
-                "expired-callback": () => { turnstileToken = ""; }
-            });
+        function renderJobs(list) {
+            const jobs = (Array.isArray(list) && list.length) ? list : DEFAULT_JOBS;
+            document.getElementById('rolesGrid').innerHTML = jobs.map(j => {
+                const tags = String(j.tags || "").split(",").map(t => t.trim()).filter(Boolean);
+                const safeTitle = esc(j.title);
+                const safeCat = esc(j.categoryTab || j.title || "Others");
+                return `
+                    <div class="role-card" onclick="openApplyModal('${safeTitle}', '${safeCat}')">
+                        <div>
+                            <div class="role-top">
+                                <div class="role-icon">${ROLE_ICONS[j.icon] || ROLE_ICONS.briefcase}</div>
+                                <span class="role-badge">${esc(j.badge || "Hiring Now")}</span>
+                            </div>
+                            <div class="role-info">
+                                <h2>${safeTitle}</h2>
+                                <div class="role-salary">${esc(j.salary)} <span>/ month</span></div>
+                                <p>${esc(j.description)}</p>
+                                <div class="role-meta">
+                                    ${tags.map(t => `<span class="meta-tag">${esc(t)}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        <button class="role-apply-btn" type="button">
+                            <span>Apply for ${safeTitle}</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
         }
-    };
-    document.head.appendChild(s);
-}
 
-function openApply(roleTitle, categoryTab) {
-    document.getElementById("applyFormWrap").style.display = "block";
-    document.getElementById("applySuccess").style.display = "none";
-    document.getElementById("formErr").style.display = "none";
-    document.getElementById("mTitle").innerText = roleTitle === "General Application" ? "General Application" : `Apply — ${roleTitle}`;
-    document.getElementById("fRole").value = roleTitle === "General Application" ? "" : roleTitle;
-    document.getElementById("fCategoryTab").value = categoryTab || "Others";
-    document.getElementById("applyModal").classList.add("active");
-    initTurnstile();
-}
+        // Render defaults immediately for zero layout shift, then live-sync from Admin Panel CMS
+        renderTicker(DEFAULT_PLACEMENTS);
+        renderJobs(DEFAULT_JOBS);
 
-function closeApply() {
-    document.getElementById("applyModal").classList.remove("active");
-}
+        async function syncLiveContent() {
+            try {
+                const res = await fetch(APPLY_DB_URL, { redirect: "follow" });
+                const data = JSON.parse(await res.text());
+                if (data.result === "success") {
+                    if (Array.isArray(data.jobs) && data.jobs.length) renderJobs(data.jobs);
+                    if (Array.isArray(data.ticker) && data.ticker.length) renderTicker(data.ticker);
+                }
+            } catch (_) {}
+        }
+        syncLiveContent();
 
-document.getElementById("fPhone").addEventListener("input", function () {
-    this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
-});
-
-document.getElementById("fResume").addEventListener("change", function () {
-    const file = this.files && this.files[0];
-    const info = document.getElementById("fileInfo");
-    if (!file) { info.innerText = "Optional, though profiles with resumes are prioritized."; return; }
-    info.innerText = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
-});
-
-function readFileAsBase64(file) {
-    return new Promise((resolve, reject) => {
-        if (file.type && file.type.startsWith("image/") && file.size > 700 * 1024) {
-            const img = new Image(), url = URL.createObjectURL(file);
-            img.onload = () => {
-                URL.revokeObjectURL(url);
-                const maxW = 1400, scale = Math.min(1, maxW / img.width);
-                const canvas = document.createElement("canvas");
-                canvas.width = Math.round(img.width * scale);
-                canvas.height = Math.round(img.height * scale);
-                canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-                const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
-                resolve({ base64: dataUrl.split(",")[1], mime: "image/jpeg", name: file.name.replace(/\.[^.]+$/, ".jpg") });
+        // ======================================================
+        // OPTIONAL CLOUDFLARE TURNSTILE
+        // ======================================================
+        let turnstileToken = "";
+        function initTurnstile() {
+            if (!TURNSTILE_SITE_KEY || window._tsInit) return;
+            window._tsInit = true;
+            const s = document.createElement("script");
+            s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+            s.async = true;
+            s.defer = true;
+            s.onload = () => {
+                if (window.turnstile) {
+                    window.turnstile.render("#turnstileBox", {
+                        sitekey: TURNSTILE_SITE_KEY,
+                        callback: tok => { turnstileToken = tok; },
+                        "expired-callback": () => { turnstileToken = ""; }
+                    });
+                }
             };
-            img.onerror = () => reject(new Error("Could not process image file."));
-            img.src = url;
-            return;
+            document.head.appendChild(s);
         }
-        const reader = new FileReader();
-        reader.onload = () => resolve({
-            base64: String(reader.result || "").split(",")[1] || "",
-            mime: file.type || "application/pdf",
-            name: file.name
-        });
-        reader.onerror = () => reject(new Error("Could not read file."));
-        reader.readAsDataURL(file);
-    });
-}
 
-async function submitApplication(e) {
-    e.preventDefault();
-    const err = document.getElementById("formErr"), btn = document.getElementById("submitBtn");
-    err.style.display = "none";
+        // ======================================================
+        // MODAL & FORM LOGIC
+        // ======================================================
+        let selectedFileData = null;
+        let selectedFileName = "";
+        let selectedFileMime = "";
 
-    const fullName = document.getElementById("fName").value.trim();
-    const phone = document.getElementById("fPhone").value.replace(/[^0-9]/g, "");
-    const role = document.getElementById("fRole").value.trim();
-    const experience = document.getElementById("fExp").value;
-    const salary = document.getElementById("fSalary").value.trim();
-    const categoryTab = document.getElementById("fCategoryTab").value;
-    const consent = document.getElementById("fConsent").checked;
+        function openApplyModal(roleName, categoryTab) {
+            document.getElementById('selectedRole').value = roleName;
+            document.getElementById('selectedCategoryTab').value = categoryTab || roleName;
+            document.getElementById('modalRoleTitle').innerText = `Apply for ${roleName}`;
+            document.getElementById('successRoleName').innerText = roleName;
 
-    if (!/^[6-9]\d{9}$/.test(phone)) {
-        err.innerText = "Enter a valid 10-digit Indian mobile number.";
-        err.style.display = "block";
-        return;
-    }
-    if (!consent) {
-        err.innerText = "Please accept the Privacy Policy and WhatsApp consent to apply.";
-        err.style.display = "block";
-        return;
-    }
-    if (TURNSTILE_SITE_KEY && !turnstileToken) {
-        err.innerText = "Please complete the verification check.";
-        err.style.display = "block";
-        return;
-    }
+            document.getElementById('applyForm').style.display = 'block';
+            document.getElementById('successBox').style.display = 'none';
+            document.getElementById('formError').style.display = 'none';
 
-    const fileInput = document.getElementById("fResume");
-    const file = fileInput.files && fileInput.files[0];
-    let filePayload = {};
-
-    if (file) {
-        const ext = (file.name.split(".").pop() || "").toLowerCase();
-        if (!["pdf", "doc", "docx", "jpg", "jpeg", "png"].includes(ext)) {
-            err.innerText = "Allowed formats: PDF, DOC, DOCX, JPG, or PNG.";
-            err.style.display = "block";
-            return;
+            document.getElementById('applyModal').classList.add('active');
+            document.body.classList.add('modal-open');
+            initTurnstile();
         }
-        if (file.size > 5 * 1024 * 1024 && !file.type.startsWith("image/")) {
-            err.innerText = "File exceeds the 5 MB limit.";
-            err.style.display = "block";
-            return;
-        }
-    }
 
-    btn.disabled = true;
-    btn.innerText = "Submitting...";
-    try {
-        if (file) {
-            const encoded = await readFileAsBase64(file);
-            if (encoded.base64.length * 0.75 > 5 * 1024 * 1024) {
-                throw new Error("Resume exceeds the 5 MB limit.");
+        function closeApplyModal() {
+            document.getElementById('applyModal').classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target.id === 'applyModal') {
+                closeApplyModal();
             }
-            filePayload = { fileBase64: encoded.base64, fileName: encoded.name, fileMime: encoded.mime };
         }
 
-        const res = await fetch(API_URL, {
-            method: "POST",
-            redirect: "follow",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-                action: "apply",
-                fullName,
-                whatsapp: phone,
-                role,
-                categoryTab,
-                experience,
-                salary,
-                consent: true,
-                turnstileToken,
-                ...filePayload
-            })
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeApplyModal();
         });
-        const data = JSON.parse(await res.text());
-        if (data.result === "success") {
-            document.getElementById("sName").innerText = fullName;
-            document.getElementById("dupNote").style.display = data.duplicate ? "block" : "none";
-            document.getElementById("applyFormWrap").style.display = "none";
-            document.getElementById("applySuccess").style.display = "block";
-            document.getElementById("applyForm").reset();
-            document.getElementById("fileInfo").innerText = "Optional, though profiles with resumes are prioritized.";
-            if (window.turnstile && TURNSTILE_SITE_KEY) { window.turnstile.reset(); turnstileToken = ""; }
-        } else {
-            err.innerText = data.message || "Unable to submit right now. Please try again.";
-            err.style.display = "block";
-        }
-    } catch (ex) {
-        err.innerText = ex.message || "Connection error. Please retry.";
-        err.style.display = "block";
-    } finally {
-        btn.disabled = false;
-        btn.innerText = "Submit Application";
-    }
-}
 
-loadPublicData();
-</script>
+        function handleFileSelect(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const ext = (file.name.split('.').pop() || "").toLowerCase();
+            if (!["pdf", "doc", "docx", "jpg", "jpeg", "png"].includes(ext)) {
+                showError("Only PDF, DOC, DOCX, JPG, or PNG files are allowed.");
+                input.value = "";
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024 && !file.type.startsWith("image/")) {
+                showError("File is too large. Please upload a file under 5 MB.");
+                input.value = "";
+                return;
+            }
+
+            // Auto-compress large camera photos so mobile uploads stay fast and under 5 MB
+            if (file.type && file.type.startsWith("image/") && file.size > 700 * 1024) {
+                const img = new Image(), url = URL.createObjectURL(file);
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    const maxW = 1400, scale = Math.min(1, maxW / img.width);
+                    const canvas = document.createElement("canvas");
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+                    const b64 = dataUrl.split(',')[1];
+                    if (b64.length * 0.75 > 5 * 1024 * 1024) {
+                        showError("Photo is still over 5 MB. Please upload a smaller image or PDF.");
+                        input.value = "";
+                        return;
+                    }
+                    selectedFileData = b64;
+                    selectedFileName = file.name.replace(/\.[^.]+$/, ".jpg");
+                    selectedFileMime = "image/jpeg";
+                    showSelectedFile(selectedFileName);
+                };
+                img.onerror = () => {
+                    showError("Could not read image file. Please try another file.");
+                    input.value = "";
+                };
+                img.src = url;
+                return;
+            }
+
+            selectedFileName = file.name;
+            selectedFileMime = file.type || "application/pdf";
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                selectedFileData = e.target.result.split(',')[1];
+                showSelectedFile(file.name);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function showSelectedFile(name) {
+            document.getElementById('uploadZone').style.display = 'none';
+            document.getElementById('fileNameDisplay').innerText = name;
+            document.getElementById('fileSelectedBar').style.display = 'flex';
+            hideError();
+        }
+
+        function clearSelectedFile() {
+            document.getElementById('inpResume').value = "";
+            selectedFileData = null;
+            selectedFileName = "";
+            selectedFileMime = "";
+            document.getElementById('fileSelectedBar').style.display = 'none';
+            document.getElementById('uploadZone').style.display = 'block';
+        }
+
+        function selectExp(btn, value) {
+            document.querySelectorAll('#expPills .pill-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            document.getElementById('inpExp').value = value;
+
+            const salaryLabel = document.getElementById('salaryLabel');
+            const salaryInput = document.getElementById('inpSalary');
+
+            if (value === 'Fresher') {
+                salaryLabel.innerHTML = '3. Expected Monthly Salary (₹) <span class="req">*</span>';
+                salaryInput.placeholder = 'Or type expected salary (e.g. 12,000)';
+            } else {
+                salaryLabel.innerHTML = '3. Last Monthly Salary (₹) <span class="req">*</span>';
+                salaryInput.placeholder = 'Or type exact monthly salary (e.g. 18,000)';
+            }
+            hideError();
+        }
+
+        function selectSalaryChip(btn, value) {
+            document.querySelectorAll('#salaryPills .pill-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            document.getElementById('inpSalary').value = value;
+            hideError();
+        }
+
+        function clearSalaryChips() {
+            document.querySelectorAll('#salaryPills .pill-btn').forEach(b => b.classList.remove('selected'));
+        }
+
+        function showError(msg) {
+            const el = document.getElementById('formError');
+            el.innerText = msg;
+            el.style.display = 'block';
+        }
+
+        function hideError() {
+            document.getElementById('formError').style.display = 'none';
+        }
+
+        async function submitApplication(e) {
+            e.preventDefault();
+            hideError();
+
+            const role = document.getElementById('selectedRole').value;
+            const categoryTab = document.getElementById('selectedCategoryTab').value;
+            const exp = document.getElementById('inpExp').value;
+            const salary = document.getElementById('inpSalary').value.trim();
+            const fullName = document.getElementById('inpFullName').value.trim();
+            const whatsapp = document.getElementById('inpWhatsapp').value.trim();
+            const consent = document.getElementById('inpConsent').checked;
+
+            if (!selectedFileData) {
+                return showError("Please upload your resume (or build one free using the link above).");
+            }
+            if (!exp) {
+                return showError("Please select your work experience.");
+            }
+            if (!salary) {
+                return showError("Please select or enter your salary.");
+            }
+            if (!fullName) {
+                return showError("Please enter your full name.");
+            }
+            if (!/^[6-9]\d{9}$/.test(whatsapp)) {
+                return showError("Please enter a valid 10-digit Indian WhatsApp number.");
+            }
+            if (!consent) {
+                return showError("Please tick the Privacy & WhatsApp consent checkbox to apply.");
+            }
+            if (TURNSTILE_SITE_KEY && !turnstileToken) {
+                return showError("Please complete the human verification check.");
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Submitting...</span>';
+
+            const payload = {
+                action: "apply",
+                role: role,
+                categoryTab: categoryTab,
+                fullName: fullName,
+                whatsapp: "+91" + whatsapp,
+                experience: exp,
+                salary: salary,
+                consent: true,
+                turnstileToken: turnstileToken,
+                fileName: selectedFileName,
+                fileMime: selectedFileMime,
+                fileBase64: selectedFileData
+            };
+
+            try {
+                const res = await fetch(APPLY_DB_URL, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const data = JSON.parse(await res.text());
+
+                if (data.result === "success") {
+                    document.getElementById('dupAlert').style.display = data.duplicate ? 'block' : 'none';
+                    document.getElementById('applyForm').style.display = 'none';
+                    document.getElementById('successBox').style.display = 'block';
+
+                    document.getElementById('applyForm').reset();
+                    clearSelectedFile();
+                    document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('selected'));
+                    document.getElementById('inpExp').value = "";
+                    if (window.turnstile && TURNSTILE_SITE_KEY) { window.turnstile.reset(); turnstileToken = ""; }
+                } else {
+                    showError(data.message || "Could not submit application. Please try again.");
+                }
+            } catch (err) {
+                showError("Network issue. Please check your connection and try again.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>Submit Application</span><span>→</span>';
+            }
+        }
+    </script>
 </body>
 </html>
