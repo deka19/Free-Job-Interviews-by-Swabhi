@@ -417,7 +417,7 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
                 <div class="panel-card" style="max-width:580px">
                     <h2 style="font-size:1.05rem;font-weight:900;margin-bottom:12px">WhatsApp Defaults</h2>
                     <div class="form-field"><label>Brand / Team Signature</label><input type="text" id="setBrand" placeholder="freeinterview.in HR Team"></div>
-                    <div class="form-field"><label>Default Guwahati Office Address</label><textarea id="setAddr" rows="3" placeholder="Office address..."></textarea></div>
+                    <div class="form-field"><label>Default Guwahati Location</label><textarea id="setAddr" rows="3" placeholder="Kahilipara, Guwahati..."></textarea></div>
                     <button class="btn btn-accent" onclick="saveSettings()">Save Defaults</button>
                 </div>
             </section>
@@ -457,11 +457,11 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
         <div id="drLockedWarn" style="display:none;background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:10px 12px;font-size:.8rem;color:var(--red);font-weight:800"></div>
         <div id="drDupAlert" style="display:none;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:9px 12px;font-size:.79rem;color:#92400E;font-weight:700"></div>
 
-        <!-- DIRECT EXPIRING VIEW RESUME BUTTON -->
+        <!-- DIRECT VIEW RESUME BUTTON (OPENS viewer.html ON YOUR DOMAIN) -->
         <div class="resume-bar" id="drResumeBar">
             <div>
                 <div style="font-size:.83rem;font-weight:800" id="drResTitle">Private Resume Ready</div>
-                <div style="font-size:.72rem;color:var(--muted);font-weight:600" id="drResSub">Opens a 5-min expiring secure viewer in a new tab</div>
+                <div style="font-size:.72rem;color:var(--muted);font-weight:600" id="drResSub">Opens directly in browser (5-min secure link)</div>
             </div>
             <button type="button" id="drResBtn" class="btn btn-blue btn-sm" onclick="openExpiringResume()">📄 View Resume ↗</button>
         </div>
@@ -1078,7 +1078,7 @@ function openDrawerUI(c, readOnlyLock){
     const rBar = document.getElementById("drResumeBar"), rBtn = document.getElementById("drResBtn");
     if(c.hasResume && PERMS.view_resumes){
         rBar.classList.remove("empty"); document.getElementById("drResTitle").innerText = "Private Resume Ready";
-        document.getElementById("drResSub").innerText = "Opens a 5-min expiring secure viewer in a new tab"; rBtn.style.display = "inline-flex";
+        document.getElementById("drResSub").innerText = "Opens directly in browser (5-min secure link)"; rBtn.style.display = "inline-flex";
     } else {
         rBar.classList.add("empty");
         document.getElementById("drResTitle").innerText = c.hasResume ? "Resume Access Restricted" : "No Resume Uploaded";
@@ -1102,7 +1102,7 @@ function openDrawerUI(c, readOnlyLock){
     document.getElementById("schClient").value = c.clientTag || "";
     document.getElementById("schRole").value = c.role || "";
     document.getElementById("schDate").value = new Date(Date.now()+86400000).toISOString().split("T")[0];
-    document.getElementById("schVenue").value = localStorage.getItem("fi_hr_address") || "Guwahati Office";
+    document.getElementById("schVenue").value = localStorage.getItem("fi_hr_address") || "Kahilipara, Guwahati";
     document.getElementById("schBtn").disabled = readOnlyLock;
 
     renderStars();
@@ -1112,13 +1112,25 @@ function closeDrawer(){ document.getElementById("candDrawer").classList.remove("
 function renderStars(){ document.getElementById("drStars").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="star-btn ${n<=drawerRating?'lit':''}" onclick="drawerRating=(drawerRating===${n})?0:${n};renderStars()">★</button>`).join(""); }
 function addQuickNote(txt){ const b=document.getElementById("drNotes"), d=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"}); b.value=(b.value.trim()?b.value.trim()+"\n":"")+`[${d} - ${USER.name}] ${txt}`; }
 
+// OPENS RESUME IN viewer.html ON YOUR VERCEL DOMAIN (NO GOOGLE BANNER, NO FORCED DOWNLOAD)
 async function openResumeById(id, btn){
     const c = STATE.candidates.find(x=>x.id===id); if(!c) return;
-    const old = btn ? btn.innerText : ""; if(btn){ btn.disabled=true; btn.innerText="Opening..."; }
+    const old = btn ? btn.innerText : "";
+    if(btn){ btn.disabled=true; btn.innerText="Opening..."; }
+    const win = window.open("viewer.html#loading", "_blank");
     try {
         const res = await api({ action:"getResumeLink", tabName:c.tabName, rowIndex:c.rowIndex, whatsapp:c.phoneMasked?"":c.whatsapp, timestamp:c.timestamp, fullName:c.fullName });
-        if(res.result==="success" && res.url) window.open(res.url, "_blank", "noopener");
-        else toast(res.message || "Could not open resume");
+        if(res.result==="success" && res.rt){
+            const target = "viewer.html#rt=" + encodeURIComponent(res.rt);
+            if(win && !win.closed) win.location.replace(target);
+            else window.open(target, "_blank");
+        } else {
+            if(win && !win.closed) win.close();
+            toast(res.message || "Could not open resume");
+        }
+    } catch(ex){
+        if(win && !win.closed) win.close();
+        toast(ex.message || "Could not open resume");
     } finally { if(btn){ btn.disabled=false; btn.innerText=old; } }
 }
 function openExpiringResume(){ if(drawerCand) openResumeById(drawerCand.id, document.getElementById("drResBtn")); }
@@ -1305,7 +1317,7 @@ async function exportCSV(){
 }
 function loadSettings(){
     document.getElementById("setBrand").value = localStorage.getItem("fi_hr_brand") || "freeinterview.in HR Team";
-    document.getElementById("setAddr").value = localStorage.getItem("fi_hr_address") || "Guwahati, Assam";
+    document.getElementById("setAddr").value = localStorage.getItem("fi_hr_address") || "Kahilipara, Guwahati";
 }
 function saveSettings(){
     localStorage.setItem("fi_hr_brand", document.getElementById("setBrand").value.trim());
