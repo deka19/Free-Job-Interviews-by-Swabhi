@@ -28,6 +28,10 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--brand-bg);
             color: var(--brand-dark);
@@ -414,91 +418,46 @@
             color: #FFFFFF;
         }
 
-        /* ================= ABOUT, CONTACT & ANTI-FRAUD STRIP ================= */
-        .trust-strip {
+        /* ================= ABOUT & CANDIDATE PROTECTION STRIP ================= */
+        .about-strip {
             margin-top: 16px;
             background: var(--brand-surface);
             border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 22px 24px;
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 20px;
-            align-items: center;
         }
 
-        @media (max-width: 720px) {
-            .trust-strip {
-                grid-template-columns: 1fr;
-                gap: 16px;
-                padding: 20px 18px;
-            }
-        }
-
-        .trust-strip h3 {
+        .about-strip h3 {
             font-size: 1rem;
             font-weight: 800;
             color: var(--brand-dark);
             margin-bottom: 6px;
         }
 
-        .trust-strip p {
-            font-size: 0.87rem;
+        .about-strip p {
+            font-size: 0.88rem;
             color: var(--text-muted);
             font-weight: 500;
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
         .fraud-notice {
-            margin-top: 12px;
+            margin-top: 14px;
             background: #FEF2F2;
             border: 1px solid #FECACA;
             color: #991B1B;
             border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 0.82rem;
+            padding: 11px 14px;
+            font-size: 0.83rem;
             font-weight: 700;
             display: flex;
-            align-items: flex-start;
-            gap: 8px;
+            align-items: center;
+            gap: 9px;
         }
 
         .fraud-notice svg {
             flex-shrink: 0;
-            margin-top: 2px;
             color: var(--brand-red);
-        }
-
-        .contact-box {
-            background: var(--brand-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .contact-item small {
-            display: block;
-            font-size: 0.69rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-        }
-
-        .contact-item span,
-        .contact-item a {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--brand-dark);
-            text-decoration: none;
-        }
-
-        .contact-item a:hover {
-            color: var(--brand-red);
-            text-decoration: underline;
         }
 
         /* ================= APPLICATION MODAL / BOTTOM SHEET ================= */
@@ -949,47 +908,148 @@
             cursor: pointer;
         }
 
-        /* ================= FOOTER ================= */
+        /* ================= PROFESSIONAL CORPORATE FOOTER ================= */
         .site-footer {
-            background: var(--brand-surface);
-            border-top: 1px solid var(--border-color);
-            padding: 26px 20px;
+            background: var(--brand-dark);
+            color: #D1D5DB;
+            border-top: 1px solid #1F2937;
             margin-top: auto;
         }
 
-        .footer-inner {
+        .footer-top {
             max-width: 1040px;
             margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
+            padding: 44px 20px 34px;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1.1fr;
+            gap: 36px;
         }
 
-        .footer-links {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
+        .footer-brand {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            text-decoration: none;
+            letter-spacing: -0.6px;
+            display: inline-block;
+            margin-bottom: 10px;
         }
 
-        .footer-links a {
-            font-size: 0.84rem;
-            color: var(--text-muted);
+        .footer-brand span {
+            color: var(--brand-red);
+        }
+
+        .footer-desc {
+            font-size: 0.85rem;
+            color: #9CA3AF;
+            line-height: 1.6;
+            max-width: 340px;
+            margin-bottom: 14px;
+        }
+
+        .footer-guarantee {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #6EE7B7;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 5px 11px;
+            border-radius: 999px;
+        }
+
+        .footer-col-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+        }
+
+        .footer-nav {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-nav a {
+            font-size: 0.85rem;
+            color: #9CA3AF;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .footer-nav a:hover {
+            color: #FFFFFF;
+        }
+
+        .footer-contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #9CA3AF;
+        }
+
+        .footer-contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .footer-contact-list svg {
+            color: #6B7280;
+            flex-shrink: 0;
+        }
+
+        .footer-contact-list a {
+            color: #E5E7EB;
             font-weight: 600;
             text-decoration: none;
         }
 
-        .footer-links a:hover {
-            color: var(--brand-dark);
+        .footer-contact-list a:hover {
+            color: #FFFFFF;
             text-decoration: underline;
         }
 
-        .footer-copy {
-            font-size: 0.85rem;
-            color: var(--text-muted);
+        .footer-bottom {
+            border-top: 1px solid #1F2937;
+            background: #0B1120;
+        }
+
+        .footer-bottom-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: #6B7280;
             font-weight: 500;
+        }
+
+        @media (max-width: 720px) {
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 34px 16px 28px;
+            }
+            .footer-bottom-inner {
+                padding: 14px 16px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
         }
     </style>
 </head>
@@ -1016,7 +1076,7 @@
             <p>Apply in under 30 seconds. No long forms, no consultancy fees.</p>
         </section>
 
-        <!-- 2x2 JOB CATEGORY GRID (Auto-synced with Admin Panel CMS; instant default fallback) -->
+        <!-- 2x2 JOB CATEGORY GRID -->
         <section class="roles-grid" id="rolesGrid"></section>
 
         <!-- RESUME BUILDER TIE-IN -->
@@ -1028,43 +1088,56 @@
             <a href="resume.html" class="resume-strip-btn">Build Free Resume →</a>
         </section>
 
-        <!-- ABOUT, CONTACT & CANDIDATE PROTECTION -->
-        <section class="trust-strip" id="about">
-            <div>
-                <h3>About freeinterview.in</h3>
-                <p>We connect job seekers directly with verified hiring employers after reviewing resumes. Companies pay us for recruitment—candidates apply completely free.</p>
-                <div class="fraud-notice">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-                    <span>We never charge candidates. Never pay anyone for an interview.</span>
-                </div>
-            </div>
-            <div class="contact-box">
-                <div class="contact-item">
-                    <small>Location</small>
-                    <span>Kahilipara, Guwahati, Assam</span>
-                </div>
-                <div class="contact-item">
-                    <small>HR &amp; Support Email</small>
-                    <a href="mailto:freeinterview.hr@gmail.com">freeinterview.hr@gmail.com</a>
-                </div>
-                <div class="contact-item">
-                    <small>Screening Hours</small>
-                    <span>Mon – Sat, 10:00 AM – 6:30 PM</span>
-                </div>
+        <!-- ABOUT & ANTI-FRAUD NOTICE -->
+        <section class="about-strip" id="about">
+            <h3>About freeinterview.in</h3>
+            <p>We connect job seekers directly with verified hiring employers after reviewing resumes. Hiring companies pay us for recruitment—candidates apply completely free.</p>
+            <div class="fraud-notice">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>We never charge candidates. Never pay anyone for an interview.</span>
             </div>
         </section>
     </main>
 
-    <!-- FOOTER -->
+    <!-- PROFESSIONAL FOOTER -->
     <footer class="site-footer">
-        <div class="footer-inner">
-            <a href="index.html" class="brand-logo" style="font-size: 1.15rem;">freeinterview<span>.in</span></a>
-            <div class="footer-links">
-                <a href="resume.html">Free Resume Builder</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="mailto:freeinterview.hr@gmail.com">freeinterview.hr@gmail.com</a>
+        <div class="footer-top">
+            <div>
+                <a href="index.html" class="footer-brand">freeinterview<span>.in</span></a>
+                <p class="footer-desc">Direct job interviews for Accounts, Sales, HR, and Office roles. Submit your resume once and hear directly from our screening team.</p>
+                <span class="footer-guarantee">✓ 100% Free for Job Seekers</span>
             </div>
-            <div class="footer-copy">&copy; 2026 freeinterview.in — Kahilipara, Guwahati</div>
+
+            <div>
+                <div class="footer-col-title">Quick Links</div>
+                <ul class="footer-nav">
+                    <li><a href="#rolesGrid">Open Roles</a></li>
+                    <li><a href="resume.html">Free Resume Builder</a></li>
+                    <li><a href="https://whatsapp.com/channel/0029Vb95jUBBVJkvPuyslk3h" target="_blank" rel="noopener">WhatsApp Job Channel</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Contact</div>
+                <ul class="footer-contact-list">
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Kahilipara, Guwahati, Assam</span>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <a href="mailto:freeinterview.hr@gmail.com">freeinterview.hr@gmail.com</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <span>&copy; 2026 freeinterview.in. All rights reserved.</span>
+                <span>We never charge candidates. Never pay anyone for an interview.</span>
+            </div>
         </div>
     </footer>
 
@@ -1149,7 +1222,7 @@
                     <span>I agree to the <a href="privacy.html" target="_blank">Privacy Policy</a> and allow freeinterview.in to contact me on phone/WhatsApp regarding job interviews.</span>
                 </label>
 
-                <!-- Optional Cloudflare Turnstile widget (auto-renders only when TURNSTILE_SITE_KEY is set) -->
+                <!-- Optional Cloudflare Turnstile widget -->
                 <div id="turnstileBox" style="margin-bottom: 12px;"></div>
 
                 <div class="error-msg" id="formError">Please complete all required fields.</div>
@@ -1181,7 +1254,7 @@
         // UNIFIED BACKEND ENDPOINT & OPTIONAL TURNSTILE KEY
         // ======================================================
         const APPLY_DB_URL = "https://script.google.com/macros/s/AKfycbxNgMEB4M0X6mtB2btcjj44FtaXIDL4taqlmp4g-zGgvtunF8ou595sFFPdebsZWb3QTw/exec";
-        const TURNSTILE_SITE_KEY = ""; // Paste Cloudflare Turnstile Site Key when TURNSTILE_SECRET is enabled in Apps Script
+        const TURNSTILE_SITE_KEY = ""; // Paste Cloudflare Turnstile Site Key when TURNSTILE_SECRET is set in Apps Script
 
         const DEFAULT_PLACEMENTS = [
             { name: "Ankur", role: "Accountant" },
@@ -1193,18 +1266,15 @@
             { name: "Puja", role: "HR Coordinator" },
             { name: "Kaushik", role: "Senior Accountant" },
             { name: "Sneha", role: "Tele-Sales Executive" },
-            { name: "Rohit", role: "Office Assistant" },
-            { name: "Manisha", role: "Back Office & Billing" },
-            { name: "Dipankar", role: "Showroom Sales" },
-            { name: "Pallabi", role: "Junior HR" },
-            { name: "Jyoti", role: "Tally Accountant" }
+            { name: "Rohit", role: "Office Assistant" }
         ];
 
+        // Matches your live Jobs sheet exactly so there is zero flash on load
         const DEFAULT_JOBS = [
             { title: "Accountant", categoryTab: "Accountant", badge: "Hiring Now", salary: "₹15,000 – ₹50,000", description: "Tally Prime, GST filing, billing, reconciliation, and daily accounts handling.", tags: "Full-Time, Fresher & Experienced", icon: "calculator" },
             { title: "Sales", categoryTab: "Sales", badge: "Urgent", salary: "₹12,000 – ₹40,000", description: "Field sales, showroom executives, B2B/B2C client handling, and telesales roles.", tags: "Fixed + Incentives, Fresher & Experienced", icon: "trending" },
             { title: "HR", categoryTab: "HR", badge: "Hiring Now", salary: "₹12,000 – ₹35,000", description: "Recruitment coordination, candidate screening, payroll support, and office admin.", tags: "Office Role, Fresher & Experienced", icon: "users" },
-            { title: "Office Boy", categoryTab: "Others", badge: "Immediate Join", salary: "₹8,000 – ₹15,000", description: "Office assistance, document handling, hospitality, and daily support tasks.", tags: "Day Shift, 10th / 12th Pass", icon: "briefcase" }
+            { title: "Others", categoryTab: "Others", badge: "Immediate Join", salary: "₹8,000 – ₹15,000", description: "Office assistance, document handling, hospitality, and daily support tasks.", tags: "Day Shift, 10th / 12th Pass", icon: "briefcase" }
         ];
 
         const ROLE_ICONS = {
@@ -1218,9 +1288,17 @@
         };
 
         const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        const readCache = key => { try { const v = JSON.parse(localStorage.getItem(key) || "null"); return Array.isArray(v) && v.length ? v : null; } catch (_) { return null; } };
+
+        let renderedJobsSig = "";
+        let renderedTickerSig = "";
 
         function renderTicker(list) {
             const items = (Array.isArray(list) && list.length) ? list : DEFAULT_PLACEMENTS;
+            const sig = JSON.stringify(items);
+            if (sig === renderedTickerSig) return;
+            renderedTickerSig = sig;
+
             const itemsHTML = items.map(p => `
                 <span class="ticker-item">
                     <span class="ticker-check">✓</span>
@@ -1235,6 +1313,10 @@
 
         function renderJobs(list) {
             const jobs = (Array.isArray(list) && list.length) ? list : DEFAULT_JOBS;
+            const sig = JSON.stringify(jobs);
+            if (sig === renderedJobsSig) return;
+            renderedJobsSig = sig;
+
             document.getElementById('rolesGrid').innerHTML = jobs.map(j => {
                 const tags = String(j.tags || "").split(",").map(t => t.trim()).filter(Boolean);
                 const safeTitle = esc(j.title);
@@ -1264,17 +1346,23 @@
             }).join('');
         }
 
-        // Render defaults immediately for zero layout shift, then live-sync from Admin Panel CMS
-        renderTicker(DEFAULT_PLACEMENTS);
-        renderJobs(DEFAULT_JOBS);
+        // Instant first paint from cache (if available) or exact 4 defaults — zero flicker
+        renderTicker(readCache('fi_live_ticker') || DEFAULT_PLACEMENTS);
+        renderJobs(readCache('fi_live_jobs') || DEFAULT_JOBS);
 
         async function syncLiveContent() {
             try {
                 const res = await fetch(APPLY_DB_URL, { redirect: "follow" });
                 const data = JSON.parse(await res.text());
                 if (data.result === "success") {
-                    if (Array.isArray(data.jobs) && data.jobs.length) renderJobs(data.jobs);
-                    if (Array.isArray(data.ticker) && data.ticker.length) renderTicker(data.ticker);
+                    if (Array.isArray(data.jobs) && data.jobs.length) {
+                        localStorage.setItem('fi_live_jobs', JSON.stringify(data.jobs));
+                        renderJobs(data.jobs);
+                    }
+                    if (Array.isArray(data.ticker) && data.ticker.length) {
+                        localStorage.setItem('fi_live_ticker', JSON.stringify(data.ticker));
+                        renderTicker(data.ticker);
+                    }
                 }
             } catch (_) {}
         }
@@ -1357,7 +1445,6 @@
                 return;
             }
 
-            // Auto-compress large camera photos so mobile uploads stay fast and under 5 MB
             if (file.type && file.type.startsWith("image/") && file.size > 700 * 1024) {
                 const img = new Image(), url = URL.createObjectURL(file);
                 img.onload = () => {
