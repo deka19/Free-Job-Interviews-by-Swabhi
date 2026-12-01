@@ -19,7 +19,7 @@ body{background:var(--bg);color:var(--dark);min-height:100vh;-webkit-font-smooth
 .login-brand{font-size:1.55rem;font-weight:900;letter-spacing:-.6px;margin-bottom:4px}
 .login-brand span{color:var(--red)}
 .login-sub{font-size:.84rem;color:var(--muted);font-weight:600;margin-bottom:22px}
-.pw-input{width:100%;padding:14px 16px;font-size:1rem;font-weight:700;border:2px solid var(--border);border-radius:10px;outline:none;margin-bottom:12px;text-align:center}
+.pw-input{width:100%;padding:14px 16px;font-size:1.1rem;font-weight:700;letter-spacing:4px;border:2px solid var(--border);border-radius:10px;outline:none;margin-bottom:12px;text-align:center}
 .pw-input:focus{border-color:var(--dark)}
 .login-error{background:#FEF2F2;border:1px solid #FECACA;color:var(--red);font-size:.82rem;font-weight:700;padding:10px 12px;border-radius:8px;margin-bottom:12px;display:none;line-height:1.4}
 
@@ -128,7 +128,7 @@ tr.row-selected td{background:#EFF6FF}
 .bulk-bar.active{display:flex}
 .bulk-count{background:var(--red);color:#fff;font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px}
 .bulk-sel{background:#1E293B;color:#fff;border:1px solid #334155;padding:7px 10px;border-radius:8px;font-size:.79rem;font-weight:600;outline:none}
-.kanban-grid{display:none;grid-template-columns:repeat(5,minmax(225px,1fr));gap:11px;overflow-x:auto;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+.kanban-grid{display:none;grid-template-columns:repeat(6,minmax(225px,1fr));gap:11px;overflow-x:auto;padding-bottom:12px;-webkit-overflow-scrolling:touch}
 .kanban-col{background:#E2E8F0;border-radius:12px;padding:10px;min-height:420px;display:flex;flex-direction:column;gap:8px}
 .kanban-head{display:flex;justify-content:space-between;align-items:center;font-size:.73rem;font-weight:900;text-transform:uppercase;padding:3px 4px 6px}
 .kanban-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;cursor:pointer}
@@ -217,13 +217,13 @@ tr.row-selected td{background:#EFF6FF}
 </head>
 <body>
 
-<!-- ADMIN LOGIN (STRONG PASSWORD, ZERO HARDCODED SECRETS) -->
+<!-- ADMIN LOGIN -->
 <div class="login-screen" id="loginScreen">
     <form class="login-card" onsubmit="handleLogin(event)">
-        <span class="role-pill">Admin Only</span>
+        <span class="role-pill">Founder / Admin Only</span>
         <div class="login-brand">freeinterview<span>.in</span></div>
         <div class="login-sub">Admin Command Center</div>
-        <input type="password" id="pwInput" class="pw-input" placeholder="Enter Admin Password" autocomplete="current-password" required>
+        <input type="password" id="pwInput" class="pw-input" inputmode="numeric" placeholder="Enter Admin PIN" autocomplete="current-password" required>
         <div class="login-error" id="loginError"></div>
         <button type="submit" class="btn btn-red" id="loginBtn" style="width:100%;padding:14px">Sign In to Admin Panel →</button>
     </form>
@@ -246,8 +246,8 @@ tr.row-selected td{background:#EFF6FF}
         <button class="nav-item" onclick="switchView('clients',this)"><span>Clients &amp; Revenue</span><span class="nav-badge" id="navCli">0</span></button>
 
         <div class="nav-label">Team &amp; Security</div>
-        <button class="nav-item" onclick="switchView('staff',this)"><span>Staff &amp; Permissions</span><span class="nav-badge" id="navStaff">0</span></button>
-        <button class="nav-item" onclick="switchView('analytics',this)"><span>Analytics &amp; Attendance</span></button>
+        <button class="nav-item" onclick="switchView('staff',this)"><span>Associates &amp; Roles</span><span class="nav-badge" id="navStaff">0</span></button>
+        <button class="nav-item" onclick="switchView('analytics',this)"><span>Analytics &amp; Activity</span></button>
         <button class="nav-item" onclick="switchView('audit',this)"><span>Audit Log &amp; Backups</span></button>
 
         <div class="nav-label">Public Website CMS</div>
@@ -255,10 +255,10 @@ tr.row-selected td{background:#EFF6FF}
         <button class="nav-item" onclick="switchView('ticker',this)"><span>Placement Ticker</span><span class="nav-badge" id="navTick">0</span></button>
 
         <div class="sidebar-footer">
-            <a href="employee.html" target="_blank" class="sidebar-link">Employee Panel <span>↗</span></a>
+            <a href="associate.html" target="_blank" class="sidebar-link">Associate Panel <span>↗</span></a>
             <a href="index.html" target="_blank" class="sidebar-link">Live Website <span>↗</span></a>
             <a href="resume.html" target="_blank" class="sidebar-link">Resume Builder <span>↗</span></a>
-            <button class="nav-item" style="color:#FCA5A5;margin-top:4px" onclick="logout()">Sign Out</button>
+            <button class="nav-item" style="color:#FCA5A5;margin-top:4px" onclick="logout(false)">Sign Out</button>
         </div>
     </aside>
 
@@ -312,7 +312,7 @@ tr.row-selected td{background:#EFF6FF}
                         </select>
                         <input type="number" id="fMinSal" class="inp sal-inp" placeholder="Min ₹" oninput="debouncedFilter()">
                         <input type="number" id="fMaxSal" class="inp sal-inp" placeholder="Max ₹" oninput="debouncedFilter()">
-                        <select id="fStaff" class="sel" onchange="applyFilters(true)"><option value="ALL">All Staff</option></select>
+                        <select id="fStaff" class="sel" onchange="applyFilters(true)"><option value="ALL">All Associates</option></select>
                         <select id="fClient" class="sel" onchange="applyFilters(true)"><option value="ALL">All Clients</option></select>
                         <select id="fSource" class="sel" onchange="applyFilters(true)">
                             <option value="ALL">All Sources</option><option value="Website">Website</option><option value="Walk-In">Walk-In</option>
@@ -377,7 +377,7 @@ tr.row-selected td{background:#EFF6FF}
                         <button class="pill" data-if="PENDING" onclick="setIntFilter('PENDING')">⏳ Outcome Pending</button>
                     </div>
                     <div class="filter-grid">
-                        <input type="text" id="intQ" class="inp search-box" placeholder="Search candidate, client, role, staff..." oninput="renderInterviews()">
+                        <input type="text" id="intQ" class="inp search-box" placeholder="Search candidate, client, role, associate..." oninput="renderInterviews()">
                         <select id="intOutF" class="sel" onchange="renderInterviews()">
                             <option value="ALL">All Outcomes</option><option value="Scheduled">Scheduled</option><option value="Attended">Attended</option>
                             <option value="No-show">No-show</option><option value="Selected">Selected</option><option value="Joined">Joined</option><option value="Rejected">Rejected</option>
@@ -394,19 +394,19 @@ tr.row-selected td{background:#EFF6FF}
                 </div>
             </section>
 
-            <!-- VIEW 3: CLIENT VACANCIES (INTERNAL TEAM BOARD) -->
+            <!-- VIEW 3: CLIENT VACANCIES -->
             <section class="section-view" id="view-vacancies">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
                     <div>
                         <h2 style="font-size:1.1rem;font-weight:900">Client Vacancies (Internal Team Board)</h2>
-                        <p style="font-size:.82rem;color:var(--muted)">Client contact phone and fee notes stay Admin-only; staff see open role requirements.</p>
+                        <p style="font-size:.82rem;color:var(--muted)">Client contact phone and fee notes stay Admin-only; associates see open role requirements.</p>
                     </div>
                     <button class="btn btn-red" onclick="openVacancyModal()">+ Add Client Vacancy</button>
                 </div>
                 <div class="cards-grid" id="vacGrid"></div>
             </section>
 
-            <!-- VIEW 4: CLIENTS & REVENUE (STEP 7) -->
+            <!-- VIEW 4: CLIENTS & REVENUE -->
             <section class="section-view" id="view-clients">
                 <div class="kpi-grid kpi-grid-4">
                     <div class="kpi-card"><div class="kpi-label">Fee Received</div><div class="kpi-val" id="revReceived" style="color:var(--green)">₹0</div><div class="kpi-sub">Collected payments</div></div>
@@ -428,19 +428,19 @@ tr.row-selected td{background:#EFF6FF}
                 </div>
             </section>
 
-            <!-- VIEW 5: STAFF ACCOUNTS & ROLE PERMISSIONS (STEPS 1 & 2) -->
+            <!-- VIEW 5: ASSOCIATES & ROLE PERMISSIONS -->
             <section class="section-view" id="view-staff">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
                     <div>
-                        <h2 style="font-size:1.08rem;font-weight:900">Staff Accounts (Individual Hashed PINs)</h2>
-                        <p style="font-size:.82rem;color:var(--muted)">Disabling or resetting a user logs them out everywhere immediately.</p>
+                        <h2 style="font-size:1.08rem;font-weight:900">Associate Accounts</h2>
+                        <p style="font-size:.82rem;color:var(--muted)">Disabling an associate immediately signs them out everywhere. Active associates appear in the login dropdown on associate.html.</p>
                     </div>
-                    <button class="btn btn-red" onclick="openStaffModal()">+ Create Staff Account</button>
+                    <button class="btn btn-red" onclick="openStaffModal()">+ Add Associate</button>
                 </div>
                 <div class="table-card">
                     <div class="table-scroll">
                         <table style="min-width:900px">
-                            <thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Security</th><th>Overrides</th><th>Actions</th></tr></thead>
+                            <thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Session / Lock</th><th>Overrides</th><th>Actions</th></tr></thead>
                             <tbody id="staffTbody"></tbody>
                         </table>
                     </div>
@@ -469,7 +469,7 @@ tr.row-selected td{background:#EFF6FF}
                 </div>
             </section>
 
-            <!-- VIEW 6: ANALYTICS & LIVE ATTENDANCE -->
+            <!-- VIEW 6: ANALYTICS & ACTIVITY -->
             <section class="section-view" id="view-analytics">
                 <div class="analytics-grid">
                     <div class="panel-card">
@@ -480,7 +480,7 @@ tr.row-selected td{background:#EFF6FF}
                         <h2 style="font-size:1rem;font-weight:900;margin-bottom:12px">Credit Leaderboard (Shortlists &amp; Joinings)</h2>
                         <div class="table-scroll">
                             <table style="min-width:460px">
-                                <thead><tr><th>Staff</th><th>Assigned</th><th>Shortlisted Credit</th><th>Joined Credit</th></tr></thead>
+                                <thead><tr><th>Associate</th><th>Assigned</th><th>Shortlisted Credit</th><th>Joined Credit</th></tr></thead>
                                 <tbody id="creditTbody"></tbody>
                             </table>
                         </div>
@@ -488,24 +488,24 @@ tr.row-selected td{background:#EFF6FF}
                 </div>
                 <div class="panel-card">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                        <h2 style="font-size:1rem;font-weight:900">Employee Shift Attendance &amp; Active Output</h2>
+                        <h2 style="font-size:1rem;font-weight:900">Associate Activity &amp; Attendance Log</h2>
                         <input type="date" id="attDateF" class="inp" onchange="renderAttendance()">
                     </div>
                     <div class="table-scroll">
                         <table style="min-width:800px">
-                            <thead><tr><th>Date</th><th>Staff</th><th>Status</th><th>Login</th><th>Last Active</th><th>Active Mins</th><th>Actions Logged</th></tr></thead>
+                            <thead><tr><th>Date</th><th>Associate</th><th>Status</th><th>Login</th><th>Last Active</th><th>Active Mins</th><th>Actions Logged</th></tr></thead>
                             <tbody id="attTbody"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- VIEW 7: AUDIT LOG & BACKUPS (STEP 5) -->
+            <!-- VIEW 7: AUDIT LOG & BACKUPS -->
             <section class="section-view" id="view-audit">
                 <div class="panel-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
                     <div>
                         <h2 style="font-size:1.05rem;font-weight:900">Security Audit Log &amp; Daily Backups</h2>
-                        <p style="font-size:.8rem;color:var(--muted)">Automatic 2:00 AM IST backups copy both spreadsheets into your private Drive backup folder (14-day retention).</p>
+                        <p style="font-size:.8rem;color:var(--muted)">Backups copy both spreadsheets into your private Drive backup folder (14-day retention).</p>
                     </div>
                     <button class="btn btn-dark" id="backupBtn" onclick="runManualBackup()">💾 Run Backup Now</button>
                 </div>
@@ -536,7 +536,7 @@ tr.row-selected td{background:#EFF6FF}
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
                     <div>
                         <h2 style="font-size:1.08rem;font-weight:900">Public Website Job Cards (freeinterview.in)</h2>
-                        <p style="font-size:.82rem;color:var(--muted)">Includes City/Location shown directly on candidate cards.</p>
+                        <p style="font-size:.82rem;color:var(--muted)">Manage the job cards shown on index.html.</p>
                     </div>
                     <button class="btn btn-red" onclick="openJobModal()">+ Publish Public Job</button>
                 </div>
@@ -564,14 +564,14 @@ tr.row-selected td{background:#EFF6FF}
 <div class="bulk-bar" id="bulkBar">
     <span class="bulk-count" id="bulkCount">0 selected</span>
     <select id="bStage" class="bulk-sel"></select>
-    <select id="bStaff" class="bulk-sel"><option value="__KEEP__">Assign Staff...</option></select>
+    <select id="bStaff" class="bulk-sel"><option value="__KEEP__">Assign Associate...</option></select>
     <select id="bClient" class="bulk-sel"><option value="__KEEP__">Set Client...</option></select>
     <button class="btn btn-red btn-sm" id="bApplyBtn" onclick="runBulkUpdate()">Apply</button>
     <button class="btn btn-outline btn-sm" onclick="exportCSV(true)">Export CSV</button>
     <button class="btn btn-sm" style="background:transparent;color:#94A3B8" onclick="clearSel()">✕</button>
 </div>
 
-<!-- CANDIDATE DRAWER (SHEET DETAILS + EXPIRING VIEW RESUME BUTTON ONLY) -->
+<!-- CANDIDATE DRAWER (SHEET DETAILS + DIRECT VIEW RESUME BUTTON ONLY) -->
 <div class="drawer-backdrop" id="candDrawer" onclick="if(event.target.id==='candDrawer')closeDrawer()">
     <div class="drawer-panel">
         <div class="drawer-header">
@@ -594,11 +594,11 @@ tr.row-selected td{background:#EFF6FF}
         <div id="drLockAlert" style="display:none;background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:9px 12px;font-size:.79rem;color:#9A3412;font-weight:700"></div>
         <div id="drDupAlert" style="display:none;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:9px 12px;font-size:.79rem;color:#92400E;font-weight:700"></div>
 
-        <!-- EXPIRING SECURE RESUME BUTTON (NO IFRAME) -->
+        <!-- DIRECT VIEW RESUME BUTTON (OPENS viewer.html ON YOUR DOMAIN) -->
         <div class="resume-bar" id="drResumeBar">
             <div>
                 <div style="font-size:.83rem;font-weight:800" id="drResTitle">Private Resume Ready</div>
-                <div style="font-size:.72rem;color:var(--muted);font-weight:600" id="drResSub">Opens a 5-min expiring secure viewer in a new tab</div>
+                <div style="font-size:.72rem;color:var(--muted);font-weight:600" id="drResSub">Opens directly in browser (5-min secure link)</div>
             </div>
             <button type="button" id="drResBtn" class="btn btn-blue btn-sm" onclick="openExpiringResume()">📄 View Resume ↗</button>
         </div>
@@ -619,14 +619,14 @@ tr.row-selected td{background:#EFF6FF}
 
         <div class="form-row-2">
             <div class="form-field" style="margin:0"><label>Pipeline Stage</label><select id="drStage"></select></div>
-            <div class="form-field" style="margin:0"><label>Assigned / Reassign Staff</label><select id="drAssigned"></select></div>
+            <div class="form-field" style="margin:0"><label>Assigned / Reassign Associate</label><select id="drAssigned"></select></div>
         </div>
         <div class="form-row-2">
-            <div class="form-field" style="margin:0"><label>Client Company (Dropdown)</label><select id="drClient"></select></div>
+            <div class="form-field" style="margin:0"><label>Client Company</label><select id="drClient"></select></div>
             <div class="form-field" style="margin:0"><label>Follow-Up Date</label><input type="date" id="drFollowUp"></div>
         </div>
 
-        <!-- REVENUE TRACKING (STEP 7) -->
+        <!-- REVENUE TRACKING -->
         <div class="rev-box">
             <h4>💰 Placement Fee &amp; Revenue Tracking</h4>
             <div class="form-row-3">
@@ -669,7 +669,7 @@ tr.row-selected td{background:#EFF6FF}
                 <input type="date" id="schDate" class="inp">
                 <input type="time" id="schTime" class="inp" value="11:00">
             </div>
-            <input type="text" id="schVenue" class="inp" style="width:100%;margin-bottom:8px" placeholder="Interview venue / Guwahati area">
+            <input type="text" id="schVenue" class="inp" style="width:100%;margin-bottom:8px" placeholder="Interview venue / area">
             <button class="btn" id="schBtn" style="background:var(--wa);color:#fff;width:100%" onclick="scheduleInterviewWA()">Log Interview &amp; Open WhatsApp →</button>
         </div>
 
@@ -680,11 +680,11 @@ tr.row-selected td{background:#EFF6FF}
     </div>
 </div>
 
-<!-- MODAL: STAFF ACCOUNT -->
+<!-- MODAL: ASSOCIATE ACCOUNT -->
 <div class="modal-backdrop" id="staffModal" onclick="if(event.target.id==='staffModal')closeModal('staffModal')">
     <div class="modal-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-            <h2 id="smTitle" style="font-size:1.1rem;font-weight:900">Create Staff Account</h2>
+            <h2 id="smTitle" style="font-size:1.1rem;font-weight:900">Add Associate</h2>
             <button class="btn btn-outline btn-sm" onclick="closeModal('staffModal')">✕</button>
         </div>
         <form onsubmit="saveStaffForm(event)">
@@ -694,19 +694,16 @@ tr.row-selected td{background:#EFF6FF}
                 <div class="form-field"><label>Role *</label><select id="smRole"><option value="Telecaller">Telecaller</option><option value="HR">HR</option><option value="Admin">Admin</option></select></div>
             </div>
             <div class="form-row-2">
-                <div class="form-field"><label>Designation</label><input type="text" id="smDesig" placeholder="e.g. Senior HR Executive"></div>
+                <div class="form-field"><label>Designation</label><input type="text" id="smDesig" placeholder="e.g. HR Executive"></div>
                 <div class="form-field"><label>Phone</label><input type="tel" id="smPhone" inputmode="numeric"></div>
             </div>
-            <div class="form-row-2">
-                <div class="form-field"><label id="smPinLbl">Initial PIN / Password *</label><input type="text" id="smPin" placeholder="Min 4 chars (hashed on server)"></div>
-                <div class="form-field"><label>Status</label><select id="smStatus"><option value="Active">Active</option><option value="Disabled">Disabled</option></select></div>
-            </div>
+            <div class="form-field"><label>Status</label><select id="smStatus"><option value="Active">Active</option><option value="Disabled">Disabled</option></select></div>
             <div class="form-field">
                 <label>Per-User Permission Overrides (Optional JSON)</label>
-                <input type="text" id="smOverrides" placeholder='e.g. {"view_full_phone":false,"export_csv":true} or {}'>
+                <input type="text" id="smOverrides" placeholder='e.g. {"view_full_phone":false} or {}'>
             </div>
             <div class="form-field"><label>Notes</label><input type="text" id="smNotes"></div>
-            <button type="submit" class="btn btn-red" id="smBtn" style="width:100%;padding:12px">Save Staff Account</button>
+            <button type="submit" class="btn btn-red" id="smBtn" style="width:100%;padding:12px">Save Associate</button>
         </form>
     </div>
 </div>
@@ -760,7 +757,7 @@ tr.row-selected td{background:#EFF6FF}
                 <div class="form-field"><label>Area / Location</label><input type="text" id="vmLoc" placeholder="GS Road, Guwahati"></div>
                 <div class="form-field"><label>Experience Req</label><input type="text" id="vmExp" placeholder="1–3 Years"></div>
             </div>
-            <div class="form-field"><label>Requirements (Visible to Staff)</label><textarea id="vmReq" rows="2"></textarea></div>
+            <div class="form-field"><label>Requirements (Visible to Associates)</label><textarea id="vmReq" rows="2"></textarea></div>
             <div class="form-row-2">
                 <div class="form-field"><label>Client Phone (Admin Only)</label><input type="text" id="vmContact"></div>
                 <div class="form-field"><label>Fee Notes (Admin Only)</label><input type="text" id="vmFee"></div>
@@ -782,11 +779,21 @@ tr.row-selected td{background:#EFF6FF}
             <input type="hidden" id="jmId">
             <div class="form-row-2">
                 <div class="form-field"><label>Role Title *</label><input type="text" id="jmTitle" required></div>
-                <div class="form-field"><label>City / Location *</label><input type="text" id="jmCity" value="Guwahati, Assam" required></div>
+                <div class="form-field"><label>Sheet Category *</label><select id="jmCat"></select></div>
             </div>
             <div class="form-row-2">
-                <div class="form-field"><label>Sheet Category *</label><select id="jmCat"></select></div>
                 <div class="form-field"><label>Salary Range *</label><input type="text" id="jmSal" placeholder="₹15,000 – ₹35,000" required></div>
+                <div class="form-field"><label>Icon</label>
+                    <select id="jmIcon">
+                        <option value="briefcase">Briefcase (Office/General)</option>
+                        <option value="calculator">Calculator (Accounts)</option>
+                        <option value="trending">Trending (Sales)</option>
+                        <option value="users">Users (HR)</option>
+                        <option value="headphones">Headphones (Telecalling)</option>
+                        <option value="laptop">Laptop (Computer/Data)</option>
+                        <option value="truck">Truck (Delivery/Logistics)</option>
+                    </select>
+                </div>
             </div>
             <div class="form-row-2">
                 <div class="form-field"><label>Badge</label><select id="jmBadge"><option>Hiring Now</option><option>Urgent</option><option>Immediate Join</option><option>Walk-In</option></select></div>
@@ -809,7 +816,7 @@ tr.row-selected td{background:#EFF6FF}
         <form onsubmit="saveWalkIn(event)">
             <div class="form-row-2">
                 <div class="form-field"><label>Full Name *</label><input type="text" id="wiName" required></div>
-                <div class="form-field"><label>WhatsApp (10 digits) *</label><input type="tel" id="wiPhone" inputmode="numeric" maxlength="10" required></div>
+                <div class="form-field"><label>WhatsApp (10 digits) *</label><input type="tel" id="wiPhone" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="9876543210" required></div>
             </div>
             <div class="form-row-2">
                 <div class="form-field"><label>Role *</label><input type="text" id="wiRole" required></div>
@@ -891,7 +898,7 @@ async function api(payload){
 // AUTH
 async function handleLogin(e){
     e.preventDefault();
-    const pw = document.getElementById("pwInput").value;
+    const pw = document.getElementById("pwInput").value.trim();
     const btn = document.getElementById("loginBtn"), err = document.getElementById("loginError");
     err.style.display = "none"; btn.disabled = true; btn.innerText = "Verifying...";
     try {
@@ -901,7 +908,7 @@ async function handleLogin(e){
             sessionStorage.setItem("fi_admin_token", TOKEN);
             showApp();
         } else {
-            err.innerText = res.message || "Invalid password. Please try again.";
+            err.innerText = res.result === "locked" ? res.message : "Invalid PIN. Please try again.";
             err.style.display = "block";
         }
     } catch(_){
@@ -951,7 +958,7 @@ function switchView(v, btn){
     document.getElementById("view-"+v).classList.add("active");
     document.querySelectorAll(".sidebar .nav-item").forEach(b => b.classList.remove("active"));
     if(btn) btn.classList.add("active");
-    const titles = { candidates:"Candidate Pipeline", interviews:"Interview Tracker", vacancies:"Client Vacancies", clients:"Clients & Revenue", staff:"Staff Accounts & Role Matrix", analytics:"Analytics & Shift Attendance", audit:"Security Audit Log & Backups", jobs:"Public Website Job Cards", ticker:"Placement Ticker" };
+    const titles = { candidates:"Candidate Pipeline", interviews:"Interview Tracker", vacancies:"Client Vacancies", clients:"Clients & Revenue", staff:"Associates & Role Matrix", analytics:"Analytics & Activity", audit:"Security Audit Log & Backups", jobs:"Public Website Job Cards", ticker:"Placement Ticker" };
     document.getElementById("pageTitle").innerText = titles[v] || "Admin";
     closeSidebar();
 }
@@ -965,8 +972,8 @@ function populateDropdowns(){
 
     const staffNames = ["Admin", ...STATE.staff.filter(s=>s.status==="Active").map(s=>s.name)];
     const staffOpts = staffNames.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");
-    document.getElementById("fStaff").innerHTML = `<option value="ALL">All Staff</option><option value="UNASSIGNED">Unassigned</option>${staffOpts}`;
-    document.getElementById("bStaff").innerHTML = `<option value="__KEEP__">Assign Staff...</option><option value="">Unassign</option>${staffOpts}`;
+    document.getElementById("fStaff").innerHTML = `<option value="ALL">All Associates</option><option value="UNASSIGNED">Unassigned</option>${staffOpts}`;
+    document.getElementById("bStaff").innerHTML = `<option value="__KEEP__">Assign Associate...</option><option value="">Unassign</option>${staffOpts}`;
     document.getElementById("drAssigned").innerHTML = `<option value="">Unassigned</option>${staffOpts}`;
 
     const clientNames = [...new Set([...STATE.clients.map(c=>c.companyName), ...STATE.candidates.map(c=>c.clientTag)].filter(Boolean))].sort();
@@ -1172,7 +1179,7 @@ function updateBulkBar(){ document.getElementById("bulkCount").innerText=`${SELE
 async function runBulkUpdate(){
     const status=document.getElementById("bStage").value, assignedTo=document.getElementById("bStaff").value, clientTag=document.getElementById("bClient").value;
     const updates={}; if(status) updates.status=status; if(assignedTo!=="__KEEP__") updates.assignedTo=assignedTo; if(clientTag!=="__KEEP__") updates.clientTag=clientTag;
-    if(!Object.keys(updates).length) return toast("Select a stage, staff, or client first");
+    if(!Object.keys(updates).length) return toast("Select a stage, associate, or client first");
     const items = STATE.candidates.filter(c=>SELECTED.has(c.id)).map(c=>({tabName:c.tabName,rowIndex:c.rowIndex,whatsapp:c.whatsapp,timestamp:c.timestamp,fullName:c.fullName}));
     const btn=document.getElementById("bApplyBtn"); btn.disabled=true; btn.innerText="Updating...";
     try {
@@ -1189,15 +1196,25 @@ async function quickStageChange(id, sel){
     else { toast(res.message||"Failed"); loadDashboard(false); }
 }
 
-// EXPIRING SECURE RESUME LINK (NO INLINE IFRAME)
+// OPENS RESUME IN viewer.html ON YOUR VERCEL DOMAIN (NO GOOGLE BANNER, FULL PDF/DOCX/IMAGE RENDERING)
 async function openExpiringResumeById(id, btn){
     const c = STATE.candidates.find(x=>x.id===id); if(!c) return;
     const oldTxt = btn ? btn.innerText : "";
     if(btn){ btn.disabled=true; btn.innerText="Opening..."; }
+    const win = window.open("viewer.html#loading", "_blank");
     try {
-        const res = await api({ action:"getResumeLink", tabName:c.tabName, rowIndex:c.rowIndex, whatsapp:c.whatsapp, timestamp:c.timestamp });
-        if(res.result==="success" && res.url){ window.open(res.url, "_blank", "noopener"); }
-        else toast(res.message || "No resume available");
+        const res = await api({ action:"getResumeLink", tabName:c.tabName, rowIndex:c.rowIndex, whatsapp:c.whatsapp, timestamp:c.timestamp, fullName:c.fullName });
+        if(res.result==="success" && res.rt){
+            const target = "viewer.html#rt=" + encodeURIComponent(res.rt);
+            if(win && !win.closed) win.location.replace(target);
+            else window.open(target, "_blank");
+        } else {
+            if(win && !win.closed) win.close();
+            toast(res.message || "No resume available");
+        }
+    } catch(ex){
+        if(win && !win.closed) win.close();
+        toast(ex.message || "Could not open resume");
     } finally { if(btn){ btn.disabled=false; btn.innerText=oldTxt; } }
 }
 function openExpiringResume(){ if(drawerCand) openExpiringResumeById(drawerCand.id, document.getElementById("drResBtn")); }
@@ -1249,7 +1266,7 @@ function openDrawer(id){
     const rBar = document.getElementById("drResumeBar"), rBtn = document.getElementById("drResBtn");
     if(c.hasResume){
         rBar.classList.remove("empty"); document.getElementById("drResTitle").innerText="Private Resume Attached";
-        document.getElementById("drResSub").innerText="Generates a 5-min watermarked link in a new tab"; rBtn.style.display="inline-flex";
+        document.getElementById("drResSub").innerText="Opens directly in browser (5-min secure link)"; rBtn.style.display="inline-flex";
     } else {
         rBar.classList.add("empty"); document.getElementById("drResTitle").innerText="No Resume Uploaded";
         document.getElementById("drResSub").innerText="Candidate did not attach a file"; rBtn.style.display="none";
@@ -1264,7 +1281,7 @@ function openDrawer(id){
     document.getElementById("schClient").value = c.clientTag || "";
     document.getElementById("schRole").value = c.role || "";
     document.getElementById("schDate").value = new Date(Date.now()+86400000).toISOString().split("T")[0];
-    document.getElementById("schVenue").value = "Guwahati Office";
+    document.getElementById("schVenue").value = "Kahilipara, Guwahati";
 
     renderStars();
     document.getElementById("candDrawer").classList.add("active");
@@ -1320,7 +1337,7 @@ async function scheduleInterviewWA(){
     try {
         const res = await api({ action:"scheduleInterview", interview:{ candidateName:drawerCand.fullName, whatsapp:drawerCand.whatsapp, tabName:drawerCand.tabName, rowIndex:drawerCand.rowIndex, timestamp:drawerCand.timestamp, vacancyId:document.getElementById("schVacSel").value, clientName, role, interviewDate:date, interviewTime:time, venue, notes:document.getElementById("drNotes").value.trim() } });
         if(res.result==="success"){
-            const msg = `Hi ${drawerCand.fullName},\n\nYour profile for *${role}* is shortlisted for a FREE direct interview via freeinterview.in.\n\n📅 Date: ${date}\n⏰ Time: ${time}\n📍 Venue: ${venue}\n\nPlease reply *YES* to confirm.`;
+            const msg = `Hi ${drawerCand.fullName},\n\nYour profile for *${role}* is shortlisted for a FREE direct interview via freeinterview.in.\n\n📅 Date: ${date}\n⏰ Time: ${time}\n📍 Venue: ${venue}\n\nPlease reply *YES* to confirm. (Reminder: We never charge candidates.)`;
             window.open(`https://wa.me/91${drawerCand._ph}?text=${encodeURIComponent(msg)}`,"_blank");
             toast("Interview logged!"); loadDashboard(false);
         } else toast(res.message||"Failed");
@@ -1452,10 +1469,10 @@ async function saveClientForm(e){
     } finally { btn.disabled=false; }
 }
 
-// STAFF & ROLE PERMISSIONS
+// ASSOCIATES & ROLE PERMISSIONS
 function renderStaff(){
     const tb = document.getElementById("staffTbody"), now = Date.now();
-    if(!STATE.staff.length){ tb.innerHTML=`<tr><td colspan="6"><div class="empty-state">No staff users yet.</div></td></tr>`; return; }
+    if(!STATE.staff.length){ tb.innerHTML=`<tr><td colspan="6"><div class="empty-state">No associates yet.</div></td></tr>`; return; }
     tb.innerHTML = STATE.staff.map(s => {
         const locked = s.lockedUntil > now;
         const ovCount = Object.keys(s.permOverrides || {}).length;
@@ -1463,12 +1480,12 @@ function renderStaff(){
             <td><b>${esc(s.name)}</b><div class="cand-sub">${esc(s.designation)} • ${esc(s.phone||"No phone")}</div></td>
             <td><span class="tag t-cat">${esc(s.role)}</span></td>
             <td><span class="tag ${stCls(s.status)}">${esc(s.status)}</span></td>
-            <td>${s.hasPin?'<span class="tag t-online">PIN Hashed</span>':'<span class="tag t-over">PIN Not Set!</span>'} ${locked?'<span class="tag t-over">Locked (5 fails)</span>':''}</td>
+            <td>${locked?'<span class="tag t-over">Locked (5 fails)</span>':'<span class="tag t-online">Ready</span>'}</td>
             <td>${ovCount?`<span class="tag t-today">${ovCount} override(s)</span>`:'<span class="cand-sub">Role default</span>'}</td>
             <td>
                 <div style="display:flex;gap:5px;flex-wrap:wrap">
                     <button class="btn btn-outline btn-sm" onclick="openStaffModal('${esc(s.userId)}')">Edit</button>
-                    <button class="btn btn-outline btn-sm" onclick="promptResetPin('${esc(s.userId)}','${esc(s.name)}')">Reset PIN</button>
+                    <button class="btn btn-outline btn-sm" onclick="unlockAndKick('${esc(s.userId)}','${esc(s.name)}')">${locked?'Unlock':'Sign Out'}</button>
                     <button class="btn btn-outline btn-sm" style="color:${s.status==='Active'?'var(--red)':'var(--green)'}" onclick="toggleStaff('${esc(s.userId)}','${s.status==='Active'?'Disabled':'Active'}')">${s.status==='Active'?'Disable':'Enable'}</button>
                 </div>
             </td>
@@ -1477,15 +1494,12 @@ function renderStaff(){
 }
 function openStaffModal(uid){
     const s = uid ? STATE.staff.find(x=>x.userId===uid) : null;
-    document.getElementById("smTitle").innerText = s ? `Edit ${s.name}` : "Create Staff Account";
+    document.getElementById("smTitle").innerText = s ? `Edit ${s.name}` : "Add Associate";
     document.getElementById("smId").value = s ? s.userId : "";
     document.getElementById("smName").value = s ? s.name : "";
     document.getElementById("smRole").value = s ? s.role : "Telecaller";
     document.getElementById("smDesig").value = s ? s.designation : "";
     document.getElementById("smPhone").value = s ? s.phone : "";
-    document.getElementById("smPin").value = "";
-    document.getElementById("smPinLbl").innerText = s ? "New PIN (Leave blank to keep existing)" : "Initial PIN / Password *";
-    document.getElementById("smPin").required = !s;
     document.getElementById("smStatus").value = s ? s.status : "Active";
     document.getElementById("smOverrides").value = s ? JSON.stringify(s.permOverrides || {}) : "{}";
     document.getElementById("smNotes").value = s ? s.notes : "";
@@ -1495,22 +1509,21 @@ async function saveStaffForm(e){
     e.preventDefault();
     let ov = {};
     try { ov = JSON.parse(document.getElementById("smOverrides").value.trim() || "{}"); } catch(_){ return toast("Overrides must be valid JSON like {}"); }
-    const id = document.getElementById("smId").value || null, pinVal = document.getElementById("smPin").value.trim();
+    const id = document.getElementById("smId").value || null;
     const btn=document.getElementById("smBtn"); btn.disabled=true;
     try {
-        const res = await api({ action:"saveStaff", staff:{ userId:id, name:document.getElementById("smName").value.trim(), role:document.getElementById("smRole").value, designation:document.getElementById("smDesig").value.trim(), phone:document.getElementById("smPhone").value.trim(), pin:id?undefined:pinVal, newPin:id?pinVal:undefined, status:document.getElementById("smStatus").value, permOverrides:ov, notes:document.getElementById("smNotes").value.trim() } });
-        if(res.result==="success"){ closeModal("staffModal"); toast("Staff account saved"); loadDashboard(false); }
+        const res = await api({ action:"saveStaff", staff:{ userId:id, name:document.getElementById("smName").value.trim(), role:document.getElementById("smRole").value, designation:document.getElementById("smDesig").value.trim(), phone:document.getElementById("smPhone").value.trim(), status:document.getElementById("smStatus").value, permOverrides:ov, notes:document.getElementById("smNotes").value.trim() } });
+        if(res.result==="success"){ closeModal("staffModal"); toast("Associate saved"); loadDashboard(false); }
         else toast(res.message||"Error");
     } finally { btn.disabled=false; }
 }
-async function promptResetPin(uid, name){
-    const np = prompt(`Set a new PIN / password for ${name} (min 4 characters). This unlocks the account and signs out active sessions:`);
-    if(!np) return;
-    const res = await api({ action:"resetStaffCredential", userId:uid, newPin:np.trim() });
-    if(res.result==="success"){ toast(`PIN reset for ${name}`); loadDashboard(false); } else toast(res.message||"Error");
+async function unlockAndKick(uid, name){
+    if(!confirm(`Unlock & force sign out active sessions for ${name}?`)) return;
+    const res = await api({ action:"resetStaffCredential", userId:uid });
+    if(res.result==="success"){ toast(`Unlocked & signed out ${name}`); loadDashboard(false); } else toast(res.message||"Error");
 }
 async function toggleStaff(uid, status){
-    if(status==="Disabled" && !confirm("Disable this account? They will be logged out immediately.")) return;
+    if(status==="Disabled" && !confirm("Disable this associate? They will be logged out immediately.")) return;
     const res = await api({ action:"toggleStaffStatus", userId:uid, status });
     if(res.result==="success"){ toast(`Account ${status}`); loadDashboard(false); }
 }
@@ -1561,7 +1574,7 @@ function renderAttendance(){
     const df = document.getElementById("attDateF").value;
     const rows = STATE.attendance.filter(a => !df || a.date===df);
     const tb = document.getElementById("attTbody");
-    if(!rows.length){ tb.innerHTML=`<tr><td colspan="7"><div class="empty-state">No attendance logs for this date.</div></td></tr>`; return; }
+    if(!rows.length){ tb.innerHTML=`<tr><td colspan="7"><div class="empty-state">No activity logs for this date.</div></td></tr>`; return; }
     tb.innerHTML = rows.map(a => {
         const cls = a.status==="Online"?"t-online":(a.status==="Idle"?"t-idle":"t-off");
         return `<tr>
@@ -1604,7 +1617,6 @@ function renderJobs(){
         <div>
             <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="tag t-cat">${esc(j.categoryTab)}</span><span class="tag ${stCls(j.status)}">${esc(j.status)}</span></div>
             <h3 style="font-size:1.1rem;font-weight:900">${esc(j.title)}</h3>
-            <div style="font-size:.8rem;font-weight:700;color:#334155">📍 ${esc(j.city||"Guwahati")}</div>
             <div style="font-size:.9rem;font-weight:800;color:var(--red);margin:4px 0">${esc(j.salary)}</div>
             <p style="font-size:.8rem;color:var(--muted)">${esc(j.description)}</p>
         </div>
@@ -1619,9 +1631,9 @@ function openJobModal(id){
     document.getElementById("jmHead").innerText = j ? "Edit Public Job" : "Publish Public Job";
     document.getElementById("jmId").value = j ? j.id : "";
     document.getElementById("jmTitle").value = j ? j.title : "";
-    document.getElementById("jmCity").value = j ? (j.city||"Guwahati, Assam") : "Guwahati, Assam";
     document.getElementById("jmCat").value = j ? j.categoryTab : (STATE.tabs[0]||"Accountant");
     document.getElementById("jmSal").value = j ? j.salary : "";
+    document.getElementById("jmIcon").value = j ? (j.icon||"briefcase") : "briefcase";
     document.getElementById("jmBadge").value = j ? j.badge : "Hiring Now";
     document.getElementById("jmStatus").value = j ? j.status : "Active";
     document.getElementById("jmDesc").value = j ? j.description : "";
@@ -1632,7 +1644,7 @@ async function saveJobForm(e){
     e.preventDefault();
     const btn=document.getElementById("jmBtn"); btn.disabled=true;
     try {
-        const res = await api({ action:"saveJob", job:{ id:document.getElementById("jmId").value||null, title:document.getElementById("jmTitle").value.trim(), city:document.getElementById("jmCity").value.trim(), categoryTab:document.getElementById("jmCat").value, salary:document.getElementById("jmSal").value.trim(), badge:document.getElementById("jmBadge").value, status:document.getElementById("jmStatus").value, description:document.getElementById("jmDesc").value.trim(), tags:document.getElementById("jmTags").value.trim() } });
+        const res = await api({ action:"saveJob", job:{ id:document.getElementById("jmId").value||null, title:document.getElementById("jmTitle").value.trim(), city:"Guwahati", categoryTab:document.getElementById("jmCat").value, salary:document.getElementById("jmSal").value.trim(), icon:document.getElementById("jmIcon").value, badge:document.getElementById("jmBadge").value, status:document.getElementById("jmStatus").value, description:document.getElementById("jmDesc").value.trim(), tags:document.getElementById("jmTags").value.trim() } });
         if(res.result==="success"){ closeModal("jobModal"); toast("Live site updated"); loadDashboard(false); }
     } finally { btn.disabled=false; }
 }
