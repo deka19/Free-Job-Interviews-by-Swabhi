@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /associate
+Disallow: /associate.html
+Disallow: /viewer
+Disallow: /viewer.html
+Disallow: /hq
+Disallow: /desk
+
+Sitemap: https://www.freeinterview.in/sitemap.xml
