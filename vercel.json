@@ -1,18 +1,6 @@
 {
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/desk", "destination": "/associate.html" },
-    { "source": "/hq", "destination": "/admin.html" }
-  ],
   "headers": [
-    {
-      "source": "/desk",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
-    },
-    {
-      "source": "/hq",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
-    },
     {
       "source": "/associate(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
