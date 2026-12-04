@@ -1,9 +1,9 @@
 {
-  "id": "/desk",
+  "id": "/associate",
   "name": "FREE INTERVIEW Desk",
   "short_name": "FI Desk",
-  "start_url": "/desk",
-  "scope": "/desk",
+  "start_url": "/associate",
+  "scope": "/associate",
   "display": "standalone",
   "background_color": "#F9FAFB",
   "theme_color": "#111827",
