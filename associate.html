@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#059669;--accent-h:#047857;--red:#DC2626;--dark:#0F172A;--dark-2:#1E293B;--surface:#FFF;--bg:#F1F5F9;--border:#E2E8F0;--muted:#64748B;--blue:#2563EB;--amber:#D97706;--purple:#7C3AED;--wa:#25D366}
+:root{--accent:#111827;--accent-h:#1F2937;--red:#DC2626;--dark:#0F172A;--dark-2:#1E293B;--surface:#FFF;--bg:#F1F5F9;--border:#E2E8F0;--muted:#64748B;--blue:#2563EB;--amber:#D97706;--purple:#7C3AED;--wa:#25D366}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,sans-serif}
 body{background:var(--bg);color:var(--dark);min-height:100vh;-webkit-font-smoothing:antialiased}
 
 /* LOGIN */
-.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at top left,#064E3B,#0F172A 65%)}
-.login-card{background:var(--surface);width:100%;max-width:405px;border-radius:18px;padding:30px 24px;box-shadow:0 25px 60px -15px rgba(0,0,0,.5);text-align:center}
-.role-pill{display:inline-block;background:#ECFDF5;color:var(--accent);border:1px solid #A7F3D0;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#F9FAFB}
+.login-card{background:#FFFFFF;width:100%;max-width:405px;padding:30px 24px;border-radius:18px;border:1px solid #E5E7EB;box-shadow:0 10px 25px -5px rgba(17,24,39,.06);text-align:center}
+.role-pill{display:inline-flex;align-items:center;background:#FEF2F2;color:#DC2626;border:1px solid #FECACA;padding:5px 12px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.06em;margin-bottom:14px}
 .login-brand{font-size:1.55rem;font-weight:900;letter-spacing:-.6px;margin-bottom:4px}
 .login-brand span{color:var(--red)}
 .login-sub{font-size:.84rem;color:var(--muted);font-weight:600;margin-bottom:20px}
@@ -219,6 +219,7 @@ tr.row-locked td{opacity:.72;background:#FFFBEB}
 <!-- ASSOCIATE LOGIN -->
 <div class="login-screen" id="loginScreen">
     <form class="login-card" onsubmit="handleLogin(event)">
+            <img src="/icon-192.png" alt="freeinterview.in" style="width:52px;height:52px;border-radius:13px;display:block;margin:0 auto 14px;box-shadow:0 4px 12px rgba(0,0,0,.12);">
         <span class="role-pill">Associate Workspace</span>
         <div class="login-brand">freeinterview<span>.in</span></div>
         <div class="login-sub">Select your name</div>
